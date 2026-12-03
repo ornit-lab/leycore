@@ -18067,160 +18067,324 @@
 
 
         /* ============================================ */
-/* 🔴 КРАСНАЯ НЕОНОВАЯ РАМКА ДЛЯ ФОРМЫ */
-/* ============================================ */
-.auth-card {
-    position: relative;
-    background: rgba(20, 15, 25, 0.85); /* тёмная подложка, чтобы свечение читалось */
-    border: 2px solid #ff2a2a;          /* неоновая красная рамка */
-    border-radius: 20px;
-    padding: 32px 28px;
-    box-shadow:
-        0 0 10px #ff2a2a,
-        0 0 25px rgba(255, 42, 42, 0.7),
-        0 0 60px rgba(255, 42, 42, 0.35),
-        inset 0 0 18px rgba(255, 42, 42, 0.35);
-    animation: redPulse 2.5s ease-in-out infinite;
-    backdrop-filter: blur(6px);
-    max-width: 460px;
-    margin: 0 auto;
-    box-sizing: border-box;
-}
+        /* 🔴 КРАСНАЯ НЕОНОВАЯ РАМКА ДЛЯ ФОРМЫ */
+        /* ============================================ */
+        .auth-card {
+            position: relative;
+            background: rgba(20, 15, 25, 0.85);
+            /* тёмная подложка, чтобы свечение читалось */
+            border: 2px solid #ff2a2a;
+            /* неоновая красная рамка */
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow:
+                0 0 10px #ff2a2a,
+                0 0 25px rgba(255, 42, 42, 0.7),
+                0 0 60px rgba(255, 42, 42, 0.35),
+                inset 0 0 18px rgba(255, 42, 42, 0.35);
+            animation: redPulse 2.5s ease-in-out infinite;
+            backdrop-filter: blur(6px);
+            max-width: 460px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
 
-/* Пульсация свечения */
-@keyframes redPulse {
-    0%, 100% {
-        box-shadow:
-            0 0 10px #ff2a2a,
-            0 0 25px rgba(255, 42, 42, 0.7),
-            0 0 60px rgba(255, 42, 42, 0.35),
-            inset 0 0 18px rgba(255, 42, 42, 0.35);
-    }
-    50% {
-        box-shadow:
-            0 0 14px #ff4d4d,
-            0 0 35px rgba(255, 42, 42, 0.9),
-            0 0 80px rgba(255, 42, 42, 0.5),
-            inset 0 0 22px rgba(255, 42, 42, 0.5);
-    }
-}
+        /* Пульсация свечения */
+        @keyframes redPulse {
 
-/* Поля ввода */
-.auth-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 18px;
-}
+            0%,
+            100% {
+                box-shadow:
+                    0 0 10px #ff2a2a,
+                    0 0 25px rgba(255, 42, 42, 0.7),
+                    0 0 60px rgba(255, 42, 42, 0.35),
+                    inset 0 0 18px rgba(255, 42, 42, 0.35);
+            }
 
-.auth-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 14px 16px;
-    background: #121212;
-    border: 1px solid #333;
-    border-radius: 10px;
-    color: #fff;
-    font-family: 'Unbounded', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.25s, box-shadow 0.25s;
-}
+            50% {
+                box-shadow:
+                    0 0 14px #ff4d4d,
+                    0 0 35px rgba(255, 42, 42, 0.9),
+                    0 0 80px rgba(255, 42, 42, 0.5),
+                    inset 0 0 22px rgba(255, 42, 42, 0.5);
+            }
+        }
 
-.auth-input:focus {
-    border-color: #ff2a2a;
-    box-shadow: 0 0 10px rgba(255, 42, 42, 0.6);
-}
+        /* Поля ввода */
+        .auth-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
 
-/* Сетка кнопок */
-.auth-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
+        .auth-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 16px;
+            background: #121212;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
 
-/* Подпись внизу */
-.auth-hint {
-    margin-top: 18px;
-    text-align: center;
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.4;
-}
+        .auth-input:focus {
+            border-color: #ff2a2a;
+            box-shadow: 0 0 10px rgba(255, 42, 42, 0.6);
+        }
 
-/* ============================================ */
-/* 📱 АДАПТИВ */
-/* ============================================ */
+        /* Сетка кнопок */
+        .auth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
 
-/* Планшеты */
-@media (max-width: 768px) {
-    .auth-card {
-        padding: 28px 22px;
-        max-width: 100%;
-        border-radius: 16px;
-    }
-    .btn-enter-glow,
-    .btn-create-glow {
-        padding: 1em 1.5em;
-        font-size: 14px;
-    }
-}
+        /* Подпись внизу */
+        .auth-hint {
+            margin-top: 18px;
+            text-align: center;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.4;
+        }
 
-/* Телефоны */
-@media (max-width: 480px) {
-    .auth-card {
-        padding: 22px 16px;
-        border-radius: 14px;
-        animation: none; /* отключаем пульсацию, чтобы не жрало батарею */
-        box-shadow:
-            0 0 10px #ff2a2a,
-            0 0 25px rgba(255, 42, 42, 0.6),
-            inset 0 0 15px rgba(255, 42, 42, 0.3);
-    }
+        /* ============================================ */
+        /* 📱 АДАПТИВ */
+        /* ============================================ */
 
-    .auth-grid {
-        grid-template-columns: 1fr; /* кнопки в столбик */
-        gap: 10px;
-    }
+        /* Планшеты */
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 28px 22px;
+                max-width: 100%;
+                border-radius: 16px;
+            }
 
-    .btn-enter-glow,
-    .btn-create-glow {
-        width: 100%;
-        padding: 0.9em 1em;
-        font-size: 14px;
-    }
+            .btn-enter-glow,
+            .btn-create-glow {
+                padding: 1em 1.5em;
+                font-size: 14px;
+            }
+        }
 
-    .btn-enter-glow::after,
-    .btn-create-glow::after {
-        filter: blur(1.2em); /* уменьшаем blur для мобилок */
-    }
+        /* Телефоны */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 22px 16px;
+                border-radius: 14px;
+                animation: none;
+                /* отключаем пульсацию, чтобы не жрало батарею */
+                box-shadow:
+                    0 0 10px #ff2a2a,
+                    0 0 25px rgba(255, 42, 42, 0.6),
+                    inset 0 0 15px rgba(255, 42, 42, 0.3);
+            }
 
-    .auth-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 14px 16px;
-    margin-bottom: 12px; /* <-- вот этот отступ между полями */
-    background: #121212;
-    border: 1px solid #333;
-    border-radius: 10px;
-    color: #fff;
-    font-family: 'Unbounded', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.25s, box-shadow 0.25s;
-}
+            .auth-grid {
+                grid-template-columns: 1fr;
+                /* кнопки в столбик */
+                gap: 10px;
+            }
 
-    .auth-hint {
-        font-size: 12px;
-    }
-}
+            .btn-enter-glow,
+            .btn-create-glow {
+                width: 100%;
+                padding: 0.9em 1em;
+                font-size: 14px;
+            }
 
-.auth-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 8px; /* <-- отступ от поля пароля до кнопок */
-}
+            .btn-enter-glow::after,
+            .btn-create-glow::after {
+                filter: blur(1.2em);
+                /* уменьшаем blur для мобилок */
+            }
+
+            .auth-input {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 14px 16px;
+                margin-bottom: 12px;
+                /* <-- вот этот отступ между полями */
+                background: #121212;
+                border: 1px solid #333;
+                border-radius: 10px;
+                color: #fff;
+                font-family: 'Unbounded', sans-serif;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.25s, box-shadow 0.25s;
+            }
+
+            .auth-hint {
+                font-size: 12px;
+            }
+        }
+
+        .auth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+            /* <-- отступ от поля пароля до кнопок */
+        }
+
+
+        /* Контейнер для сообщения (чтобы меню позиционировалось относительно него) */
+        .msgr-msg {
+            position: relative;
+            /* Убедись, что у тебя тут уже есть другие стили, просто добавь position: relative */
+        }
+
+        /* Скрытое меню с иконкой ответа */
+        .msgr-reply-action-btn {
+            position: absolute;
+            bottom: -35px;
+            /* Прячем под сообщение */
+            right: 10px;
+            background: #1a1525;
+            border: 1px solid #b026ff;
+            border-radius: 8px;
+            padding: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            /* Начальное положение (чуть выше) */
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            /* Плавная пружинистая анимация */
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(176, 38, 255, 0.4);
+        }
+
+        /* Состояние, когда сообщение активно (по нему кликнули) */
+        .msgr-msg.active-reply .msgr-reply-action-btn {
+            opacity: 1;
+            visibility: visible;
+            bottom: -20px;
+            /* Выезжает из-под сообщения */
+            transform: translateY(0);
+        }
+
+        /* Сама SVG иконка внутри кнопки */
+        .msgr-reply-action-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: #ffd700;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.2s;
+        }
+
+        .msgr-reply-action-btn:hover svg {
+            stroke: #fff;
+        }
+
+        .msgr-reply-action-btn:hover {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Стиль для "хвостика" меню (опционально, чтобы было похоже на телеграм) */
+        .msgr-reply-action-btn::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            right: 12px;
+            width: 10px;
+            height: 10px;
+            background: #1a1525;
+            border-left: 1px solid #b026ff;
+            border-top: 1px solid #b026ff;
+            transform: rotate(45deg);
+        }
+
+
+
+
+
+
+
+
+        .msgr-context-menu {
+            position: absolute;
+            /* Привязываем к родителю */
+            background: rgba(17, 14, 23, 0.98);
+            /* Темный фон */
+            border: 1px solid #ff2a5f;
+            border-radius: 8px;
+            padding: 5px;
+            z-index: 9999999;
+            box-shadow: 0 5px 20px rgba(255, 42, 95, 0.4);
+            backdrop-filter: blur(10px);
+            display: none;
+            animation: fadeIn 0.15s ease-out;
+            width: 200px;
+            box-sizing: border-box;
+        }
+
+        .msgr-context-menu button {
+            background: transparent;
+            border: none;
+            color: #fff;
+            /* Белый текст */
+            padding: 10px 12px;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 6px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .msgr-context-menu button:hover {
+            background: rgba(255, 42, 95, 0.2);
+            color: #ff2a5f;
+        }
+
+        .msgr-context-menu button svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            /* Наследует цвет текста */
+            fill: none;
+            stroke-width: 2;
+            flex-shrink: 0;
+            /* Чтобы иконка не сжималась */
+        }
+
+        /* Добавляем отступ тексту, чтобы он не прилипал к иконке */
+        .msgr-context-menu button span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .msgr-context-menu button:hover {
+            background: rgba(255, 42, 95, 0.2);
+            color: #ff2a5f;
+        }
+
+        .msgr-context-menu button svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
     </style>
 
 
@@ -18357,24 +18521,26 @@
         <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 25px; max-width: 420px; line-height: 1.4;">
             Введи свой никнейм и секретный пончиковый код, чтобы играть с любого устройства и сохранять фишки и рекорды!
         </p>
-       <div class="auth-card">
-    <input type="text" id="auth-username" class="auth-input" placeholder="Твой никнейм..." maxlength="16" style="margin-bottom: 12px;">
-    <input type="password" id="auth-password" class="auth-input" placeholder="Пончиковый код (пароль)..." maxlength="16" style="margin-bottom: 20px;">
+        <div class="auth-card">
+            <input type="text" id="auth-username" class="auth-input" placeholder="Твой никнейм..." maxlength="16"
+                style="margin-bottom: 12px;">
+            <input type="password" id="auth-password" class="auth-input" placeholder="Пончиковый код (пароль)..."
+                maxlength="16" style="margin-bottom: 20px;">
 
-    <div class="auth-grid">
-        <!-- From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/funny-dog-69 -->
-        <!-- MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) -->
-        <button type="button" class="btn-enter-glow" onclick="handleAuth('login')">Войти</button>
+            <div class="auth-grid">
+                <!-- From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/funny-dog-69 -->
+                <!-- MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) -->
+                <button type="button" class="btn-enter-glow" onclick="handleAuth('login')">Войти</button>
 
-        <!-- From Uiverse.io by InfinityLoopGames - https://uiverse.io/InfinityLoopGames/rotten-dog-63 -->
-        <!-- MIT License, Copyright (c) cssbuttons-io (cssbuttons.io), InfinityLoopGames (InfinityLoop) -->
-        <button type="button" class="btn-create-glow" onclick="handleAuth('register')">Создать</button>
-    </div>
+                <!-- From Uiverse.io by InfinityLoopGames - https://uiverse.io/InfinityLoopGames/rotten-dog-63 -->
+                <!-- MIT License, Copyright (c) cssbuttons-io (cssbuttons.io), InfinityLoopGames (InfinityLoop) -->
+                <button type="button" class="btn-create-glow" onclick="handleAuth('register')">Создать</button>
+            </div>
 
-    <p class="auth-hint">
-        Забыл код? Бобнит качает головой и соболезнует утере твоего баланса... 😔🍩
-    </p>
-</div>
+            <p class="auth-hint">
+                Забыл код? Бобнит качает головой и соболезнует утере твоего баланса... 😔🍩
+            </p>
+        </div>
     </div>
 
 
@@ -18713,8 +18879,7 @@
                                 сердце</strong>.
                             Кодекс лэйкора таков, что он недоступен людям, у которых не развиты два полушария мозга.
                             Важно, чтобы они работали слаженно, образуя сложные нейронные сети.
-                            Проще говоря — он доступен творческим людям. Обязательно прочитать гримуар перед раскрытием
-                            карточек!
+                            Проще говоря — он доступен творческим людям.
                         </p>
                     </div>
 
@@ -18787,9 +18952,9 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            Это не только по-иному ощущать пространство. Это видеть человека по-иному. Видеть его работу
-                            над своей внешностью, видеть труд, вложенный в эту личность, будь то проблемы, будь то
-                            пустота. Лэйкор принимает каждый характер и не создает воронку ЧСВ.
+                            Это не про «особое зрение», а про внимание к деталям. Видеть за внешностью и понтами
+                            человека его реальный труд, характер и мотивы — без навешивания ярлыков и попытки
+                            возвыситься за чужой счёт
                         </div>
                     </div>
 
@@ -18814,11 +18979,9 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            Ты сам придумываешь события, ты создаешь вокруг себя реальность собственными руками. Ты
-                            воспринимаешь реальность как игру, где законы мира — это квесты, а основные цели — водить
-                            краской по плоти вселенной и наслаждаться своими рисунками, живя в них. Это
-                            самодостаточность: ты не грустишь от отсутствия близких людей. Ты настолько близок с собой,
-                            что ты сам себе друг, ты дружишь со своими страхами, которые когда-то вывел на свет.
+                            Относиться к жизни не как к затянутой полосе препятствий, а как к собственной песочнице.
+                            Самому ставить задачи, экспериментировать и спокойно оставаться наедине с собой: когда
+                            внутри наведён порядок, а страхи разобраны по полочкам, одиночество перестаёт давить
                         </div>
                     </div>
 
@@ -18842,10 +19005,9 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            Он очень гибок. Если вплести в него соавтора — того, кто сам познал Лэйкор — то мир вокруг
-                            тебя окрасится такими красками, которых не существует в реальности. Словно фильтры,
-                            встроенные в твой мозг, взрываются и расцветают, образуя на старом фундаменте сверхновое
-                            поколение восприятия.
+                            Это гибкая система. Когда рядом появляется человек на той же волне — настоящий соавтор, а не
+                            случайный попутчик — идеи начинают умножаться сами собой, а привычный взгляд на вещи резко
+                            расширяется
                         </div>
                     </div>
 
@@ -18871,10 +19033,9 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            Прописав свой код лет эдак 30 назад и забросив его в ноутбуке, обычный человек через 40 лет
-                            не найдет эти файлы в тысячах замусоренных папок и закроет крышку. Человек с Лэйкором
-                            создает отдельную подсвеченную директорию на видном месте, сохраняет к ней Root-доступ и в
-                            любое время может переписать свой системный код.
+                            Многие живут на автопилоте, как на старом захламлённом диске, куда не заглядывали годами.
+                            Подход LEYCORE — держать свои настройки в отдельной чистой директории на видном месте, чтобы
+                            в любой момент можно было отрефакторить привычки и сменить курс
                         </div>
                     </div>
 
@@ -18899,9 +19060,9 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            Сила лэйкора в голове человека способна породить самые интересные, упоротые, завораживающие
-                            и комичные образы. Это словно магическая приправа для всех блюд, которую можно купить лишь
-                            сотнями дней работы над собой и своим мышлением. Примеры работ смотрим во вкладке
+                            Самоирония и умение смеяться над собой — лучшая приправа к любой серьёзной работе. Без них
+                            даже самая умная философия быстро скисает в душный пафос. Примеры такой разгрузки ума — во
+                            вкладке
                             <strong>«Сказки / Апостериори»</strong>.
                         </div>
                     </div>
@@ -18928,9 +19089,9 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            У каждого человека есть аура, будь то злая, будь то хорошая. Опытный человек сразу
-                            распознает её. Проще говоря — это психология на уровне магии. С помощью этого навыка можно
-                            предотвратить контакт с человеком, имеющим странную ауру.
+                            Никакой мистики и магических аур — обычная наблюдательность и опыт. Когда хорошо знаешь
+                            собственные уязвимости, начинаешь быстро считывать людей и просто не пускаешь в близкий круг
+                            тех, кто тянет на дно
                         </div>
                     </div>
 
@@ -18955,9 +19116,9 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            Когда человек, прошедший сквозь годы личного ада и познавший самые тёмные, гнилые уголки
-                            этого мира, выбирается на свет с фундаментальным пониманием: истинная суверенность — это
-                            быть искренне добрым, но смертельно вооружённым.
+                            Внутренняя зрелость — это умение не ожесточиться после трудных периодов. Оставаться
+                            открытым, спокойным и доброжелательным человеком, у которого при этом есть твёрдые границы и
+                            характер
                         </div>
                     </div>
 
@@ -18982,7 +19143,8 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            Он льется в сердцах всех людей, однако не каждый способен обнажить его.
+                            Здесь нет никакой элитарности или закрытого клуба для избранных. Это просто честный, рабочий
+                            подход к себе, который доступен каждому, кто готов навести порядок в собственной голове
                         </div>
                     </div>
 
@@ -19007,471 +19169,466 @@
                             </span>
                         </button>
                         <div class="leycore-def-body">
-                            <p>Это объяснение различных вещей в жизни на языке метафор. Это язык, на котором невероятно
-                                красивые вещи объясняются невероятно непонятными словами. Например, комплименты:</p>
+                            <p>Это игра в намеренно усложнённые метафоры — способ завернуть простую и тёплую мысль
+                                в абсурдно-научную обёртку, чтобы человек сначала завис на пару секунд, а потом
+                                улыбнулся
+                                при расшифровке. Например, такие «комплименты»:</p>
 
                             <div class="compliments-box">
                                 <!-- ВЛОЖЕННЫЙ КОМПЛИМЕНТ 1 -->
                                 <div class="compliment-item" id="c1">
                                     <button class="compliment-header" type="button" onclick="toggleComp('c1')">
-                                        <span>«Плацентарность твоего характера искушает, и воодушевляет тектонические
-                                            плиты моего восприятия, и, каждая доля сакральности, что вывеивается выходя
-                                            в свет рождает лингвистическую жадность мироздания»</span>
+                                        <span>«Аэродинамика твоей улыбки вызывает нештатную турбулентность в моём
+                                            вестибулярном аппарате, полностью сбивая с курса заранее подготовленный
+                                            сценарий диалога»</span>
                                         <span class="comp-btn-text" id="btn-text-c1">[ РАСШИФРОВАТЬ ]</span>
                                     </button>
                                     <div class="compliment-body">
-                                        Твоя глубинная, обволакивающая и живая суть (плацентарность) настолько мощна,
-                                        что сотрясает основы моего мышления (тектонические плиты). Каждый лучик твоей
-                                        уникальности, когда ты показываешь его миру, пробуждает у меня непреодолимое
-                                        желание говорить о тебе бесконечно, забирая себе все слова вселенной.
+                                        Когда ты улыбаешься, у меня натурально сбивается фокус и из головы вылетает
+                                        всё, что я собирался сказать. Приходится просто стоять и собирать мысли заново.
                                     </div>
                                 </div>
 
                                 <!-- ВЛОЖЕННЫЙ КОМПЛИМЕНТ 2 -->
                                 <div class="compliment-item" id="c2">
                                     <button class="compliment-header" type="button" onclick="toggleComp('c2')">
-                                        <span>«Твоя мириада имманентных щёлочей меланина искажает пространство, даруя
-                                            этическим нормам природы дополнительный очаг изумления, детонирующее знамя
-                                            моей внутренней планеты»</span>
+                                        <span>«Резонансная частота твоего присутствия нарушает базовые законы
+                                            термодинамики, создавая устойчивую зону теплового комфорта вопреки
+                                            окружающему шуму»</span>
                                         <span class="comp-btn-text" id="btn-text-c2">[ РАСШИФРОВАТЬ ]</span>
                                     </button>
                                     <div class="compliment-body">
-                                        Твоя естественная красота и глубина (мириада щёлочей меланина) настолько
-                                        завораживают, что искривляют привычную реальность. Это заставляет саму природу
-                                        удивляться, а в моем внутреннем мире происходит взрыв грандиозных эмоций и
-                                        чувств к тебе.
+                                        Рядом с тобой мгновенно становится спокойно, тепло и легко - весь остальной
+                                        фон дня сразу уходит на второй план
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                </div> <!-- /leycore-hero -->
-            </div> <!-- /container -->
-        </div> <!-- /page-leycore -->
+        </div> <!-- /leycore-hero -->
+    </div> <!-- /container -->
+    </div> <!-- /page-leycore -->
 
-        <!-- ==========================================================================
+    <!-- ==========================================================================
      МЕНЮ ВАСИЛИЧА 2.0 (ИНТЕРФЕЙС "ПОСЛЕ")
      ========================================================================== -->
-        <div id="page-menu" class="page-view">
+    <div id="page-menu" class="page-view">
 
-            <!-- 1. НЕОНОВАЯ ШАПКА С ПОИСКОМ -->
-            <div class="vm-header-wrap">
-                <div class="vm-title-block">
-                    <h2 class="vm-main-title">МЕНЮ ВАСИЛИЧА</h2>
-                    <div class="vm-sub-title">РЕЦЕПТЫ, КОТОРЫЕ ДЕЛАЮТ ТЕБЯ СИЛЬНЕЕ</div>
-                </div>
-
-                <div class="vm-search-box">
-                    <span style="color: #00f0ff;">🔍</span>
-                    <input type="text" id="vmDishSearchInput" class="vm-search-input" placeholder="Поиск рецептов..."
-                        oninput="filterDishesBySearch(this.value)">
-                </div>
+        <!-- 1. НЕОНОВАЯ ШАПКА С ПОИСКОМ -->
+        <div class="vm-header-wrap">
+            <div class="vm-title-block">
+                <h2 class="vm-main-title">МЕНЮ ВАСИЛИЧА</h2>
+                <div class="vm-sub-title">РЕЦЕПТЫ, КОТОРЫЕ ДЕЛАЮТ ТЕБЯ СИЛЬНЕЕ</div>
             </div>
 
-            <!-- 2. ГЛАВНЫЙ ГЕРОЙ-БАННЕР (ФОТО БЕЗ ПЛЕЕРА) -->
-            <div class="vm-hero-card">
-                <div class="vm-hero-info">
-                    <div class="vm-hero-badge">👑 ЛЕГЕНДАРНОЕ МЕНЮ</div>
-                    <h3 class="vm-hero-name">Кулинарный Драйв<br>от Василича</h3>
-                    <p class="vm-hero-desc">
-                        Это не просто еда. Это — чистая энергия и суверенный Лэйкор. Густо, сытно, с сокрушительным
-                        характером. Заряжает мышцы и выжигает сомнения.
-                    </p>
+            <div class="vm-search-box">
+                <span style="color: #00f0ff;">🔍</span>
+                <input type="text" id="vmDishSearchInput" class="vm-search-input" placeholder="Поиск рецептов..."
+                    oninput="filterDishesBySearch(this.value)">
+            </div>
+        </div>
 
-                    <div class="vm-hero-stats">
-                        <div class="vm-hero-stat-pill">🔥 ~1200 ккал</div>
-                        <div class="vm-hero-stat-pill">⏱️ ~30 мин</div>
-                        <div class="vm-hero-stat-pill">⚡️ База Василича</div>
-                    </div>
+        <!-- 2. ГЛАВНЫЙ ГЕРОЙ-БАННЕР (ФОТО БЕЗ ПЛЕЕРА) -->
+        <div class="vm-hero-card">
+            <div class="vm-hero-info">
+                <div class="vm-hero-badge">👑 ЛЕГЕНДАРНОЕ МЕНЮ</div>
+                <h3 class="vm-hero-name">Кулинарный Драйв<br>от Василича</h3>
+                <p class="vm-hero-desc">
+                    Это не просто еда. Это — чистая энергия и суверенный Лэйкор. Густо, сытно, с сокрушительным
+                    характером. Заряжает мышцы и выжигает сомнения.
+                </p>
 
-                    <button type="button" class="vm-hero-btn" onclick="openDishPage(0)">
-                        Смотреть рецепт →
-                    </button>
+                <div class="vm-hero-stats">
+                    <div class="vm-hero-stat-pill">🔥 ~1200 ккал</div>
+                    <div class="vm-hero-stat-pill">⏱️ ~30 мин</div>
+                    <div class="vm-hero-stat-pill">⚡️ База Василича</div>
                 </div>
 
-                <!-- КАРТИНКА БАННЕРА БЕЗ ЗНАЧКА ВИДЕО -->
-                <video class="vm-banner-img" id="vasilich-cooking-video" autoplay loop muted playsinline>
-                    <source src="vasilich_cooking.mp4" type="video/mp4">
-                </video>
-
-
-
-            </div>
-
-            <!-- 3. КАТЕГОРИИ (ТАБЫ ФИЛЬТРАЦИИ) -->
-            <div class="menu-tabs vm-filters-row">
-                <button type="button" class="menu-tab-btn active-menu-tab vm-filter-btn active"
-                    onclick="filterDishes('all', this)">
-                    ⚡️ ВСЁ МЕНЮ
-                </button>
-                <button type="button" class="menu-tab-btn vm-filter-btn" onclick="filterDishes('heavy', this)">
-                    🥩 Тяжёлые (Масса)
-                </button>
-                <button type="button" class="menu-tab-btn vm-filter-btn" onclick="filterDishes('cloud', this)">
-                    ☁️ Облачные (Легкие)
-                </button>
-                <button type="button" class="menu-tab-btn vm-filter-btn" onclick="filterDishes('dessert', this)">
-                    🧁 Десерты (Блаженство)
+                <button type="button" class="vm-hero-btn" onclick="openDishPage(0)">
+                    Смотреть рецепт →
                 </button>
             </div>
 
-            <!-- 4. СЕТКА КАРТОЧЕК БЛЮД (4 В РЯД) -->
-            <div class="grid-3 vm-dishes-grid" id="dishes-grid"></div>
+            <!-- КАРТИНКА БАННЕРА БЕЗ ЗНАЧКА ВИДЕО -->
+            <video class="vm-banner-img" id="vasilich-cooking-video" autoplay loop muted playsinline>
+                <source src="vasilich_cooking.mp4" type="video/mp4">
+            </video>
+
+
 
         </div>
 
-
-        <!-- ДЕТАЛИ БЛЮДА -->
-        <div id="page-dish-detail" class="page-view">
-            <button class="open-dish-btn" onclick="sidebarNavigate('menu')"
-                style="margin-bottom: 2rem; width: auto; padding: 12px 30px;">← НАЗАД В МЕНЮ</button>
-            <div id="dish-detail-content"></div>
+        <!-- 3. КАТЕГОРИИ (ТАБЫ ФИЛЬТРАЦИИ) -->
+        <div class="menu-tabs vm-filters-row">
+            <button type="button" class="menu-tab-btn active-menu-tab vm-filter-btn active"
+                onclick="filterDishes('all', this)">
+                ⚡️ ВСЁ МЕНЮ
+            </button>
+            <button type="button" class="menu-tab-btn vm-filter-btn" onclick="filterDishes('heavy', this)">
+                🥩 Тяжёлые (Масса)
+            </button>
+            <button type="button" class="menu-tab-btn vm-filter-btn" onclick="filterDishes('cloud', this)">
+                ☁️ Облачные (Легкие)
+            </button>
+            <button type="button" class="menu-tab-btn vm-filter-btn" onclick="filterDishes('dessert', this)">
+                🧁 Десерты (Блаженство)
+            </button>
         </div>
 
-        <!-- ==========================================================================
+        <!-- 4. СЕТКА КАРТОЧЕК БЛЮД (4 В РЯД) -->
+        <div class="grid-3 vm-dishes-grid" id="dishes-grid"></div>
+
+    </div>
+
+
+    <!-- ДЕТАЛИ БЛЮДА -->
+    <div id="page-dish-detail" class="page-view">
+        <button class="open-dish-btn" onclick="sidebarNavigate('menu')"
+            style="margin-bottom: 2rem; width: auto; padding: 12px 30px;">← НАЗАД В МЕНЮ</button>
+        <div id="dish-detail-content"></div>
+    </div>
+
+    <!-- ==========================================================================
      РАЗМЕТКА ХРАНИЛИЩА 2.0
      ========================================================================== -->
-        <div id="page-metaphors" class="page-view">
+    <div id="page-metaphors" class="page-view">
 
-            <!-- 1. ШАПКА ХРАНИЛИЩА С ПОИСКОМ -->
-            <div class="vault-header-wrap">
-                <div>
-                    <h2 class="section-title title-purple vault-main-title">ХРАНИЛИЩЕ</h2>
-                    <div class="vault-sub-title">Твои сохранённые истории, коллекции и уникальный контент</div>
-                </div>
-
-                <!-- 🔍 ПОИСК ПО ХРАНИЛИЩУ -->
-                <div class="vault-search-box">
-                    <span style="color: #00f0ff;">🔍</span>
-                    <input type="text" class="vault-search-input" placeholder="Поиск в хранилище..."
-                        oninput="filterVaultBySearch(this.value)">
-                </div>
+        <!-- 1. ШАПКА ХРАНИЛИЩА С ПОИСКОМ -->
+        <div class="vault-header-wrap">
+            <div>
+                <h2 class="section-title title-purple vault-main-title">ХРАНИЛИЩЕ</h2>
+                <div class="vault-sub-title">Твои сохранённые истории, коллекции и уникальный контент</div>
             </div>
 
-            <!-- 2. ГЕРОЙ-БАННЕР СВЕРХУ -->
-            <div class="vault-hero-card vault-neon-box">
-                <div class="vault-hero-info">
-                    <div class="vault-hero-badge">⭐ РЕКОМЕНДУЕМ</div>
-                    <h3 class="vault-hero-name">Легенды Лэйкора</h3>
-                    <p class="vault-hero-desc">
-                        Самые яркие истории, которые стоит прочитать каждому путешественнику по вселенной.
-                    </p>
-                    <button type="button" class="vault-hero-btn"
-                        onclick="switchTalesTab('tales', document.querySelector('.tales-tab-btn'))">
-                        Открыть подборку →
-                    </button>
-                </div>
-
-                <div class="vault-hero-img-box">
-                    <img class="vault-hero-img" src="tales_main.webp" alt="Легенды Лэйкора">
-                </div>
+            <!-- 🔍 ПОИСК ПО ХРАНИЛИЩУ -->
+            <div class="vault-search-box">
+                <span style="color: #00f0ff;">🔍</span>
+                <input type="text" class="vault-search-input" placeholder="Поиск в хранилище..."
+                    oninput="filterVaultBySearch(this.value)">
             </div>
-
-            <!-- 3. ОСНОВНАЯ СЕТКА (СЛЕВА КАРТОЧКИ, СПРАВА САЙДБАР) -->
-            <div class="vault-layout-grid">
-
-                <!-- ЛЕВАЯ КОЛОНКА (ТАБЫ + КАРТОЧКИ 1:1) -->
-                <div>
-                    <!-- ТАБЫ ПЕРЕКЛЮЧЕНИЯ (СКАЗКИ / АПОСТЕРИОРИ) -->
-                    <div class="tales-tabs vm-filters-row" style="margin-bottom: 20px;">
-                        <button class="tales-tab-btn active-tales-tab vm-filter-btn active"
-                            onclick="switchTalesTab('tales', this)">
-                            🔮 Сказки
-                        </button>
-                        <button class="tales-tab-btn vm-filter-btn" onclick="switchTalesTab('aposteriori', this)">
-                            📜 Апостериори
-                        </button>
-                    </div>
-
-                    <!-- СЕТКА КАРТОЧЕК СКАЗОК -->
-                    <div id="tales-list-container" class="grid-tales"></div>
-                </div>
-
-                <!-- БОКОВАЯ ПАНЕЛЬ СПРАВА -->
-                <div class="vault-sidebar-column">
-
-                    <!-- ВИДДЖЕТ 1: НЕДАВНО ПРОСМОТРЕННЫЕ -->
-                    <div class="vault-widget-box vault-neon-box">
-                        <div class="vault-widget-title">🕒 Недавно просмотренные</div>
-                        <div class="vault-recent-list">
-                            <div class="vault-recent-item" onclick="openTaleReading('tales', 0)">
-                                <img class="vault-recent-thumb" src="story1.webp" alt="Апостериори">
-                                <div class="vault-recent-info">
-                                    <div class="vault-recent-name">Апостериори динозавра</div>
-                                    <div class="vault-recent-date">12.05.2025</div>
-                                </div>
-                            </div>
-                            <div class="vault-recent-item" onclick="openTaleReading('tales', 1)">
-                                <img class="vault-recent-thumb" src="story2.webp" alt="Биолюминесценция">
-                                <div class="vault-recent-info">
-                                    <div class="vault-recent-name">Биолюминесценция хрусталей</div>
-                                    <div class="vault-recent-date">28.04.2025</div>
-                                </div>
-                            </div>
-                            <div class="vault-recent-item" onclick="openTaleReading('tales', 2)">
-                                <img class="vault-recent-thumb" src="story3.webp" alt="Шимпанзе">
-                                <div class="vault-recent-info">
-                                    <div class="vault-recent-name">Шимпанзе с ширинкой</div>
-                                    <div class="vault-recent-date">18.04.2025</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ВИДДЖЕТ 2: ТЕРМИН ДНЯ -->
-                    <div class="vault-widget-box vault-neon-box vault-term-card">
-                        <div class="vault-widget-title" style="color: #00f0ff;">🔮 Термин дня</div>
-                        <h4 class="vault-term-word">Декогеренция</h4>
-                        <p class="vault-term-desc">
-                            Потеря квантовой связности системы при взаимодействии с окружающей средой.
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-
         </div>
 
-        <!-- ==========================================================================
-     РАЗМЕТКА ВКЛАДКИ «СЛОВАРЬ» 2.0 (ИНТЕРФЕЙС "ПОСЛЕ")
-     ========================================================================== -->
-        <div id="page-dictionary" class="page-view">
-
-            <!-- 1. ШАПКА СЛОВАРЯ И КНОПКА ПРИМЕРОВ В ХРАНИЛИЩЕ -->
-            <div class="dict-header-wrap">
-                <h2 class="section-title title-gold dict-main-title" style="font-size: unset; margin: 0;">СЛОВАРЬ
-                    ЛЭЙКОРА</h2>
-
-                <!-- Кнопка перехода в Хранилище с SVG иконкой -->
-                <button type="button" class="dict-examples-btn" onclick="sidebarNavigate('metaphors')">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-                        <path d="M6 6h10M6 10h10" />
-                    </svg>
-                    <span>Примеры использования</span>
+        <!-- 2. ГЕРОЙ-БАННЕР СВЕРХУ -->
+        <div class="vault-hero-card vault-neon-box">
+            <div class="vault-hero-info">
+                <div class="vault-hero-badge">⭐ РЕКОМЕНДУЕМ</div>
+                <h3 class="vault-hero-name">Легенды Лэйкора</h3>
+                <p class="vault-hero-desc">
+                    Самые яркие истории, которые стоит прочитать каждому путешественнику по вселенной.
+                </p>
+                <button type="button" class="vault-hero-btn"
+                    onclick="switchTalesTab('tales', document.querySelector('.tales-tab-btn'))">
+                    Открыть подборку →
                 </button>
             </div>
 
-            <!-- 2. БАННЕР СЛОВАРЯ (ОРИГИНАЛЬНЫЙ ФОРМАТ 16:9 БЕЗ ОБРЕЗКИ) -->
-            <div class="dict-banners-row">
-                <img src="dict_1.webp" alt="Словарь Лэйкора">
+            <div class="vault-hero-img-box">
+                <img class="vault-hero-img" src="tales_main.webp" alt="Легенды Лэйкора">
             </div>
+        </div>
 
-            <!-- 3. ПАНЕЛЬ ФИЛЬТРОВ (ПОИСК, КАТЕГОРИИ, АЛФАВИТ) -->
-            <div class="dict-filters-panel">
+        <!-- 3. ОСНОВНАЯ СЕТКА (СЛЕВА КАРТОЧКИ, СПРАВА САЙДБАР) -->
+        <div class="vault-layout-grid">
 
-                <div style="display: flex; gap: 10px; flex-wrap: wrap; flex: 1;">
-                    <!-- Строка поиска -->
-                    <input type="text" id="dictSearchInput" class="dict-search-input" placeholder="Найти термин..."
-                        oninput="filterDictionaryEngine()">
-
-                    <!-- Выпадающий список категорий -->
-                    <select id="dictCategorySelect" class="dict-category-select" onchange="filterDictionaryEngine()">
-                        <option value="all">📁 Все категории</option>
-                    </select>
+            <!-- ЛЕВАЯ КОЛОНКА (ТАБЫ + КАРТОЧКИ 1:1) -->
+            <div>
+                <!-- ТАБЫ ПЕРЕКЛЮЧЕНИЯ (СКАЗКИ / АПОСТЕРИОРИ) -->
+                <div class="tales-tabs vm-filters-row" style="margin-bottom: 20px;">
+                    <button class="tales-tab-btn active-tales-tab vm-filter-btn active"
+                        onclick="switchTalesTab('tales', this)">
+                        🔮 Сказки
+                    </button>
+                    <button class="tales-tab-btn vm-filter-btn" onclick="switchTalesTab('aposteriori', this)">
+                        📜 Апостериори
+                    </button>
                 </div>
 
-                <!-- Алфавитный фильтр (А-Я + Все) -->
-                <div class="dict-alphabet-row" id="dictAlphabetContainer">
-                    <button class="dict-alpha-btn active" onclick="setDictLetter('ALL', this)">ВСЕ</button>
-                    <!-- Скрипт сам сгенерирует буквы А-Я здесь -->
+                <!-- СЕТКА КАРТОЧЕК СКАЗОК -->
+                <div id="tales-list-container" class="grid-tales"></div>
+            </div>
+
+            <!-- БОКОВАЯ ПАНЕЛЬ СПРАВА -->
+            <div class="vault-sidebar-column">
+
+                <!-- ВИДДЖЕТ 1: НЕДАВНО ПРОСМОТРЕННЫЕ -->
+                <div class="vault-widget-box vault-neon-box">
+                    <div class="vault-widget-title">🕒 Недавно просмотренные</div>
+                    <div class="vault-recent-list">
+                        <div class="vault-recent-item" onclick="openTaleReading('tales', 0)">
+                            <img class="vault-recent-thumb" src="story1.webp" alt="Апостериори">
+                            <div class="vault-recent-info">
+                                <div class="vault-recent-name">Апостериори динозавра</div>
+                                <div class="vault-recent-date">12.05.2025</div>
+                            </div>
+                        </div>
+                        <div class="vault-recent-item" onclick="openTaleReading('tales', 1)">
+                            <img class="vault-recent-thumb" src="story2.webp" alt="Биолюминесценция">
+                            <div class="vault-recent-info">
+                                <div class="vault-recent-name">Биолюминесценция хрусталей</div>
+                                <div class="vault-recent-date">28.04.2025</div>
+                            </div>
+                        </div>
+                        <div class="vault-recent-item" onclick="openTaleReading('tales', 2)">
+                            <img class="vault-recent-thumb" src="story3.webp" alt="Шимпанзе">
+                            <div class="vault-recent-info">
+                                <div class="vault-recent-name">Шимпанзе с ширинкой</div>
+                                <div class="vault-recent-date">18.04.2025</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВИДДЖЕТ 2: ТЕРМИН ДНЯ -->
+                <div class="vault-widget-box vault-neon-box vault-term-card">
+                    <div class="vault-widget-title" style="color: #00f0ff;">🔮 Термин дня</div>
+                    <h4 class="vault-term-word">Декогеренция</h4>
+                    <p class="vault-term-desc">
+                        Потеря квантовой связности системы при взаимодействии с окружающей средой.
+                    </p>
                 </div>
 
             </div>
-
-            <!-- 4. КОНТЕЙНЕР ДЛЯ РЕНДЕРА ТЕРМИНОВ -->
-            <div id="dictionary-content"></div>
 
         </div>
 
-        <!-- СТРАНИЦА ЧТЕНИЯ СКАЗКИ -->
-        <div id="page-tale-reading" class="page-view">
-            <button class="read-btn" onclick="sidebarNavigate('metaphors')"
-                style="width: auto; margin-bottom: 2rem; padding: 10px 30px;">← НАЗАД К ХРАНИЛИЩУ</button>
-            <div id="tale-content-target"></div>
+    </div>
+
+    <!-- ==========================================================================
+     РАЗМЕТКА ВКЛАДКИ «СЛОВАРЬ» 2.0 (ИНТЕРФЕЙС "ПОСЛЕ")
+     ========================================================================== -->
+    <div id="page-dictionary" class="page-view">
+
+        <!-- 1. ШАПКА СЛОВАРЯ И КНОПКА ПРИМЕРОВ В ХРАНИЛИЩЕ -->
+        <div class="dict-header-wrap">
+            <h2 class="section-title title-gold dict-main-title" style="font-size: unset; margin: 0;">СЛОВАРЬ
+                ЛЭЙКОРА</h2>
+
+            <!-- Кнопка перехода в Хранилище с SVG иконкой -->
+            <button type="button" class="dict-examples-btn" onclick="sidebarNavigate('metaphors')">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+                    <path d="M6 6h10M6 10h10" />
+                </svg>
+                <span>Примеры использования</span>
+            </button>
         </div>
 
+        <!-- 2. БАННЕР СЛОВАРЯ (ОРИГИНАЛЬНЫЙ ФОРМАТ 16:9 БЕЗ ОБРЕЗКИ) -->
+        <div class="dict-banners-row">
+            <img src="dict_1.webp" alt="Словарь Лэйкора">
+        </div>
 
-        <!-- ==========================================================================
+        <!-- 3. ПАНЕЛЬ ФИЛЬТРОВ (ПОИСК, КАТЕГОРИИ, АЛФАВИТ) -->
+        <div class="dict-filters-panel">
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; flex: 1;">
+                <!-- Строка поиска -->
+                <input type="text" id="dictSearchInput" class="dict-search-input" placeholder="Найти термин..."
+                    oninput="filterDictionaryEngine()">
+
+                <!-- Выпадающий список категорий -->
+                <select id="dictCategorySelect" class="dict-category-select" onchange="filterDictionaryEngine()">
+                    <option value="all">📁 Все категории</option>
+                </select>
+            </div>
+
+            <!-- Алфавитный фильтр (А-Я + Все) -->
+            <div class="dict-alphabet-row" id="dictAlphabetContainer">
+                <button class="dict-alpha-btn active" onclick="setDictLetter('ALL', this)">ВСЕ</button>
+                <!-- Скрипт сам сгенерирует буквы А-Я здесь -->
+            </div>
+
+        </div>
+
+        <!-- 4. КОНТЕЙНЕР ДЛЯ РЕНДЕРА ТЕРМИНОВ -->
+        <div id="dictionary-content"></div>
+
+    </div>
+
+    <!-- СТРАНИЦА ЧТЕНИЯ СКАЗКИ -->
+    <div id="page-tale-reading" class="page-view">
+        <button class="read-btn" onclick="sidebarNavigate('metaphors')"
+            style="width: auto; margin-bottom: 2rem; padding: 10px 30px;">← НАЗАД К ХРАНИЛИЩУ</button>
+        <div id="tale-content-target"></div>
+    </div>
+
+
+    <!-- ==========================================================================
      РАЗМЕТКА ВКЛАДКИ «ЛЭЙКОСТАЗ» 2.1
      ========================================================================== -->
-        <div id="page-symphonies" class="page-view">
+    <div id="page-symphonies" class="page-view">
 
-            <div class="laykostaz-layout">
+        <div class="laykostaz-layout">
 
-                <!-- ЛЕВАЯ КОЛОНКА: КИБЕР-ПЛЕЕР -->
-                <div class="lz-player-sidebar lz-glass-box">
+            <!-- ЛЕВАЯ КОЛОНКА: КИБЕР-ПЛЕЕР -->
+            <div class="lz-player-sidebar lz-glass-box">
 
-                    <div class="lz-player-header-status">
-                        <span class="lz-online-dot">Онлайн</span>
-                        <span>🎵 LEYCORE AUDIO</span>
+                <div class="lz-player-header-status">
+                    <span class="lz-online-dot">Онлайн</span>
+                    <span>🎵 LEYCORE AUDIO</span>
+                </div>
+
+                <!-- ОБЛОЖКА ТЕКУЩЕГО ТРЕКА (КВАДРАТНАЯ) -->
+                <div class="lz-current-cover-box">
+                    <img id="current-track-cover" class="lz-current-cover-img" src="leycostaz.png" alt="Обложка трека">
+                </div>
+
+                <!-- ИНФО О ТРЕКЕ -->
+                <div class="lz-track-meta">
+                    <h4 id="current-track-title" class="lz-track-name">Выбери трек</h4>
+                    <span id="current-track-cat" class="lz-track-genre-badge">Жанр: —</span>
+                </div>
+
+                <!-- ТАЙМЛАЙН -->
+                <div class="lz-timeline-wrap">
+                    <div class="lz-progress-bar" id="lzProgressBar" onclick="seekAudio(event)">
+                        <div class="lz-progress-filled" id="lzProgressFilled"></div>
                     </div>
-
-                    <!-- ОБЛОЖКА ТЕКУЩЕГО ТРЕКА (КВАДРАТНАЯ) -->
-                    <div class="lz-current-cover-box">
-                        <img id="current-track-cover" class="lz-current-cover-img" src="leycostaz.png"
-                            alt="Обложка трека">
+                    <div class="lz-time-labels">
+                        <span id="lzCurrentTime">0:00</span>
+                        <span id="lzDuration">0:00</span>
                     </div>
+                </div>
 
-                    <!-- ИНФО О ТРЕКЕ -->
-                    <div class="lz-track-meta">
-                        <h4 id="current-track-title" class="lz-track-name">Выбери трек</h4>
-                        <span id="current-track-cat" class="lz-track-genre-badge">Жанр: —</span>
-                    </div>
+                <!-- КНОПКИ УПРАВЛЕНИЯ -->
+                <div class="lz-controls-row">
+                    <button class="lz-ctrl-btn" onclick="playPrevTrack()" title="Предыдущий">⏮</button>
+                    <button class="lz-main-play-circle" id="main-play-btn" onclick="lzCyberTogglePlay()">▶</button>
+                    <button class="lz-ctrl-btn" onclick="playNextTrack()" title="Следующий">⏭</button>
+                </div>
 
-                    <!-- ТАЙМЛАЙН -->
-                    <div class="lz-timeline-wrap">
-                        <div class="lz-progress-bar" id="lzProgressBar" onclick="seekAudio(event)">
-                            <div class="lz-progress-filled" id="lzProgressFilled"></div>
+                <!-- ГРОМКОСТЬ -->
+                <div class="lz-volume-row">
+                    <span>🔊</span>
+                    <input type="range" class="lz-volume-slider" id="lzVolumeSlider" min="0" max="1" step="0.05"
+                        value="1" oninput="changeVolume(this.value)">
+                </div>
+
+                <!-- 🎧 БЛОК НАСТРОЕНИЯ С SVG-ИКОНКАМИ И НЕОНОВЫМ СВЕЧЕНИЕМ -->
+                <div class="lz-mood-section">
+                    <span class="lz-mood-title">🎧 НАСТРОЕНИЕ</span>
+                    <div class="lz-mood-grid">
+
+                        <!-- 1. ГРУСТЬ (ОБЛАКО С ДОЖДЕМ SVG) -->
+                        <div class="lz-mood-card" id="mood-card-sad" onclick="filterTracksByMood('sad')">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                                <path d="M8 19l-2 3M12 19l-2 3M16 19l-2 3" />
+                            </svg>
+                            <span>Грусть</span>
                         </div>
-                        <div class="lz-time-labels">
-                            <span id="lzCurrentTime">0:00</span>
-                            <span id="lzDuration">0:00</span>
+
+                        <!-- 2. СПОКОЙСТВИЕ (ЛИСТИК SVG) -->
+                        <div class="lz-mood-card" id="mood-card-calm" onclick="filterTracksByMood('calm')">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                            </svg>
+                            <span>Спокойствие</span>
                         </div>
+
+                        <!-- 3. ЭЙФОРИЯ (МОЛНИЯ SVG) -->
+                        <div class="lz-mood-card" id="mood-card-cheerful" onclick="filterTracksByMood('cheerful')">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                            <span>Эйфория</span>
+                        </div>
+
+                        <!-- 4. ВСЕ ТРЕКИ (ИСКРА SVG) -->
+                        <div class="lz-mood-card active-mood" id="mood-card-all" onclick="filterTracksByMood('all')">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z" />
+                            </svg>
+                            <span>Все</span>
+                        </div>
+
                     </div>
+                </div>
 
-                    <!-- КНОПКИ УПРАВЛЕНИЯ -->
-                    <div class="lz-controls-row">
-                        <button class="lz-ctrl-btn" onclick="playPrevTrack()" title="Предыдущий">⏮</button>
-                        <button class="lz-main-play-circle" id="main-play-btn" onclick="lzCyberTogglePlay()">▶</button>
-                        <button class="lz-ctrl-btn" onclick="playNextTrack()" title="Следующий">⏭</button>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: СТАТУС БОБНИТА + СПИСКИ ТРЕКОВ -->
+            <div class="lz-playlist-sidebar lz-glass-box">
+
+                <!-- СТАТУС БОБНИТА -->
+                <div class="lz-bobnit-status-box">
+                    <img src="leycostaz.png" alt="Бобнит" class="lz-bobnit-avatar">
+                    <div class="lz-bobnit-text">
+                        <strong>Бобнит шепчет:</strong><br>
+                        «Выкручивай колонки на максимум, путник! Этот лоу-фай бас лечит геморрой и заряжает бургеры
+                        чистой энергией космоса 🎧✨»
                     </div>
+                </div>
 
-                    <!-- ГРОМКОСТЬ -->
-                    <div class="lz-volume-row">
-                        <span>🔊</span>
-                        <input type="range" class="lz-volume-slider" id="lzVolumeSlider" min="0" max="1" step="0.05"
-                            value="1" oninput="changeVolume(this.value)">
+                <!-- ПОИСК И ТАБЫ ПОДБОРОК -->
+                <div class="lz-search-filters-row">
+                    <div class="lz-filter-tabs">
+                        <button class="lz-tab-btn active" id="tab-all" onclick="filterTracksByMood('all')">Все</button>
+                        <button class="lz-tab-btn" id="tab-sad" onclick="filterTracksByMood('sad')">Грусть</button>
+                        <button class="lz-tab-btn" id="tab-calm"
+                            onclick="filterTracksByMood('calm')">Спокойствие</button>
+                        <button class="lz-tab-btn" id="tab-cheerful"
+                            onclick="filterTracksByMood('cheerful')">Эйфория</button>
                     </div>
+                    <input type="text" class="lz-search-input" placeholder="Поиск по трекам..."
+                        oninput="filterTracksBySearch(this.value)">
+                </div>
 
-                    <!-- 🎧 БЛОК НАСТРОЕНИЯ С SVG-ИКОНКАМИ И НЕОНОВЫМ СВЕЧЕНИЕМ -->
-                    <div class="lz-mood-section">
-                        <span class="lz-mood-title">🎧 НАСТРОЕНИЕ</span>
-                        <div class="lz-mood-grid">
+                <!-- АККОРДЕОН / СПИСКИ КАТЕГОРИЙ С SVG-ИКОНКАМИ -->
+                <div class="music-accordion" style="display: flex; flex-direction: column; gap: 18px;">
 
-                            <!-- 1. ГРУСТЬ (ОБЛАКО С ДОЖДЕМ SVG) -->
-                            <div class="lz-mood-card" id="mood-card-sad" onclick="filterTracksByMood('sad')">
+                    <!-- Категория 1: Грусть -->
+                    <div class="lz-category-section" id="section-sad">
+                        <div class="lz-category-header">
+                            <div class="lz-header-left-title">
                                 <svg viewBox="0 0 24 24">
                                     <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
                                     <path d="M8 19l-2 3M12 19l-2 3M16 19l-2 3" />
                                 </svg>
-                                <span>Грусть</span>
+                                <span>Грусть (Lo-Fi / Melancholy)</span>
                             </div>
+                            <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">5 треков</span>
+                        </div>
+                        <div class="track-list-inner" id="list-sad"
+                            style="display: flex; flex-direction: column; gap: 8px;"></div>
+                    </div>
 
-                            <!-- 2. СПОКОЙСТВИЕ (ЛИСТИК SVG) -->
-                            <div class="lz-mood-card" id="mood-card-calm" onclick="filterTracksByMood('calm')">
+                    <!-- Категория 2: Спокойствие -->
+                    <div class="lz-category-section" id="section-calm">
+                        <div class="lz-category-header">
+                            <div class="lz-header-left-title">
                                 <svg viewBox="0 0 24 24">
                                     <path
                                         d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
                                     <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
                                 </svg>
-                                <span>Спокойствие</span>
+                                <span>Спокойствие (Ambient / Chill)</span>
                             </div>
+                            <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">5 треков</span>
+                        </div>
+                        <div class="track-list-inner" id="list-calm"
+                            style="display: flex; flex-direction: column; gap: 8px;"></div>
+                    </div>
 
-                            <!-- 3. ЭЙФОРИЯ (МОЛНИЯ SVG) -->
-                            <div class="lz-mood-card" id="mood-card-cheerful" onclick="filterTracksByMood('cheerful')">
+                    <!-- Категория 3: Эйфория -->
+                    <div class="lz-category-section" id="section-cheerful">
+                        <div class="lz-category-header">
+                            <div class="lz-header-left-title">
                                 <svg viewBox="0 0 24 24">
                                     <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
                                 </svg>
-                                <span>Эйфория</span>
+                                <span>Эйфория (Upbeat / Cyber)</span>
                             </div>
-
-                            <!-- 4. ВСЕ ТРЕКИ (ИСКРА SVG) -->
-                            <div class="lz-mood-card active-mood" id="mood-card-all"
-                                onclick="filterTracksByMood('all')">
-                                <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z" />
-                                </svg>
-                                <span>Все</span>
-                            </div>
-
+                            <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">5 треков</span>
                         </div>
-                    </div>
-
-                </div>
-
-                <!-- ПРАВАЯ КОЛОНКА: СТАТУС БОБНИТА + СПИСКИ ТРЕКОВ -->
-                <div class="lz-playlist-sidebar lz-glass-box">
-
-                    <!-- СТАТУС БОБНИТА -->
-                    <div class="lz-bobnit-status-box">
-                        <img src="leycostaz.png" alt="Бобнит" class="lz-bobnit-avatar">
-                        <div class="lz-bobnit-text">
-                            <strong>Бобнит шепчет:</strong><br>
-                            «Выкручивай колонки на максимум, путник! Этот лоу-фай бас лечит геморрой и заряжает бургеры
-                            чистой энергией космоса 🎧✨»
-                        </div>
-                    </div>
-
-                    <!-- ПОИСК И ТАБЫ ПОДБОРОК -->
-                    <div class="lz-search-filters-row">
-                        <div class="lz-filter-tabs">
-                            <button class="lz-tab-btn active" id="tab-all"
-                                onclick="filterTracksByMood('all')">Все</button>
-                            <button class="lz-tab-btn" id="tab-sad" onclick="filterTracksByMood('sad')">Грусть</button>
-                            <button class="lz-tab-btn" id="tab-calm"
-                                onclick="filterTracksByMood('calm')">Спокойствие</button>
-                            <button class="lz-tab-btn" id="tab-cheerful"
-                                onclick="filterTracksByMood('cheerful')">Эйфория</button>
-                        </div>
-                        <input type="text" class="lz-search-input" placeholder="Поиск по трекам..."
-                            oninput="filterTracksBySearch(this.value)">
-                    </div>
-
-                    <!-- АККОРДЕОН / СПИСКИ КАТЕГОРИЙ С SVG-ИКОНКАМИ -->
-                    <div class="music-accordion" style="display: flex; flex-direction: column; gap: 18px;">
-
-                        <!-- Категория 1: Грусть -->
-                        <div class="lz-category-section" id="section-sad">
-                            <div class="lz-category-header">
-                                <div class="lz-header-left-title">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-                                        <path d="M8 19l-2 3M12 19l-2 3M16 19l-2 3" />
-                                    </svg>
-                                    <span>Грусть (Lo-Fi / Melancholy)</span>
-                                </div>
-                                <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">5 треков</span>
-                            </div>
-                            <div class="track-list-inner" id="list-sad"
-                                style="display: flex; flex-direction: column; gap: 8px;"></div>
-                        </div>
-
-                        <!-- Категория 2: Спокойствие -->
-                        <div class="lz-category-section" id="section-calm">
-                            <div class="lz-category-header">
-                                <div class="lz-header-left-title">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                                    </svg>
-                                    <span>Спокойствие (Ambient / Chill)</span>
-                                </div>
-                                <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">5 треков</span>
-                            </div>
-                            <div class="track-list-inner" id="list-calm"
-                                style="display: flex; flex-direction: column; gap: 8px;"></div>
-                        </div>
-
-                        <!-- Категория 3: Эйфория -->
-                        <div class="lz-category-section" id="section-cheerful">
-                            <div class="lz-category-header">
-                                <div class="lz-header-left-title">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-                                    </svg>
-                                    <span>Эйфория (Upbeat / Cyber)</span>
-                                </div>
-                                <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4);">5 треков</span>
-                            </div>
-                            <div class="track-list-inner" id="list-cheerful"
-                                style="display: flex; flex-direction: column; gap: 8px;"></div>
-                        </div>
-
+                        <div class="track-list-inner" id="list-cheerful"
+                            style="display: flex; flex-direction: column; gap: 8px;"></div>
                     </div>
 
                 </div>
@@ -19480,8 +19637,10 @@
 
         </div>
 
-        <!-- ОБЯЗАТЕЛЬНЫЙ АУДИО ТЕГ -->
-        <audio id="global-audio-element"></audio>
+    </div>
+
+    <!-- ОБЯЗАТЕЛЬНЫЙ АУДИО ТЕГ -->
+    <audio id="global-audio-element"></audio>
 
 
     </div>
@@ -19807,6 +19966,56 @@
 
 
     <script>
+
+
+        // 🔥 ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ДЛЯ ОТВЕТОВ
+        window.msgrReplyToId = null;
+        window.msgrReplyToText = null;
+
+        // Функция активации ответа (вызывается при клике на ↩️)
+        function startReply(msgId, msgText) {
+            window.msgrReplyToId = msgId;
+            window.msgrReplyToText = msgText;
+
+            const preview = document.getElementById('msgr-reply-preview');
+            const textEl = document.getElementById('msgr-reply-text');
+            if (preview && textEl) {
+                textEl.innerText = msgText;
+                preview.style.display = 'block';
+            }
+
+            document.getElementById('msgr-input-text').focus();
+        }
+
+
+        // Функция для активации меню ответа на конкретном сообщении
+        function toggleReplyMenu(event, msgElement) {
+            // Предотвращаем всплытие, чтобы клик не срабатывал на других сообщениях
+            event.stopPropagation();
+
+            // Закрываем все другие открытые меню
+            document.querySelectorAll('.msgr-msg').forEach(el => {
+                if (el !== msgElement) el.classList.remove('active-reply');
+            });
+
+            // Переключаем класс текущему сообщению
+            msgElement.classList.toggle('active-reply');
+        }
+
+        // Закрываем меню, если кликнули в любое другое место экрана
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.msgr-msg')) {
+                document.querySelectorAll('.msgr-msg').forEach(el => el.classList.remove('active-reply'));
+            }
+        });
+
+        // Функция отмены ответа (крестик)
+        function cancelReply() {
+            window.msgrReplyToId = null;
+            window.msgrReplyToText = null;
+            const preview = document.getElementById('msgr-reply-preview');
+            if (preview) preview.style.display = 'none';
+        }
 
 
 
@@ -20389,7 +20598,7 @@
 
             {
                 category: "heavy",
-                title: "● Куриный экссудат",
+                title: "● Куриный конденсат",
                 image: "exudate.jpg.jpg",
                 storyImage: "dich1.webp",
                 macros: "~1150 ККАЛ // ~72г БЕЛКА",
@@ -20423,14 +20632,14 @@
             },
             {
                 category: "heavy",
-                title: "● Висцеральная желчь",
+                title: "● Висцеральный шторм",
                 image: "bile.jpg.jpg",
                 storyImage: "dich3.webp",
                 macros: "~2100 ККАЛ // ~115г БЕЛКА",
                 composition: "Фарш (200-400г), сладкий перец (50-80г), макароны (300-400г), творог 5%/обезжиренный (1 уп), яйца (2шт), томатная паста (3-4ст.л), сыр (100-200г), зелень (30-50г), специи.",
                 cooking: "Сначала закидываешь фарш, тушишь, и через минуты 2-3 закидываешь сладкий перец. Добавляешь томатной пасты, зелени, специй. Позже добавляем сверху воду и макароны. Пока готовится, в блендере смешиваем упаковку творога и 2 яйца, закидываем на средней стадии готовки. Сверху сыр и готово.",
                 laykor: "На вид как внутренности гиппопотама, светится желтизной, бурлит словно еда в желудочном соке. На вкус походит на любовную сцену с закатом, превращая вас в поглощающего галактики червя.",
-                story: "Местный бомж по кличке Философ попытался украсть тарелку этого блюда, заявив, что оно выглядит как 'пчелиный помёт' и пахнет 'висцеральной катастрофой'. Василич не стал тратить слова. Он схватил Философа за шкирку, поднял над полом и со всего размаху впечатал его лицом в чан с бурлящей желтой жижей из фарша, творога и яиц. Бомж, отведав этой смеси, внезапно замер, его зрачки расширились, а сам он начал издавать звуки, похожие на урчание поглощающего галактики червя. Творожная масса, смешанная с желудочным соком, вызвала у него такой экстатический трип, что он вообразил себя властелином миров, пока Василич не огрел его по хребту грязной шваброй, выкидывая на улицу. И так родилась она - висцеральная желчь!",
+                story: "Местный бомж по кличке Философ попытался украсть тарелку этого блюда, заявив, что оно выглядит как 'пчелиный помёт' и пахнет 'висцеральной катастрофой'. Василич не стал тратить слова. Он схватил Философа за шкирку, поднял над полом и со всего размаху впечатал его лицом в чан с бурлящей желтой жижей из фарша, творога и яиц. Бомж, отведав этой смеси, внезапно замер, его зрачки расширились, а сам он начал издавать звуки, похожие на урчание поглощающего галактики червя. Творожная масса, смешанная с желудочным соком, вызвала у него такой экстатический трип, что он вообразил себя властелином миров, пока Василич не огрел его по хребту грязной шваброй, выкидывая на улицу. И так родился он - висцеральный шторм!",
                 likes: 0,    // <-- НОВОЕ ПОЛЕ: Количество лайков
                 dislikes: 0, // <-- НОВОЕ ПОЛЕ: Количество дизлайков
                 comments: [  // <-- НОВОЕ ПОЛЕ: Массив комментариев
@@ -20474,14 +20683,14 @@
             },
             {
                 category: "heavy",
-                title: "● Блевота богача",
+                title: "● Конфуз олигарха",
                 image: "rich.jpg.jpg",
                 storyImage: "dich6.webp",
                 macros: "~1200 ККАЛ // ~52г БЕЛКА",
                 composition: "Рис (300г сухого), куриное филе (200г), кисло-сладкий соус (кетчуп + соевый соус + сахар).",
                 cooking: "Варим рис. Отдельно жарим филе на соусе из кетчупа, соевого соуса и щепотки сахара, приправляем и смешиваем с рисом.",
-                laykor: "На вид как блевота с опарышами, на вкус как богатая пряность небесов, изумляет вкусовые сосочки и атрофирует разум.",
-                story: "Один пафосный столичный ресторанный критик в шелковом шарфике брезгливо посмотрел на тарелку с рисом и курицей в кисло-сладком соусе. Он сморщил нос и громко крикнул на всю столовку: 'Боже, ну и подача! Это же выглядит один в один как блевота с опарышами!' Василич за такое оскорбление своего искусства мгновенно озверел. Он схватил со стены грязную снеговую лопату, подлетел к критику и со всей дури разукрасил ему некрасивое лицо. От сокрушительного удара критик согнулся пополам и выдал струю дорогого шампанского с устрицами прямо в тарелку, идеально смешав свой желудочный сок с соевым соусом и рисом. Василич схватил беднягу за шиворот, ткнул лицом в тарелку и заставил всё сожрать обратно. Критик, проглотив смесь, внезапно замер, глаза его округлились от неземного блаженства, и он прошептал: 'О боже.. это божественно пряно..'.  И так получилась она - изысканная блевота богача!",
+                laykor: "На вид как отходы с опарышами, на вкус как богатая пряность небесов, изумляет вкусовые сосочки и атрофирует разум.",
+                story: "Один пафосный столичный ресторанный критик в шелковом шарфике брезгливо посмотрел на тарелку с рисом и курицей в кисло-сладком соусе. Он сморщил нос и громко крикнул на всю столовку: 'Боже, ну и подача! Это же выглядит один в один как экскременты с опарышами!' Василич за такое оскорбление своего искусства мгновенно озверел. Он схватил со стены грязную снеговую лопату, подлетел к критику и со всей дури разукрасил ему некрасивое лицо. От сокрушительного удара критик согнулся пополам и выдал струю дорогого шампанского с устрицами прямо в тарелку, идеально смешав свой желудочный сок с соевым соусом и рисом. Василич схватил беднягу за шиворот, ткнул лицом в тарелку и заставил всё сожрать обратно. Критик, проглотив смесь, внезапно замер, глаза его округлились от неземного блаженства, и он прошептал: 'О боже.. это божественно пряно..'.  И так получилась она - изысканный конфуз олигарха!",
                 likes: 0,    // <-- НОВОЕ ПОЛЕ: Количество лайков
                 dislikes: 0, // <-- НОВОЕ ПОЛЕ: Количество дизлайков
                 comments: [  // <-- НОВОЕ ПОЛЕ: Массив комментариев
@@ -20508,14 +20717,14 @@
             },
             {
                 category: "heavy",
-                title: "● Грыжа хряка",
+                title: "● Одышка хряка",
                 image: "hernia.jpg.jpg",
                 storyImage: "dich8.webp",
                 macros: "~1400 ККАЛ // ~92г БЕЛКА",
                 composition: "Фетучини (250г), говядина/филе (300г), шампиньоны (150г), сливки (150мл), плавленый сыр (100г), лук.",
                 cooking: "Жарим тонкие полоски мяса и грибы с луком. Заливаем сливками, плавим сыр до крем-соуса, кидаем готовые макароны и перемешиваем.",
                 laykor: "Тягучий сливочный клей, собранный в венозной лаборатории. Мощный грибной гуляш с тяжелым сырным шлейфом.",
-                story: "В столовку Василича заполз невероятно жирный местный чиновник по кличке Сашко. Он жрал в три горла, хрюкал от удовольствия, а когда пришло время платить, нагло заявил, что 'слуги народа кушают бесплатно', и попытался утащить в подмышке целый казан горячей пасты со сливками и говядиной. Василич молча подошел сзади, поднял тяжелую чугунную сковороду диаметром в полметра и со всей пролетарской яростью засандалил Сашко прямо между лопаток! Удар был такой силы, что чиновник от неожиданности и натуги так сильно сжал булки и напряг пресс, что у него со свистом лопнул ремень на брюках, а из пупка вылезла жуткая шишка. Пока Сашко валялся на полу, скулил как побитая свинья и держался за пузо, Василич отобрал казан и подал макароны обычным мужикам. Гости царства жалуются, что заработали грыжу, пока тащили эту порцию до стола. И так родилась она - легендарная грыжа хряка!",
+                story: "В столовку Василича заполз невероятно жирный местный чиновник по кличке Сашко. Он жрал в три горла, хрюкал от удовольствия, а когда пришло время платить, нагло заявил, что 'слуги народа кушают бесплатно', и попытался утащить в подмышке целый казан горячей пасты со сливками и говядиной. Василич молча подошел сзади, поднял тяжелую чугунную сковороду диаметром в полметра и со всей пролетарской яростью засандалил Сашко прямо между лопаток! Удар был такой силы, что чиновник от неожиданности и натуги так сильно сжал булки и напряг пресс, что у него со свистом лопнул ремень на брюках, а из пупка вылезла жуткая шишка. Пока Сашко валялся на полу, скулил как побитая свинья и держался за пузо, Василич отобрал казан и подал макароны обычным мужикам. Гости царства жалуются, что заработали грыжу, пока тащили эту порцию до стола. И так родилась она - легендарная одышка хряка!",
                 likes: 0,    // <-- НОВОЕ ПОЛЕ: Количество лайков
                 dislikes: 0, // <-- НОВОЕ ПОЛЕ: Количество дизлайков
                 comments: [  // <-- НОВОЕ ПОЛЕ: Массив комментариев
@@ -20525,14 +20734,14 @@
             },
             {
                 category: "heavy",
-                title: "● Выкидыш Громовержца",
+                title: "● Осечка Громовержца",
                 image: "thunder.jpg.jpg",
                 storyImage: "dich9.webp",
                 macros: "~1550 ККАЛ // ~105г БЕЛКА",
                 composition: "Фарш (400г), вареные яйца (3 шт), сырое яйцо, лук, томатная паста, сыр (150г).",
                 cooking: "Вылепляем батон из фарша со специями, запечатывая внутри три вареных яйца. Запекаем 40 минут при 180°C, посыпая сыром в конце.",
                 laykor: "Монолитная капсула из тайного цеха. В разрезе виднеются золотые сферы яиц в запеченном мясном коконе.",
-                story: "Легенда гласит, что рецепт этого мясного кокона Василич придумал, когда в его столовку ударила молния прямо в тарелку с фаршем. Гром грохнул так, что у соседа в гараже сработала сигналка, а у Василича от страха выскочили из рук три вареных яйца - прямо в подготовленную мясную массу. Он решил, что это знак свыше, завернул их в фарш, как в саван, и запек. Название 'Выкидыш Громовержца' появилось, когда какой-то залётный Зевс из соседнего двора решил предъявить Василичу за 'неканоничность' рецепта. Василич не стал спорить: он швырнул в него этим раскаленным мясным снарядом с такой силой, что Зевс припечатался к стене, как раздавленный майский жук, а яйца внутри батона треснули от удара, как яички самого повелителя молний. С тех пор даже тучи обходят столовку стороной, опасаясь получить в дыню куском сырого фарша.",
+                story: "Легенда гласит, что рецепт этого мясного кокона Василич придумал, когда в его столовку ударила молния прямо в тарелку с фаршем. Гром грохнул так, что у соседа в гараже сработала сигналка, а у Василича от страха выскочили из рук три вареных яйца - прямо в подготовленную мясную массу. Он решил, что это знак свыше, завернул их в фарш, как в саван, и запек. Название 'Осечка Громовержца' появилось, когда какой-то залётный Зевс из соседнего двора решил предъявить Василичу за 'неканоничность' рецепта. Василич не стал спорить: он швырнул в него этим раскаленным мясным снарядом с такой силой, что Зевс припечатался к стене, как раздавленный майский жук, а яйца внутри батона треснули от удара, как яички самого повелителя молний. С тех пор даже тучи обходят столовку стороной, опасаясь получить в дыню куском сырого фарша.",
                 likes: 0,    // <-- НОВОЕ ПОЛЕ: Количество лайков
                 dislikes: 0, // <-- НОВОЕ ПОЛЕ: Количество дизлайков
                 comments: [  // <-- НОВОЕ ПОЛЕ: Массив комментариев
@@ -20562,14 +20771,14 @@
             },
             {
                 category: "cloud",
-                title: "● Запор бабули",
+                title: "● Монолит бабули",
                 image: "grandma.jpg.jpg",
                 storyImage: "dich11.webp",
                 macros: "~720 ККАЛ // ~32г БЕЛКА",
                 composition: "Овсянка (120г), немолоко (200мл), яйца (3 шт).",
                 cooking: "Смешиваешь в блендере до однородной массы и жаришь на сковороде как овсяно-яичный блин.",
                 laykor: "Монолитная тяга в животе, ощущение словно бог сидит на толчке, на вкус как крестьянский пир.",
-                story: "В столовку завалился лощеный мажор в костюме за сто косарей и притащил под руку свою дряхлую бабку, осыпая всех вокруг проклятиями за запах жира. Мажор начал орать на Василича, что его бабушке нужен 'безглютеновый смузи из семян чиа', а не этот 'крестьянский навоз'. Василич молча выслушал, после чего взял пятикилограммовый мешок сурового советского геркулеса и со всего размаху впаял мажору по холеной челюсти так, что тот улетел в грядки с фикусами. Пока внучек ловил звездную болезнь в обмороке, Василич намешал бабке мега-блин из творога и овса. Старушка, не видевшая нормальной еды со времен съезда КПСС, жадно сожрала этот бетонный монолит за один присест. Спустя десять минут она застыла на стуле, словно статуя из гранита - её метаболизм намертво заклинило этим овсяным цементом, а лицо приняло выражение философского смирения с вечностью. И так произошел он - запор бабули!",
+                story: "В столовку завалился лощеный мажор в костюме за сто косарей и притащил под руку свою дряхлую бабку, осыпая всех вокруг проклятиями за запах жира. Мажор начал орать на Василича, что его бабушке нужен 'безглютеновый смузи из семян чиа', а не этот 'крестьянский навоз'. Василич молча выслушал, после чего взял пятикилограммовый мешок сурового советского геркулеса и со всего размаху впаял мажору по холеной челюсти так, что тот улетел в грядки с фикусами. Пока внучек ловил звездную болезнь в обмороке, Василич намешал бабке мега-блин из творога и овса. Старушка, не видевшая нормальной еды со времен съезда КПСС, жадно сожрала этот бетонный монолит за один присест. Спустя десять минут она застыла на стуле, словно статуя из гранита - её метаболизм намертво заклинило этим овсяным цементом, а лицо приняло выражение философского смирения с вечностью. И так произошел он - монолит бабули!",
                 likes: 0,    // <-- НОВОЕ ПОЛЕ: Количество лайков
                 dislikes: 0, // <-- НОВОЕ ПОЛЕ: Количество дизлайков
                 comments: [  // <-- НОВОЕ ПОЛЕ: Массив комментариев
@@ -20647,7 +20856,7 @@
             },
             {
                 category: "cloud",
-                title: "● Кишка дракона",
+                title: "● Серпантин дракона",
                 image: "dragon.jpg.jpg",
                 storyImage: "dich16.webp",
                 macros: "~1150 ККАЛ // ~70г БЕЛКА",
@@ -20681,7 +20890,7 @@
             },
             {
                 category: "dessert",
-                title: "● Негристая стесняшка",
+                title: "● Угольная стесняшка",
                 image: "negr.jpg.jpg",
                 storyImage: "dich18.webp",
                 macros: "~1050 ККАЛ // ~55г БЕЛКА",
@@ -20698,13 +20907,13 @@
             },
             {
                 category: "dessert",
-                title: "● Попукивания Царевны",
+                title: "● Сквозняк Царевны",
                 image: "tsarevna.jpg.jpg",
                 storyImage: "dich19.webp",
                 macros: "~1180 ККАЛ // ~72г БЕЛКА",
                 composition: "Творог 5% (300г), яйца (3 шт), банан (2 шт), изюм/орехи (50г), манная крупа (3 ст.л.), сметана, мёд.",
                 cooking: "В глубокой миске преврати бананы в однородную жижу, используя вилку или блендер, пока они не станут похожи на переваренное пюре из детского сада. Туда же вбей яйца и тщательно взбей массу до состояния мутной пены. Всыпь творог и манную крупу, замешивай это до тех пор, пока комочки не перестанут издеваться над твоим терпением.  Брось изюм и орехи пускай они там плавают, как нежданные гости в болоте.  Залей получившееся месиво в форму, смазанную маслом, и отправляй в духовку на 35 минут при 180°C, пока поверхность не покроется румяной коркой, напоминающей кожу старой Царевны",
-                story: "В столовку Василича ввалилась пафосная Царская дочкаи, брезгливо поправляя корону, заявила на весь зал: 'Слушай, челядь! Мой желудок - это святой храм, где еда превращается в чистую энергию и аромат фиалок! Я не какаю, как вы, плебеи, поэтому мой живот — это бездонный резервуар. Давай мне этот творожный кирпич, я сожру его целиком, и во мне даже пузырек воздуха не дрогнет!''. Василич молча сплюнул на пол и пододвинул ей двойную порцию запеканки.  Через пять минут святой храм внутри Царевны превратился в гудящий адронный коллайдер. Лицо принцессы стало цвета гнилой сливы, глаза вылезли из орбит, а из её недр донесся звук, будто в старом водостоке застрял бегемот. Она судорожно сжала булки, пытаясь спасти остатки королевской чести, но Василич видел: девку сейчас размажет по стенам. Он схватил тяжелую дубовую скалку и со всей пролетарской ненавистью приложил Царевну прямо по горбу! В ту же секунду миф о чистоте принцесс развеялся в густом, коричневом тумане. Девка выдала такой хлюпающий, влажный и бесконечный залп, что у гостей поплавились вилки, а со стен облезла штукатурка. Царевна вылетела из столовой на реактивной струе творожного перегара, оглашая окрестности звуками дырявого тромбона. И так родились они- попукивания Царевны!",
+                story: "В столовку Василича ввалилась пафосная Царская дочкаи, брезгливо поправляя корону, заявила на весь зал: 'Слушай, челядь! Мой желудок - это святой храм, где еда превращается в чистую энергию и аромат фиалок! Я не какаю, как вы, плебеи, поэтому мой живот — это бездонный резервуар. Давай мне этот творожный кирпич, я сожру его целиком, и во мне даже пузырек воздуха не дрогнет!''. Василич молча сплюнул на пол и пододвинул ей двойную порцию запеканки.  Через пять минут святой храм внутри Царевны превратился в гудящий адронный коллайдер. Лицо принцессы стало цвета гнилой сливы, глаза вылезли из орбит, а из её недр донесся звук, будто в старом водостоке застрял бегемот. Она судорожно сжала булки, пытаясь спасти остатки королевской чести, но Василич видел: девку сейчас размажет по стенам. Он схватил тяжелую дубовую скалку и со всей пролетарской ненавистью приложил Царевну прямо по горбу! В ту же секунду миф о чистоте принцесс развеялся в густом, коричневом тумане. Девка выдала такой хлюпающий, влажный и бесконечный залп, что у гостей поплавились вилки, а со стен облезла штукатурка. Царевна вылетела из столовой на реактивной струе творожного перегара, оглашая окрестности звуками дырявого тромбона. И так родился он- сквозняк Царевны!",
                 likes: 0,
                 dislikes: 0,
                 comments: [
@@ -21023,12 +21232,13 @@
                 },
                 {
                     banner: "story3.webp",
-                    title: "🦧 Шимпанзе с расстёгнутой ширинкой",
+                    title: "🦧 Шимпанзе с расстёгнутой пуговкой",
                     genre: "Сатирический Дрилл",
-                    flag: "🧩 Акростих: «ШИРИНКУ»",
-                    content: "Шепеляво брутальный стиль охватил двадцать первый век. Каждый человек носит то, что ему по душе. Неподалеку от города \"Нуар\" расположилась небритая джунглевая завеса с щетинистыми животными.\nИнтеллигентные шимпанзе ютившиеся в этом лопушатнике изредка гостят в том городке, имея хорошие отношения с людьми.\nРаем невиданные плоды питахайи влияют на их размеры, из-за этого им недоступна одежда людей. Члены буквально разрывают их джинсы.\nИндивидуалист в прайде обезьян без колебаний принял решение высечь эту проблему во благо классицизма!\n*пару спизженых джинсов\nНейро атлетично феноменальный шимпанзе этих дебрей взбирается на гору, прокрикивая:\n- я надел джинсы!\nКучерявые братья, проблема была в том, чтобы просто открыть У!",
-                    decode: "Высмеивание того, как люди любят усложнять жизнь и давиться узкими рамками моды. Пока серая масса пытается втиснуться в чужие стандарты и рвет свои джинсы, настоящий суверенный индивидуалист решает проблему в одно движение — он просто расстегивает ширинку, забивает на условности и победоносно забирает свой уникальный стиль"
+                    flag: "🧩 Акростих: ПУГОВКУ",
+                    content: "По-шепелявому брутальный стиль охватил двадцать первый век, где каждый носит то, что ему по душе.\nУ самого города Нуар расположилась небритая джунглевая завеса, полная щетинистых приматов, которые изредка гостят у людей.\nГлазом невиданные плоды питахайи так раскармливают этих утончённых шимпанзе, что человеческая одежда трещит на них по швам, а мощные бёдра буквально разрывают деним.\nОтчаянный индивидуалист в прайде без колебаний решил высечь эту проблему во благо классицизма, прихватив пару утащенных штанов.\nВоистину феноменальный атлет этих дебрей взбирается на самую вершину горы.\nКучерявые братья, я надел джинсы, и проблема была лишь в том, чтобы не давиться тесными рамками!\nУясните раз и навсегда: достаточно просто расстегнуть её!",
+                    decode: "Высмеивание того, как люди любят усложнять жизнь и давиться узкими рамками моды. Пока серая масса пытается втиснуться в чужие стандарты и рвёт свои джинсы, настоящий суверенный индивидуалист решает проблему в одно движение — он просто расстёгивает пуговку, забивает на условности и победоносно забирает свой уникальный стиль."
                 },
+
                 {
                     banner: "story4.webp",
                     title: "☠️ Свидание с серийным убийцей",
@@ -21039,19 +21249,19 @@
                 },
                 {
                     banner: "story5.webp",
-                    title: "🌟 Поэтапная стагнация обрубков девицы",
-                    genre: "Боди-Хоррор / Триллер",
+                    title: "🌟 Поэтапная стагнация следов девицы",
+                    genre: "Триллер / Мистика",
                     flag: "🧩 Акростих: «ТУПИК»",
-                    content: "Тайное влечение одного мужчины прятало за собой кучу трупов парней и изношенных дам. Качественно разделывая их плоть, он отбирает ДНК лучших и вкалывает в себя, превращая себя в монстра венозного обличия.\nУ порога какого-то клуба, он выцепил очередную леди, которой хотел восполнить рацион. Интимные моменты изредка останаливали мужчину, но как только дело доходит до обмена льющимися слюнями, его яд в пирсинге языка мгновенно отрофирует горло жертвы, после чего та, релаксающе летит в багаж гелика.\nПанически нервозные стоны, которые были слышны за стенкой багажа вынудили его остановиться и вырезать ей желудок прямо у леса. Достав свой кастомизированный пенис с заточенным концом он принимается вырезать узоры наделенные кровавым эффектом на корочке живота.\n(после пару минут мучений и отрубленной руки с торчащей наружу пуповиной)\nИронично выскальзывая из яйцевого хвата, девица вдыхает глоток надежды, и бежит к ближайшей тропе, где по идее должны быть люди. К счастью, она добегает до неё, но.. видит лишь коридор деревьев. Упав к одному, схватившись за кровавую дыру живота торчащей костью правой руки, она вырезает ею на коре: \"За что.. Моя жизнь была так прекрасна.. Кажется это К\"",
-                    decode: "Кто строит себя из чужой плоти, тот однажды превращает собственную жизнь в тупик."
+                    content: "Тайное одержимое влечение одного мужчины скрывало за собой череду исчезновений парней и доверчивых девушек. Извлекая формулу чужой жизненной силы, он вводил её себе, постепенно превращаясь в неестественное существо со светящимися венами.\nУ порога ночного клуба он выцепил очередную девушку, чтобы восполнить свой запас. Короткий разговор мгновенно обрывался: пара капель снотворного в напитке лишала её сил, после чего пленница оказывалась в багажнике чёрного внедорожника.\nПанически тревожные звуки из салона вынудили его остановиться у тёмного леса. Достав металлический инструмент со светящимся наконечником, он собрался провести ритуал отбора энергии прямо у опушки, выводя странные узоры на ткани её куртки.\n(после пары минут отчаянной борьбы и вырвавшегося из рук фонаря)\nИронично выскользнув из тяжёлого захвата, девушка вдыхает глоток надежды и бежит к ближайшей тропе, где по идее должны быть люди. К счастью, она добегает до неё, но.. видит лишь глухой коридор деревьев. Упав у одного из них и схватившись за ушибленное плечо, она выцарапывает веткой на коре: \"За что.. Моя жизнь была так прекрасна.. Кажется это К\"",
+                    decode: "Кто строит себя за счёт чужой силы, тот однажды превращает собственную жизнь в тупик"
                 },
                 {
                     banner: "story6.webp",
-                    title: "🪦 Разделывание несуществующего брата",
-                    genre: "Шизоидный Психо-Хоррор",
+                    title: "🪦 Стирание несуществующего брата",
+                    genre: "Психологический Хоррор / Сюрреализм",
                     flag: "🧩 Акростих: «СЛИТОК»",
-                    content: "Слепок мозга уже был приделан в мою голову, и кажется.. завтра меня выписывают!\nЛето этого года было самым ужасным, но я рад, что пережил ситуацию, из которой не было возможно выжить в принципе. - Когда я снова полез в очередное заброшенное здание, и, пройдя пару метров в нём, на меня напрыгнуло ужасающее существо, изо рта которого изливалась сиреневая слизь. В криках о помощи, я параллельно пытался сбросить его с себя, и я смог это сделать разрубив его кусок головы, неподалёку лежащей ржавой трубкой, но всё же он успел обрызгать мою голову.\nИтогом этого случая стало то, что я получил мозговую опухоль. Это я выяснил с помощью врачей, они рассказали мне о том, что слизь, которая была на мне, содержала в себе мелких червей, которые взобрались и посилились в мозгу.\nТонко проделав свою работу, врачи всё же смогли меня избавить от опухоли, но после этой операции у меня отключилось пару функций восприятия мира.\nОтойдя от всего, меня уже выписали. Я отправился домой. Первым же делом я позвонил маме, сказать о том, что всё хорошо и я уже в пути. Идя по улице, мне повстречался человек, который похож на меня чертами лица, кажется это и вовсе был мой брат!\n-Эй!\nКалично подбежав к нему, я приплел к его телу какие-то свои внутренние помехи, из его глаз текла кровь, и мне хотелось просто избавиться от него! Я будто не слышал его откликов, я просто стал забивать его до смерти. Параллельно с тем, что я делал, в меня вселялось рвение взять то, что у меня удалили в клинике. Оторвав ножку с ближайшей скамьи я стал ковырять его голову, добираясь до мозга. Весь асфальт той улицы был залит кровью. Как только я всунул пять пальцев в мягкую часть мозга, мне стал шептать мой внутренний голос..\nвнутренний голос: Остановись, вспомни кто ты! Ублюдок!",
-                    decode: "Глубокая деконструкция самоидентификации после травмы. Опухоль и паразиты отключили фильтры восприятия, заставив героя принять за «брата» проекцию своих подавленных психотических желаний."
+                    content: "Слепок памяти уже был возвращён в моё сознание, и кажется.. завтра меня выписывают!\nЛето этого года было самым ужасным, но я рад, что выбрался из ситуации, из которой не было шансов выбраться в принципе. Когда я снова полез в очередное заброшенное здание и, пройдя пару метров в темноте, на меня напрыгнуло пугающее существо, от которого исходила сиреневая дымка. В криках о помощи я пытался сбросить его с себя и смог отбиться найденным поблизости куском трубы, но оно всё же успело окутать мою голову едкой пылью.\nИтогом этого случая стало то, что у меня началось тяжелейшее поражение нервной системы. Врачи объяснили, что в той дымке содержались токсичные споры, которые проникли в организм и нарушили работу центров восприятия.\nТонко проделав свою работу, хирурги всё же смогли остановить распад и стабилизировать меня, но после вмешательства у меня отключилось пару фильтров реальности.\nОтойдя от всего, меня уже выписали. Я отправился домой. Первым же делом позвонил маме — сказать, что всё хорошо и я уже в пути. Идя по улице, мне повстречался человек, подозрительно похожий на меня чертами лица — кажется, это и вовсе был мой брат!\n- Эй!\nКоряво подбежав к нему, я перенёс на его силуэт какие-то свои внутренние помехи: взгляд его казался пустым и стеклянным, и мне хотелось просто стереть его из этого мира! Я будто не слышал его откликов и сбил его с ног в глухом приступе паники. Параллельно во мне вспыхнуло одержимое рвение забрать то, что у меня удалили в клинике. Схватив его за плечи, я попытался вытянуть утраченный фрагмент разума прямо сквозь пелену искажённой реальности — весь асфальт под нами пошёл трещинами, как экран старого монитора. Как только мои пальцы провалились в холодную пустоту за его маской, мне стал шептать мой внутренний голос..\nвнутренний голос: Остановись, вспомни кто ты! Безумец!",
+                    decode: "Глубокая деконструкция самоидентификации после травмы. Сбой нейронных связей отключил фильтры восприятия, заставив героя принять за «брата» проекцию своих подавленных страхов."
                 },
                 {
                     banner: "story7.webp",
@@ -21071,10 +21281,10 @@
                 },
                 {
                     banner: "story9.webp",
-                    title: "🌟 Личинки арахнида в теле всхлипывающего младенца",
+                    title: "🌟 Споры арахнида в ядре хрупкого прототипа",
                     genre: "Кошмарный Биопанк",
                     flag: "🧩 Акростих: «МЕЧТА»",
-                    content: "Млечное путешествие отправило очередной эмбрион в лоно прекрасной женщины. Зародыш, который начал развиваться, был очень слаб, но несмотря на это носительница употребляла заплесневевший инопланетный алкоголь. Пару недель спустя, после принятия десятков токсичных напитков, плод стал затягиваться скользкой био-сеткой.\nЕё не волновало, что биологический цикл подходит к концу. В глубокой депрессии, после расставания со своим соратником, эта женщина стала пить древние ферментированные смеси литрами, доводя организм до молекулярного распада.\nЧреватые дни, которые проживал зародыш, оканчивались мучительным слиянием с ползающими внутри него инопланетными личинками.\nТерпеливо вылезая наружу, новорожденный напоминал скрюченный сухофрукт, накаченный двигающимися червями. Осевшая на полу субстанция из слизи и паутины начала испускать пузыри газа. Слабый организм, лежащий на полу, скукоживается, вырастающие паучьи лапы заменяют отростки рук, а голова деформируется, производя взрыв.\nЧрез пару дней на запах био-взрыва приходят паукообразные исследователи. Проводя аудит останков младенца, они понимают, что тот прожил вторую свою фазу, реинкарнировавшись в зараженном организме. Собрав данные из его нейронных сетей, они вычислили, что его последней ментальной проекцией перед коллапсом было: 'В этой жизни мне не повезло, надеюсь в следующей.. сбудется моя А..'",
+                    content: "Млечное путешествие доставило очередной редкий био-росток в оранжерею прекрасной женщины-учёной. Образец, который начал пробуждаться в колбе, был очень слаб, но несмотря на это хранительница постоянно пила заплесневевший инопланетный алкоголь. Пару недель спустя, после того как в систему питания попали пары десятков её токсичных смесей, оболочка стала затягиваться скользкой био-сеткой.\nЕё не волновало, что лабораторный цикл подходит к концу. В глубокой депрессии, после расставания со своим соратником, эта женщина стала пить древние ферментированные настойки литрами, доводя станцию и собственный разум до молекулярного распада.\nЧереда дней, которые проживал запечатанный прототип, оканчивалась мучительным слиянием с проникшими внутрь инопланетными спорами.\nТерпеливо выбираясь наружу из треснувшей капсулы, создание напоминало скрюченный сухофрукт, опутанный шевелящимися нитями. Осевшая на полу субстанция из слизи и паутины начала испускать пузыри газа. Слабый организм, лежащий на плитке, скукоживается, прорастающие паучьи лапы заменяют хрупкие отростки, а защитный купол деформируется, производя глухой схлоп.\nЧрез пару дней на сигнал био-сброса приходят паукообразные исследователи. Проводя аудит остатков капсулы, они понимают, что образец прожил вторую свою фазу, переродившись в заражённой среде. Считав данные из его нейронных сетей, они вычислили, что его последней ментальной проекцией перед коллапсом было: 'В этой жизни мне не повезло, надеюсь в следующей.. сбудется моя А..'",
                     decode: "Не пытайся найти глубокий смысл там, где мир просто решил сожрать сам себя изнутри."
                 },
                 {
@@ -21129,12 +21339,20 @@
                 },
                 {
                     banner: "story15.webp",
-                    title: "🤮 Аплазия борборигмы. Пустошь скромной жижки",
+                    title: "🫠 Аплазия борборигмы. Пустошь скромной жижки",
                     genre: "Гастрономический Абсурд / Черный юмор",
                     flag: "🔥 Апостериори понимания",
-                    content: "Играющая миоклония одного кулинарного пердежиста воссоздавала художественные попукивания на холсте сковороды. Запрокидывая руколу и томаты он производит прием жаркой отрыжки. Перемешав во рту всю смесь он размазывает ее по нуарному дну маслянистой резильентности. Получив фрактальный синцитий возрадовался кулинарный девственник. Кладущий в роговицу глаза порцию смака, он замечает как в его стеркоральном изяществе не хватает перспирационной присыпки. Натирая мошонку он собирает урожай с тромбозных отеков грязи. Добавляя замшелую соль антрацитовой гавани он заводит мотор первой ложки. Попавшая пародия на мимозу продуктовая рецессива осуществляет стеноз фильтров организма. Льющийся галитоз со рта окутывает дом плачевно известного кулинара в облако гастрономического пареза. Жирная задница слиплась с полом. Целлюлитная морщина на подбородке сходила на свидание с шеей. Пупок встретил рассвет на восходящей жиже. Тело забурлило словно окрошка. Лежачий косплей на крошку опуповинил пердежом весь дом. Посуда сбежала, молоко растворилось, мебель подписала контракт на возврат. И лишь лежачий кудесник больше не испытывал борборигмы смиряясь с отдыхом на интоксикационном пляже.",
+                    content: "Играющая миоклония одного кулинарного газификатора воссоздавала художественные хлопки на холсте сковороды. Запрокидывая руколу и томаты он производит прием жаркого выдоха. Перемешав во рту всю смесь он размазывает ее по нуарному дну маслянистой резильентности. Получив фрактальный синцитий возрадовался кулинарный девственник. Кладущий в роговицу глаза порцию смака, он замечает как в его термоядерном изяществе не хватает штукатурной присыпки. Отряхивая древний фартук он собирает урожай с многослойных залежей нагара. Добавляя замшелую соль антрацитовой гавани он заводит мотор первой ложки. Попавшая пародия на мимозу продуктовая рецессива осуществляет стеноз фильтров организма. Льющийся чесночный туман со рта окутывает дом плачевно известного кулинара в облако гастрономического пареза. Грузная корма слиплась с полом. Целлюлитная морщина на подбородке сходила на свидание с шеей. Пупок встретил рассвет на восходящей жиже. Тело забурлило словно окрошка. Лежачий косплей на крошку опуповинил акустическим штормом весь дом. Посуда сбежала, молоко растворилось, мебель подписала контракт на возврат. И лишь лежачий кудесник больше не испытывал борборигмы смиряясь с отдыхом на интоксикационном пляже.",
                     decode: "Апостериори о цене личного эксперимента и тотальной перезагрузке системы. Метафора создания шедевра из подручной грязи и хаоса: когда ты сам завариваешь ядовитый кулинарный замес, ты обязан выпить его до дна. Итоговый гастрономический парез и лежка на интоксикационном пляже — это не поражение, а жесткий катарсис плоти. Аплазия борборигмы (прекращение урчания) достигается через полный пищевой отвал, даруя бытовому демиургу абсолютный тихий покой после пережитого шторма"
-                }
+                },
+                {
+                    banner: "story17.webp",
+                    title: "Вылезший из недр. В лес по дрова",
+                    genre: "Бытовой юмор",
+                    flag: "🔥 Апостериори отчаяния",
+                    content: "Эфемерное тепло погоды сволокло лысые щупальца мозга бати к планам. Отзывая сына на великий заход, он будит зверя во дворе. Мотоблок вонзился в землю, цепи зарычали, и мы отправились в круглолесое путешествие века. Отворив ворота, ведущие в глубокий лес, почуял батя неладное. Приближается что-то страшное — подумал я. Синхронный поворот наших шей в сторону колхоза можно было внести в книгу рекордов. Вонючая сущность таращила пелену грязи в своей этике по направлению к нам. Батя, словно увидев ангела, встал в позу ожидания. Липкая пародия на человека распорола воздух алкоголем после тяжелого вздоха от негодования. Он выглядел так, словно мы должны были его предупредить заранее о том, что едем в лес.\nРазмазанная жизнью принцесса уселась на телегу, начитывая под губу природный рэп о тяжести бремени. Спухшая, избитая физиономия раскатывала скатерть болезней по воздуху. Кочки входили в брак с колёсами, но тут же разводились. Позвонки сползали к глазам, а ветер дурманил ноздри. Батя шевелил механизмы мотоблока, словно чесал коня, на его лице была безумная селядь страсти. Я сидел и думал: почему я здесь.\nПо приезду на полянку срубленных деревьев нас встретила гладь друидов. Местный бродяга вылез с телеги и помчался в кусты. Батя эпично слез с телеги и взял пилу. Я охранял телегу.\nАтмосфера стала накаляться. Я услышал страшное: звуки плеера и плейлист русских народных песен со стороны замшелой куртки пьяного духа деревни. На его лице была ухмылка зари. Его не волновало ничего, и даже десятая минута пребывания в кустах. Деревья падали, брёвна летели, а я стремительно расфасовывал эту тяжесть с обоих фронтов, ментального и физического. Пара иностранных фраз похмельного барда мотивировали меня закончить работу быстрее. Озорной батёк на фоне чувствовал себя лесорубом-монархом в отставке, пока я загружал последние песчинки времени. Закончив, мы отправились домой.\nХмельной пассажир улегся на дрова, пуская слюни убитого времени. Путь подошел к концу, мы разгрузились, я рухнул на диван и заварил чай.\nЗа эту поездку я понял, насколько ужасной и веселой она была. Батя заходит домой и говорит:\n- Поехали за второй партией..",
+                    decode: "Апостериори о том, как даже после самого большого шторма нельзя не ожидать еще одного такого же"
+                },
             ]
         };
 
@@ -25966,25 +26184,25 @@
 
         // Полный список всех 21 базового рецепта Василича
         const basicVasilichRecipes = [
-            "Куриный экссудат",
+            "Куриный конденсат",
             "Налоги фермера",
-            "Висцеральная желчь",
+            "Висцеральный шторм",
             "Брюшной замес",
             "Сырный коллапс",
-            "Блевота богача",
+            "Конфуз олигарха",
             "Мясной Квазар",
-            "Грыжа хряка",
-            "Выкидыш Громовержца",
+            "Одышка хряка",
+            "Осечка Громовержца",
             "Коктейль олимпа",
-            "Запор бабули",
+            "Монолит бабули",
             "Заправка Василича",
             "Медовый Склероз",
             "Капсула гармонии",
             "Почтальон Печкин",
-            "Кишка дракона",
+            "Серпантин дракона",
             "Азиатский Перехват",
-            "Негристая стесняшка",
-            "Попукивания Царевны",
+            "Угольная стесняшка",
+            "Сквозняк Царевны",
             "Коварный Чизкейк",
             "Фруктовый ниндзя"
         ];
@@ -26808,6 +27026,28 @@
 
             container.innerHTML = html;
 
+            container.querySelectorAll('.msgr-chat-item').forEach(item => {
+                const onclickStr = item.getAttribute('onclick') || '';
+                const match = onclickStr.match(/openLeycorePrivateChat\('([^']+)'/);
+                const chatId = match ? match[1] : null;
+
+                if (chatId) {
+                    // ПК: правый клик
+                    item.addEventListener('contextmenu', (e) => showChatContextMenu(e, chatId, item));
+
+                    // Мобилка: долгий тап
+                    let touchTimer = null;
+                    item.addEventListener('touchstart', (e) => {
+                        touchTimer = setTimeout(() => {
+                            showChatContextMenu(e, chatId, item);
+                        }, 500);
+                    }, { passive: true });
+
+                    item.addEventListener('touchend', () => clearTimeout(touchTimer));
+                    item.addEventListener('touchmove', () => clearTimeout(touchTimer));
+                }
+            });
+
             // 🔥 ПРИНУДИТЕЛЬНАЯ ПОДСВЕТКА БОБНИТА (ПОСЛЕ РЕНДЕРА)
             if (msgrActiveChatId === 'bobnit-chat' || msgrActiveChatType === 'bobnit') {
                 document.querySelectorAll('.msgr-chat-item').forEach(el => {
@@ -26917,16 +27157,44 @@
             return `<div class="msgr-date-separator">${dateStr}</div>`;
         }
 
-
-        function appendMsgUI(sender, text, isMy, msgId, msgTime = null) {
+        function appendMsgUI(sender, text, isMy, msgId, msgTime = null, replyText = null) {
             const box = document.getElementById('msgr-messages-box');
             if (!box) return;
 
             const div = document.createElement('div');
             div.className = `msgr-msg ${isMy ? 'my' : 'other'}`;
-            const deleteBtn = (isMy && msgId) ? `<span onclick="deleteLeycoreMessage('${msgId}')" style="cursor:pointer; margin-left:8px; opacity:0.6;" title="Удалить для всех">🗑️</span>` : '';
 
-            // 🔥 Форматируем время (только часы и минуты)
+            // Клик по сообщению - активируем меню (только если есть msgId, то есть можно ответить)
+            if (msgId) {
+                div.setAttribute('onclick', `toggleReplyMenu(event, this)`);
+            }
+
+            // 🔥 Кнопка удаления (SVG корзина) - только для своих
+            const deleteBtn = (isMy && msgId) ? `
+        <span onclick="event.stopPropagation(); deleteLeycoreMessage('${msgId}')" style="cursor:pointer; margin-left:8px; opacity:0.6; display:inline-flex; align-items:center;" title="Удалить">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff2a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+        </span>` : '';
+
+            // 🔥 Выпадающая кнопка "Ответить" (SVG стрелка)
+            const replyBtnHTML = msgId ? `
+        <div class="msgr-reply-action-btn" onclick="event.stopPropagation(); startReply('${msgId}', '${text.replace(/'/g, "\\'")}')" title="Ответить">
+            <svg viewBox="0 0 24 24">
+                <polyline points="9 17 4 12 9 7"></polyline>
+                <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+            </svg>
+        </div>
+    ` : '';
+
+            // 🔥 Блок цитаты (если это ответ)
+            const quoteBlock = replyText ? `
+        <div style="background: rgba(255, 215, 0, 0.1); border-left: 3px solid #ffd700; padding: 4px 8px; margin-bottom: 6px; border-radius: 4px; font-size: 0.75rem; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            ${replyText}
+        </div>
+    ` : '';
+
             let timeStr = '';
             if (msgTime) {
                 const dateObj = new Date(msgTime);
@@ -26934,14 +27202,17 @@
                     timeStr = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 }
             } else {
-                const now = new Date();
-                timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             }
 
             div.innerHTML = `
-        <div class="sender-name">${sender} ${deleteBtn}</div>
+        <div class="sender-name" style="display:flex; align-items:center; gap:5px;">
+            ${sender} ${deleteBtn}
+        </div>
+        ${quoteBlock}
         <div style="word-break: break-word;">${text}</div>
         <div style="font-size: 0.6rem; color: rgba(255,255,255,0.4); text-align: ${isMy ? 'right' : 'left'}; margin-top: 4px;">${timeStr}</div>
+        ${replyBtnHTML}
     `;
 
             box.appendChild(div);
@@ -27089,7 +27360,7 @@
                                 lastDate = currentDateString;
                             }
 
-                            appendMsgUI(isMy ? 'Вы' : displayTitle, m.message_text, isMy, m.id, m.created_at);
+                            appendMsgUI(isMy ? 'Вы' : displayTitle, m.message_text, isMy, m.id, m.created_at, m.reply_text || null);
                         });
                     } else {
                         box.innerHTML = '<div style="color:#666; text-align:center; margin-top:20px;">Напишите первое сообщение!</div>';
@@ -27573,6 +27844,77 @@
                 .subscribe();
         }
 
+        // Переменная для хранения ID чата, который сейчас в меню
+        let contextMenuChatId = null;
+
+        function showChatContextMenu(e, chatId, element) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (chatId === 'bobnit-chat') return;
+
+            contextMenuChatId = chatId;
+            const menu = document.getElementById('msgr-context-menu');
+            const chatsContainer = document.getElementById('msgr-chats-container'); // Контейнер, где лежат чаты
+
+            // 1. Показываем меню, чтобы узнать размеры
+            menu.style.display = 'block';
+            menu.style.opacity = '0';
+
+            // 2. Получаем размеры меню и элемента
+            const menuHeight = menu.offsetHeight;
+            const menuWidth = menu.offsetWidth;
+            const rect = element.getBoundingClientRect();
+            const containerRect = chatsContainer.getBoundingClientRect();
+
+            // 3. Позиционируем относительно контейнера чатов (а не экрана)
+            // Вычисляем позицию элемента относительно контейнера
+            let relativeTop = rect.top - containerRect.top + chatsContainer.scrollTop;
+
+            // 4. Проверяем, влезает ли меню снизу
+            let topPos = relativeTop + rect.height + 5; // Чуть ниже чата
+
+            // Если меню вылезает за нижнюю границу контейнера, открываем вверх
+            if (topPos + menuHeight > chatsContainer.scrollHeight) {
+                topPos = relativeTop - menuHeight - 5;
+            }
+
+            // 5. Ставим позицию по левому краю (с небольшим отступом)
+            let leftPos = 10; // Всегда с небольшим отступом от левого края
+            // Если чат слишком широкий, можно центрировать по нему:
+            // leftPos = (rect.width - menuWidth) / 2;
+
+            // 6. Применяем стили
+            menu.style.top = `${topPos}px`;
+            menu.style.left = `${leftPos}px`;
+            menu.style.opacity = '1';
+
+            // 🔥 Меняем родителя! Перемещаем меню внутрь контейнера чатов, чтобы оно скроллилось вместе с ними
+            if (menu.parentElement !== chatsContainer) {
+                chatsContainer.appendChild(menu);
+            }
+        }
+
+        // Закрытие меню при клике вне его
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById('msgr-context-menu');
+            if (menu && menu.style.display === 'block' && !menu.contains(e.target)) {
+                menu.style.display = 'none';
+            }
+        });
+
+        // Подтверждение удаления из меню
+        function confirmDeleteChatFromMenu() {
+            const menu = document.getElementById('msgr-context-menu');
+            menu.style.display = 'none';
+
+            if (contextMenuChatId) {
+                // Вызываем твою существующую функцию удаления
+                deleteLeycoreChat(null, contextMenuChatId);
+                contextMenuChatId = null;
+            }
+        }
+
 
         // ==========================================================================
         // 🧠 МИНИ-НЕЙРОСЕТЬ БОБНИТА v6.0 (200+ МАТОВ, КОРНЕЙ И ТОКСИЧНЫХ СИНАПСОВ)
@@ -27990,14 +28332,20 @@
                                 chat_id: msgrActiveChatId,
                                 sender_id: msgrCurrentCoreID,
                                 message_text: finalText,
-                                is_encrypted: isEncrypted
+                                is_encrypted: isEncrypted,
+                                reply_to: window.msgrReplyToId || null,      // 🔥 НОВОЕ
+                                reply_text: window.msgrReplyToText || null   // 🔥 НОВОЕ
                             }])
                             .select()
                             .single();
 
                         if (data) {
-                            appendMsgUI('Вы', text, true, data.id, new Date().toISOString());
+                            // Передаем reply_text, чтобы цитата отобразилась сразу
+                            appendMsgUI('Вы', text, true, data.id, new Date().toISOString(), window.msgrReplyToText || null);
                             playSendMessageSound();
+
+                            // Сбрасываем режим ответа
+                            if (typeof cancelReply === 'function') cancelReply();
                         }
                     } catch (e) {
                         console.error("Ошибка отправки сообщения:", e);
@@ -31033,12 +31381,36 @@
                 </button>
             </div>
 
+
+            <!-- Плашка "Ответ на сообщение" (скрыта по умолчанию) -->
+            <div id="msgr-reply-preview"
+                style="display: none; background: rgba(255, 215, 0, 0.1); border-left: 3px solid #ffd700; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px; position: relative;">
+                <div style="font-size: 0.7rem; color: #ffd700; font-weight: bold;">Ответ на сообщение:</div>
+                <div id="msgr-reply-text"
+                    style="font-size: 0.8rem; color: #ddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90%;">
+                </div>
+                <button onclick="cancelReply()"
+                    style="position: absolute; right: 8px; top: 8px; background: none; border: none; color: #ff2a5f; cursor: pointer; font-size: 1rem; line-height: 1;">✕</button>
+            </div>
+
             <!-- Поле ввода -->
             <div class="msgr-input-bar">
                 <input type="text" id="msgr-input-text" placeholder="Напишите сообщение..."
                     onkeydown="if(event.key==='Enter') { event.preventDefault(); sendLeycoreMessage(); }">
                 <button type="button" class="msgr-send-btn" onclick="sendLeycoreMessage()">➤</button>
             </div>
+        </div>
+
+
+        <!-- 🔥 КОНТЕКСТНОЕ МЕНЮ ДЛЯ ЧАТОВ -->
+        <div id="msgr-context-menu" class="msgr-context-menu">
+            <button onclick="confirmDeleteChatFromMenu()">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Удалить чат у обоих</span>
+            </button>
         </div>
 
 
@@ -31069,6 +31441,8 @@
                 Загружаем чаты...
             </div>
         </div>
+
+
     </div>
 
     <!-- 🔐 МОДАЛКА ВВОДА ПАРОЛЯ -->
