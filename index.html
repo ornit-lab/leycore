@@ -18385,6 +18385,1366 @@
             fill: none;
             stroke-width: 2;
         }
+
+
+
+        /* ==========================================================================
+   🚀 LEYCORE MESSENGER UPGRADE — ШАГ 1 (70% ПК + ВОРОТНИЧОК + АНИМАЦИИ)
+   ========================================================================== */
+
+/* 1. 70% ОТ ОКНА САЙТА НА ПК (МОБИЛКА <=768px ОСТАЕТСЯ 100vw/100dvh) */
+@media (min-width: 769px) {
+    #leycore-messenger-modal {
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translate(-50%, -50%) !important;
+        width: 70vw !important;
+        height: 76vh !important;
+        min-width: 920px !important;
+        min-height: 600px !important;
+        max-width: 95vw !important;
+        max-height: 92vh !important;
+        transition: opacity 0.25s ease, transform 0.25s ease !important;
+    }
+
+    .msgr-sidebar {
+        width: 310px !important;
+        min-width: 310px !important;
+        max-width: 310px !important;
+    }
+
+    .msgr-modal-subview {
+        width: 310px !important;
+    }
+}
+
+/* 2. ПЛАВНАЯ АНИМАЦИЯ ОКНА НАСТРОЕК / ПРОФИЛЯ / ПОИСКА */
+#msgr-subview-panel.msgr-modal-subview {
+    display: flex !important;
+    opacity: 0 !important;
+    transform: translateX(-24px) scale(0.98) !important;
+    pointer-events: none !important;
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    z-index: 99999 !important;
+}
+
+#msgr-subview-panel.msgr-modal-subview.is-open {
+    opacity: 1 !important;
+    transform: translateX(0) scale(1) !important;
+    pointer-events: auto !important;
+}
+
+/* 3. SVG-ШЕСТЕРЕНКА НАСТРОЕК */
+.msgr-settings-gear-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 215, 0, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    color: #ffd700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msgr-settings-gear-btn svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msgr-settings-gear-btn:hover {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: #ffd700;
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+}
+
+.msgr-settings-gear-btn:hover svg {
+    transform: rotate(90deg);
+}
+
+.my-custom-status {
+    font-size: 0.68rem;
+    color: #b794f4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+/* 4. ВОРОТНИЧОК НАВИГАЦИИ (СВЁРТОК С 4 ВЕРТИКАЛЬНЫМИ КНОПКАМИ) */
+.msgr-collar-wrap {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.msgr-collar-toggle {
+    width: 100%;
+    padding: 9px 12px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(176, 38, 255, 0.12));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    color: #ffd700;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.msgr-collar-toggle:hover {
+    border-color: #ffd700;
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.2);
+}
+
+.msgr-collar-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.msgr-collar-label svg {
+    width: 16px;
+    height: 16px;
+}
+
+.msgr-collar-chevron {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.28s ease;
+}
+
+.msgr-collar-wrap.open .msgr-collar-chevron {
+    transform: rotate(180deg);
+}
+
+.msgr-collar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.25s ease,
+                margin-top 0.25s ease;
+}
+
+.msgr-collar-wrap.open .msgr-collar-menu {
+    max-height: 260px;
+    opacity: 1;
+    margin-top: 8px;
+}
+
+.msgr-collar-item {
+    width: 100%;
+    padding: 9px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.msgr-collar-item svg {
+    width: 17px;
+    height: 17px;
+    stroke: #ffd700;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.msgr-collar-item:hover {
+    background: rgba(255, 215, 0, 0.14);
+    border-color: rgba(255, 215, 0, 0.55);
+    transform: translateX(3px);
+}
+
+/* 5. НЕУБИВАЕМОЕ КОНТЕКСТНОЕ МЕНЮ ЧАТА (УДАЛИТЬ ЧАТ У ОБОИХ) */
+#msgr-context-menu.msgr-context-menu {
+    position: fixed !important;
+    z-index: 99999999 !important;
+    display: none;
+    min-width: 195px;
+    padding: 6px;
+    background: rgba(16, 6, 28, 0.98) !important;
+    border: 1px solid rgba(255, 42, 95, 0.5) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 42, 95, 0.2) !important;
+    backdrop-filter: blur(12px);
+}
+
+#msgr-context-menu.msgr-context-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #ff4d79;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+#msgr-context-menu.msgr-context-menu button:hover {
+    background: rgba(255, 42, 95, 0.16);
+}
+
+#msgr-context-menu.msgr-context-menu svg {
+    width: 16px;
+    height: 16px;
+    stroke: #ff4d79;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   💬 LEYCORE MESSENGER UPGRADE — ШАГ 2 (МЕНЮ СООБЩЕНИЙ, РЕДАКТИРОВАНИЕ, УДАЛЕНИЕ)
+   ========================================================================== */
+
+/* Сносим старую вылетающую стрелку поверх времени */
+.msgr-reply-action-btn {
+    display: none !important;
+}
+
+.msgr-msg {
+    cursor: pointer;
+    transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.msgr-msg:active {
+    transform: scale(0.985);
+}
+
+.msgr-msg.is-menu-target {
+    filter: brightness(1.16);
+    box-shadow: 0 0 0 1.5px rgba(255, 215, 0, 0.75), 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+.msgr-msg-body {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.msgr-msg-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.62rem;
+    color: rgba(255, 255, 255, 0.52);
+    margin-top: 5px;
+}
+
+.msgr-msg.my .msgr-msg-footer {
+    justify-content: flex-end;
+}
+
+.msgr-edited-tag {
+    font-style: italic;
+    color: rgba(255, 215, 0, 0.85);
+}
+
+/* Всплывающее меню по клику на сообщение */
+#msgr-msg-action-menu {
+    position: fixed;
+    z-index: 99999999;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 205px;
+    padding: 7px;
+    background: rgba(14, 6, 26, 0.98);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.9), 0 0 22px rgba(176, 38, 255, 0.25);
+    backdrop-filter: blur(14px);
+    animation: msgrMenuPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes msgrMenuPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.msgr-msg-menu-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    color: #f3efff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.msgr-msg-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+
+.msgr-msg-menu-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* Цвета SVG-иконок по параметрам */
+.msgr-msg-menu-btn.act-edit svg { stroke: #ffd700; filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.45)); }
+.msgr-msg-menu-btn.act-copy svg { stroke: #00f0ff; filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.45)); }
+.msgr-msg-menu-btn.act-reply svg { stroke: #c084fc; filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.45)); }
+.msgr-msg-menu-btn.act-del svg { stroke: #ff2a5f; filter: drop-shadow(0 0 5px rgba(255, 42, 95, 0.5)); }
+.msgr-msg-menu-btn.act-del { color: #ff6b8f; }
+
+.msgr-msg-menu-btn.act-del-me svg { stroke: #ffaa00; }
+.msgr-msg-menu-btn.act-del-both svg { stroke: #ff2a5f; }
+.msgr-msg-menu-btn.act-del-both { color: #ff4d79; }
+.msgr-msg-menu-btn.act-back {
+    color: #9b95ad;
+    font-size: 0.74rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    margin-top: 2px;
+    padding-top: 8px;
+    border-radius: 0 0 9px 9px;
+}
+
+.msgr-msg-menu-title {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #ff6b8f;
+    font-weight: 800;
+    padding: 4px 10px 6px;
+}
+
+/* Плашка режима редактирования над полем ввода */
+#msgr-edit-preview {
+    display: none;
+    background: rgba(0, 240, 255, 0.08);
+    border-left: 3px solid #ffd700;
+    padding: 8px 34px 8px 12px;
+    margin: 0 12px 6px;
+    border-radius: 7px;
+    position: relative;
+}
+
+#msgr-edit-preview .edit-label {
+    font-size: 0.7rem;
+    color: #ffd700;
+    font-weight: 800;
+}
+
+#msgr-edit-preview .edit-text {
+    font-size: 0.78rem;
+    color: #ddd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#msgr-edit-preview .edit-cancel {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #ff2a5f;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Мини-тост (Скопировано / Удалено / Отредактировано) */
+#msgr-toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(18, 8, 32, 0.96);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: #ffd700;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    z-index: 999999999;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#msgr-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+
+
+
+
+/* ==========================================================================
+   📸🎙️📢 LEYCORE MESSENGER UPGRADE — ШАГ 3 (МЕДИА + ГОЛОС + КАНАЛЫ)
+   ========================================================================== */
+
+.msgr-input-bar {
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.msgr-tool-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffd700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.msgr-tool-btn:hover {
+    background: rgba(255, 215, 0, 0.16);
+    border-color: #ffd700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+}
+
+.msgr-tool-btn svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.msgr-tool-btn.mic-btn {
+    color: #00f0ff;
+    border-color: rgba(0, 240, 255, 0.28);
+}
+
+.msgr-tool-btn.mic-btn:hover {
+    background: rgba(0, 240, 255, 0.14);
+    border-color: #00f0ff;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+}
+
+/* Панель записи голосового */
+#msgr-voice-rec-bar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(22, 6, 30, 0.96);
+    border-top: 1px solid rgba(255, 42, 95, 0.45);
+    flex-shrink: 0;
+}
+
+.msgr-rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff2a5f;
+    box-shadow: 0 0 10px #ff2a5f;
+    animation: msgrRecPulse 0.9s infinite alternate;
+    flex-shrink: 0;
+}
+
+@keyframes msgrRecPulse {
+    from { opacity: 0.45; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+.msgr-rec-timer {
+    font-family: monospace;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #fff;
+    min-width: 44px;
+}
+
+.msgr-rec-meter-wrap {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+#msgr-rec-meter-fill {
+    width: 10%;
+    height: 100%;
+    background: linear-gradient(90deg, #00f0ff, #ff007f, #ffd700);
+    border-radius: 99px;
+    transition: width 0.06s linear;
+}
+
+.msgr-rec-cancel {
+    background: rgba(255, 42, 95, 0.15);
+    border: 1px solid rgba(255, 42, 95, 0.45);
+    color: #ff6b8f;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.msgr-rec-send {
+    background: linear-gradient(135deg, #00ff66, #00c4ff);
+    border: none;
+    color: #000;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* Превью прикреплённого фото перед отправкой */
+#msgr-photo-preview-bar {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: rgba(16, 8, 28, 0.96);
+    border-top: 1px solid rgba(255, 215, 0, 0.25);
+    flex-shrink: 0;
+}
+
+#msgr-photo-preview-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid #ffd700;
+}
+
+/* Картинка внутри сообщения */
+.msgr-chat-photo {
+    display: block;
+    max-width: 100%;
+    max-height: 290px;
+    border-radius: 10px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    cursor: zoom-in;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Плеер голосового сообщения внутри пузыря */
+.msgr-voice-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 205px;
+    padding: 4px 2px;
+}
+
+.msgr-voice-play-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 215, 0, 0.92);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+}
+
+.msgr-voice-play-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+.msgr-voice-track {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.msgr-voice-bar-bg {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 99px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.msgr-voice-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: #ffd700;
+    border-radius: 99px;
+}
+
+.msgr-voice-time {
+    font-size: 0.66rem;
+    font-family: monospace;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* Лайтбокс для просмотра фото на весь экран */
+#msgr-photo-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 2, 12, 0.94);
+    backdrop-filter: blur(8px);
+    z-index: 999999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#msgr-photo-lightbox img {
+    max-width: 94vw;
+    max-height: 88vh;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+#msgr-photo-lightbox .lb-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    background: rgba(20, 8, 35, 0.9);
+    color: #ffd700;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Панель подписки на канал (внизу вместо поля ввода для зрителей) */
+#msgr-channel-sub-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(12, 5, 24, 0.95);
+    border-top: 1px solid rgba(255, 215, 0, 0.22);
+    flex-shrink: 0;
+}
+
+.msgr-feed-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.msgr-feed-tab {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ccc;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.msgr-feed-tab.active {
+    background: rgba(255, 215, 0, 0.18);
+    border-color: #ffd700;
+    color: #ffd700;
+}
+
+.msgr-channel-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 215, 0, 0.18);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.msgr-channel-card:hover {
+    border-color: rgba(255, 215, 0, 0.55);
+}
+
+
+
+
+/* ==========================================================================
+   🚀 LEYCORE MESSENGER UPGRADE — ШАГ 4 (3D БЕЗ НАГРЕВА + ПОИСКОВИКИ + CTRL+F)
+   ========================================================================== */
+
+/* 1. ТАКТИЛЬНЫЕ 3D-КНОПКИ БЕЗ МЫЛЬНЫХ ТЕНЕЙ (НЕ ГРЕЮТ МОБИЛКУ) */
+.msgr-3d-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 4px solid #000;
+    transform: translateY(0);
+    transition: transform 0.08s ease, border-bottom-width 0.08s ease, filter 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.msgr-3d-btn:hover {
+    filter: brightness(1.08);
+}
+
+.msgr-3d-btn:active {
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+    margin-bottom: 3px;
+}
+
+/* Варианты 3D-кнопок (золотой, розово-фиолетовый, циан, темный металл) */
+.msgr-3d-gold {
+    background: linear-gradient(180deg, #ffe259 0%, #ffb700 100%);
+    color: #140a00;
+    border-color: #fff3b0;
+    border-bottom-color: #9e6800;
+}
+
+.msgr-3d-cyber {
+    background: linear-gradient(180deg, #ff2a85 0%, #b018c7 100%);
+    color: #ffffff;
+    border-color: rgba(255, 160, 210, 0.55);
+    border-bottom-color: #5a006e;
+}
+
+.msgr-3d-emerald {
+    background: linear-gradient(180deg, #1aff8c 0%, #00b85c 100%);
+    color: #021a0d;
+    border-color: #a6ffcf;
+    border-bottom-color: #006633;
+}
+
+.msgr-3d-dark {
+    background: linear-gradient(180deg, #1f1436 0%, #130b24 100%);
+    color: #e4dcff;
+    border-color: rgba(169, 199, 255, 0.25);
+    border-bottom-color: #070310;
+}
+
+/* Стильные многослойные рамки для инпутов и карточек в сабвью (без blur) */
+.msgr-stylish-field {
+    width: 100%;
+    padding: 11px 13px;
+    background: #090616;
+    border: 1px solid rgba(138, 92, 246, 0.42);
+    border-left: 3px solid #ffd700;
+    border-radius: 10px;
+    color: #f4f1ff;
+    font-size: 0.84rem;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.msgr-stylish-field:focus {
+    background: #0d0822;
+    border-color: #ffd700;
+}
+
+.msgr-stylish-card {
+    background: linear-gradient(180deg, rgba(25, 14, 46, 0.92) 0%, rgba(12, 6, 24, 0.96) 100%);
+    border: 1px solid rgba(255, 215, 0, 0.22);
+    border-top: 2px solid rgba(255, 215, 0, 0.55);
+    border-bottom: 3px solid #05020c;
+    border-radius: 13px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* 3D Табы в Ленте каналов ("Каналы" / "Свежие посты") */
+.msgr-feed-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.msgr-feed-tab {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #1b1130 0%, #10091e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 3px solid #05020a;
+    color: #bfb8d6;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+}
+
+.msgr-feed-tab:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+}
+
+.msgr-feed-tab.active {
+    background: linear-gradient(180deg, #3b2806 0%, #241703 100%);
+    border-color: #ffd700;
+    border-bottom-color: #8c6200;
+    color: #ffd700;
+}
+
+/* 2. КОСМИЧЕСКИЙ ПОИСКОВИК ИЗ UIVERSE (ИЗОЛИРОВАН И ОПТИМИЗИРОВАН ПОД ШИРИНУ ПАНЕЛИ) */
+.msgr-cosmos-wrap {
+    position: relative;
+    width: 100%;
+    padding: 2px;
+    border-radius: 13px;
+    background: linear-gradient(125deg, #2a3875 0%, #090c26 42%, #4d6dff 100%);
+    border-bottom: 3px solid #040614;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.msgr-cosmos-wrap:focus-within {
+    background: linear-gradient(125deg, #6e8cff 0%, #20124d 45%, #ff2a85 100%);
+}
+
+.msgr-cosmos-main {
+    position: relative;
+    width: 100%;
+    height: 46px;
+    background: #05071b;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.msgr-cosmos-search-ico {
+    position: absolute;
+    left: 13px;
+    width: 19px;
+    height: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.msgr-cosmos-input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #c4d8ff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0 48px 0 40px;
+    box-sizing: border-box;
+}
+
+.msgr-cosmos-input::placeholder {
+    color: #6e8cff;
+    opacity: 0.82;
+}
+
+.msgr-cosmos-mask {
+    pointer-events: none;
+    width: 55px;
+    height: 20px;
+    position: absolute;
+    right: 46px;
+    top: 13px;
+    background: linear-gradient(90deg, transparent, #05071b);
+}
+
+.msgr-cosmos-main:focus-within .msgr-cosmos-mask {
+    display: none;
+}
+
+/* Правая иконка раздела в космической крутящейся рамке */
+.msgr-cosmos-badge-border {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.msgr-cosmos-badge-border::before {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-image: conic-gradient(
+        transparent 0%,
+        #4d6dff 18%,
+        transparent 45%,
+        #6e8cff 68%,
+        transparent 100%
+    );
+    animation: msgrBadgeSpin 3.6s linear infinite;
+}
+
+.msgr-cosmos-badge-border.is-heart::before {
+    background-image: conic-gradient(
+        transparent 0%,
+        #ff2a5f 20%,
+        transparent 45%,
+        #ff7597 70%,
+        transparent 100%
+    );
+}
+
+.msgr-cosmos-badge-border.is-feed::before {
+    background-image: conic-gradient(
+        transparent 0%,
+        #ffd700 20%,
+        transparent 45%,
+        #ff007f 70%,
+        transparent 100%
+    );
+}
+
+@keyframes msgrBadgeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.msgr-cosmos-badge-inner {
+    position: relative;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #1c2452 0%, #05071b 60%, #242f66 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.msgr-cosmos-badge-inner svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* 3. АНИМИРОВАННЫЙ CTRL+F ПОИСК ВНУТРИ ШАПКИ ЧАТА */
+.msgr-chat-find-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    gap: 4px;
+}
+
+.msgr-chat-find-input {
+    border: none;
+    height: 36px;
+    width: 36px;
+    padding: 0 36px 0 0;
+    outline: none;
+    border-radius: 50%;
+    background-color: #7e4fd4;
+    border-bottom: 3px solid #4c2889;
+    color: #fff;
+    font-size: 0.8rem;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: width 0.42s cubic-bezier(0, 0.11, 0.35, 1.45),
+                border-radius 0.35s ease,
+                background-color 0.25s ease,
+                padding 0.25s ease;
+}
+
+.msgr-chat-find-input::placeholder {
+    color: transparent;
+}
+
+.msgr-chat-find-wrap.open .msgr-chat-find-input {
+    width: 185px;
+    border-radius: 0;
+    background-color: transparent;
+    border-bottom: 3px solid #7e4fd4;
+    padding: 0 34px 0 6px;
+    cursor: text;
+}
+
+.msgr-chat-find-wrap.open .msgr-chat-find-input::placeholder {
+    color: #9e93bd;
+}
+
+.msgr-chat-find-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.msgr-chat-find-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.msgr-chat-find-nav {
+    display: none;
+    align-items: center;
+    gap: 3px;
+    background: rgba(18, 8, 34, 0.96);
+    border: 1px solid rgba(126, 79, 212, 0.55);
+    border-radius: 8px;
+    padding: 2px 5px;
+}
+
+.msgr-chat-find-wrap.open.has-query .msgr-chat-find-nav {
+    display: flex;
+}
+
+.msgr-find-counter {
+    font-size: 0.68rem;
+    font-family: monospace;
+    color: #d6c4ff;
+    padding: 0 3px;
+    white-space: nowrap;
+}
+
+.msgr-find-nav-btn {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(126, 79, 212, 0.25);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.msgr-find-nav-btn:hover {
+    background: #7e4fd4;
+}
+
+mark.msgr-find-mark {
+    background: rgba(255, 215, 0, 0.35);
+    color: #fff;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+mark.msgr-find-mark.active {
+    background: #ffd700;
+    color: #000;
+    font-weight: 800;
+}
+
+.msgr-msg.msgr-find-active-bubble {
+    border: 1.5px solid #ffd700 !important;
+}
+
+@media (max-width: 560px) {
+    .msgr-chat-find-wrap.open {
+        position: fixed;
+        top: 10px;
+        right: 54px;
+        left: 12px;
+        z-index: 9999;
+        background: #0d051a;
+        padding: 4px 8px;
+        border-radius: 10px;
+        border: 1px solid #7e4fd4;
+    }
+    .msgr-chat-find-wrap.open .msgr-chat-find-input {
+        flex: 1;
+        width: auto;
+    }
+}
+
+
+
+/* ==========================================================================
+   🖤 UIVERSE СКОЛЬЗЯЩИЕ SVG-КНОПКИ ("НАЙТИ И НАПИСАТЬ", "КАНАЛЫ", "СВЕЖИЕ ПОСТЫ")
+   ========================================================================== */
+.msgr-uiverse-btn {
+    position: relative;
+    width: 100%;
+    padding: 12px 16px;
+    background: #171324;
+    color: #e9e4f5;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 3px solid #06040c;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.msgr-uiverse-svg-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msgr-uiverse-btn svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    color: #9e96b8;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.msgr-uiverse-text {
+    display: inline-block;
+    margin-left: 9px;
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 1;
+    transition: max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.22s ease,
+                margin-left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover-эффект из Uiverse: черный фон, текст растворяется, SVG вылетает в центр */
+.msgr-uiverse-btn:hover {
+    background: #040208;
+    border-color: rgba(255, 215, 0, 0.55);
+}
+
+.msgr-uiverse-btn:hover .msgr-uiverse-svg-wrap {
+    transform: scale(1.22);
+}
+
+.msgr-uiverse-btn:hover svg {
+    transform: scale(1.1);
+    color: #ffd700;
+}
+
+.msgr-uiverse-btn:hover .msgr-uiverse-text {
+    max-width: 0;
+    opacity: 0;
+    margin-left: 0;
+}
+
+.msgr-uiverse-btn:active {
+    transform: scale(0.95);
+}
+
+/* Компактная вариация для табов в Ленте ("Каналы" / "Свежие посты") */
+.msgr-uiverse-btn.msgr-uiverse-tab {
+    flex: 1;
+    padding: 10px 10px;
+    font-size: 0.78rem;
+    border-radius: 12px;
+}
+
+.msgr-uiverse-btn.msgr-uiverse-tab.active {
+    background: #221738;
+    border-color: #ffd700;
+    border-bottom-color: #8f6500;
+    color: #ffd700;
+}
+
+.msgr-uiverse-btn.msgr-uiverse-tab.active svg {
+    color: #ffd700;
+}
+
+.msgr-uiverse-btn.msgr-uiverse-tab.active:hover {
+    background: #040208;
+}
+
+
+
+/* ==========================================================================
+   🖤 БРОНЕБОЙНЫЙ ФИКС: СНОСИМ ГЛОБАЛЬНЫЙ ОРАНЖЕВЫЙ ГРАДИЕНТ С КНОПОК
+   ========================================================================== */
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn,
+#leycore-messenger-modal button.msgr-uiverse-btn {
+    background: #212121 !important;
+    background-color: #212121 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-bottom: 3px solid #090909 !important;
+    border-radius: 15px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    padding: 12px 16px !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn svg,
+#leycore-messenger-modal button.msgr-uiverse-btn svg {
+    color: rgb(155, 153, 153) !important;
+    stroke: currentColor !important;
+    fill: none !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn .msgr-uiverse-text,
+#leycore-messenger-modal button.msgr-uiverse-btn .msgr-uiverse-text {
+    color: #ffffff !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn:hover,
+#leycore-messenger-modal button.msgr-uiverse-btn:hover {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    border-color: rgba(255, 215, 0, 0.55) !important;
+    box-shadow: none !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn:hover svg,
+#leycore-messenger-modal button.msgr-uiverse-btn:hover svg {
+    color: #ffffff !important;
+}
+
+/* Активный таб в Ленте ("Каналы" / "Свежие посты") */
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn.msgr-uiverse-tab.active {
+    background: #171226 !important;
+    background-image: none !important;
+    border-color: #ffd700 !important;
+    border-bottom-color: #8f6500 !important;
+    color: #ffd700 !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn.msgr-uiverse-tab.active .msgr-uiverse-text,
+#leycore-messenger-modal #msgr-subview-panel button.msgr-uiverse-btn.msgr-uiverse-tab.active svg {
+    color: #ffd700 !important;
+}
+
+/* Заодно страхуем 3D-кнопки в других окнах ("Сохранить профиль", "Создать группу"), чтобы глобальный button на них тоже не лез */
+#leycore-messenger-modal button.msgr-3d-btn {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+#leycore-messenger-modal button.msgr-3d-btn.msgr-3d-gold {
+    background: linear-gradient(180deg, #ffe259 0%, #ffb700 100%) !important;
+    color: #140a00 !important;
+    border: 1px solid #fff3b0 !important;
+    border-bottom: 4px solid #9e6800 !important;
+}
+
+#leycore-messenger-modal button.msgr-3d-btn.msgr-3d-dark {
+    background: linear-gradient(180deg, #1f1436 0%, #130b24 100%) !important;
+    color: #e4dcff !important;
+    border: 1px solid rgba(169, 199, 255, 0.25) !important;
+    border-bottom: 4px solid #070310 !important;
+}
+
+#leycore-messenger-modal button.msgr-3d-btn.msgr-3d-emerald {
+    background: linear-gradient(180deg, #1aff8c 0%, #00b85c 100%) !important;
+    color: #021a0d !important;
+    border: 1px solid #a6ffcf !important;
+    border-bottom: 4px solid #006633 !important;
+}
+
     </style>
 
 
@@ -30995,6 +32355,2922 @@
             }
         });
 
+
+
+
+
+
+
+
+
+                // ==========================================================================
+        // ⚡️ LEYCORE MESSENGER UPGRADE — ШАГ 1 (JS ПАТЧ)
+        // ==========================================================================
+
+        let msgrMyCustomStatus = '';
+        let msgrMyPersonalChannelId = '';
+        let msgrMyPersonalChannelName = '';
+        let msgrActivePeerCoreID = null;
+
+        // 🗜️ УНИВЕРСАЛЬНОЕ КЛИЕНТСКОЕ СЖАТИЕ КАРТИНОК (ЧТОБЫ SUPABASE НЕ ЛЕГ)
+        function compressImageToDataURL(file, maxSide = 400, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Не удалось прочитать файл'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Файл не является картинкой'));
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxSide || height > maxSide) {
+                            if (width > height) {
+                                height = Math.round((height * maxSide) / width);
+                                width = maxSide;
+                            } else {
+                                width = Math.round((width * maxSide) / height);
+                                height = maxSide;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        // Пробуем WebP (самый легкий), если не поддерживается — JPEG
+                        let dataUrl = canvas.toDataURL('image/webp', quality);
+                        if (!dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 🎩 ВОРОТНИЧОК НАВИГАЦИИ
+        function toggleMsgrCollar(forceState = null) {
+            const wrap = document.querySelector('.msgr-collar-wrap');
+            if (!wrap) return;
+            if (forceState === true) wrap.classList.add('open');
+            else if (forceState === false) wrap.classList.remove('open');
+            else wrap.classList.toggle('open');
+        }
+
+        // 🎨 ПЛАВНОЕ ОТКРЫТИЕ / ЗАКРЫТИЕ ПОДМЕНЮ (НАСТРОЙКИ / ПОИСК / ПРОФИЛЬ)
+        function showMsgrSubview(title, html) {
+            const panel = document.getElementById('msgr-subview-panel');
+            if (!panel) return;
+            document.getElementById('msgr-subview-title').innerText = title;
+            document.getElementById('msgr-subview-content').innerHTML = html;
+
+            if (window.innerWidth <= 768) {
+                panel.style.setProperty('z-index', '9999999', 'important');
+                panel.style.setProperty('position', 'fixed', 'important');
+                panel.style.setProperty('top', '0', 'important');
+                panel.style.setProperty('left', '0', 'important');
+                panel.style.setProperty('width', '100vw', 'important');
+                panel.style.setProperty('height', '100vh', 'important');
+            } else {
+                panel.style.removeProperty('position');
+                panel.style.removeProperty('top');
+                panel.style.removeProperty('left');
+                panel.style.removeProperty('width');
+                panel.style.removeProperty('height');
+            }
+
+            requestAnimationFrame(() => {
+                panel.classList.add('is-open');
+            });
+        }
+
+        function closeMsgrSubview() {
+            const panel = document.getElementById('msgr-subview-panel');
+            if (panel) panel.classList.remove('is-open');
+        }
+
+        // 🔄 ПОДТЯГИВАЕМ СТАТУС И ЛИЧНЫЙ КАНАЛ ПРИ СТАРТЕ
+        const _origInitLeycoreMessenger = initLeycoreMessenger;
+        initLeycoreMessenger = async function () {
+            await _origInitLeycoreMessenger();
+            const myName = localStorage.getItem('leycore_username') || 'Гость Царства';
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                try {
+                    const { data } = await _supabase
+                        .from('user_profiles')
+                        .select('custom_status, personal_channel_id, personal_channel_name')
+                        .eq('user_name', myName)
+                        .single();
+
+                    if (data) {
+                        msgrMyCustomStatus = data.custom_status || '';
+                        msgrMyPersonalChannelId = data.personal_channel_id || '';
+                        msgrMyPersonalChannelName = data.personal_channel_name || '';
+                        const stEl = document.getElementById('msgr-my-status-preview');
+                        if (stEl) stEl.innerText = msgrMyCustomStatus;
+                    }
+                } catch (e) {
+                    console.warn('Проверь колонки custom_status / personal_channel в user_profiles:', e);
+                }
+            }
+        };
+
+        // ⚙️ НОВОЕ ОКНО НАСТРОЕК (АВАТАРКА + СТАТУС + ЛИЧНЫЙ КАНАЛ)
+        function openMsgrProfileEdit() {
+            tempAvatarBase64 = '';
+            const curAv = document.getElementById('msgr-my-avatar-img').src;
+            showMsgrSubview("Настройки профиля", `
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                        <img id="msgr-preview-avatar" src="${curAv}" style="width:86px; height:86px; border-radius:50%; object-fit:cover; border:2px solid #ffd700; box-shadow:0 0 18px rgba(255,215,0,0.3);">
+                        <label style="background:linear-gradient(135deg, #ff007f, #ffd700); color:#000; padding:8px 14px; border-radius:8px; font-weight:800; cursor:pointer; font-size:0.78rem;">
+                            📷 Сменить аватарку
+                            <input type="file" accept="image/*" onchange="handleAvatarFileSelect(this)" style="display:none;">
+                        </label>
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#ffd700; display:block; margin-bottom:5px; font-weight:700;">Статус:</label>
+                        <input type="text" id="msgr-edit-status-input" maxlength="60" value="${msgrMyCustomStatus.replace(/"/g, '&quot;')}"
+                            placeholder="Например: На массе / В коде..."
+                            style="width:100%; padding:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,215,0,0.3); color:#fff; border-radius:8px; font-size:0.83rem; box-sizing:border-box; outline:none;">
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#ffd700; display:block; margin-bottom:5px; font-weight:700;">Личный канал (если есть):</label>
+                        <input type="text" id="msgr-edit-channel-name" maxlength="50" value="${msgrMyPersonalChannelName.replace(/"/g, '&quot;')}"
+                            placeholder="Название или @тег канала"
+                            style="width:100%; padding:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.18); color:#fff; border-radius:8px; font-size:0.83rem; box-sizing:border-box; outline:none;">
+                        <div style="font-size:0.68rem; color:#888; margin-top:4px;">Будет отображаться у тебя в профиле для других людей.</div>
+                    </div>
+
+                    <button onclick="saveMsgrProfileSettings()" style="width:100%; padding:11px; background:linear-gradient(135deg, #ffd700, #ffaa00); color:#000; font-weight:900; border:none; border-radius:9px; cursor:pointer; margin-top:6px;">
+                        💾 Сохранить профиль
+                    </button>
+                </div>
+            `);
+        }
+
+        async function handleAvatarFileSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            try {
+                tempAvatarBase64 = await compressImageToDataURL(file, 360, 0.78);
+                const prev = document.getElementById('msgr-preview-avatar');
+                if (prev) prev.src = tempAvatarBase64;
+            } catch (e) {
+                alert('❌ Не удалось обработать фото');
+            }
+        }
+
+        async function handleGroupAvatarFileSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            try {
+                tempGroupAvatarBase64 = await compressImageToDataURL(file, 360, 0.78);
+                const prev = document.getElementById('msgr-group-preview-avatar');
+                if (prev) prev.src = tempGroupAvatarBase64;
+            } catch (e) {
+                alert('❌ Не удалось обработать фото группы');
+            }
+        }
+
+        async function saveMsgrProfileSettings() {
+            const myName = localStorage.getItem('leycore_username') || 'Гость Царства';
+            const statusVal = (document.getElementById('msgr-edit-status-input')?.value || '').trim();
+            const chanVal = (document.getElementById('msgr-edit-channel-name')?.value || '').trim();
+
+            const updatePayload = {
+                custom_status: statusVal,
+                personal_channel_name: chanVal
+            };
+
+            if (tempAvatarBase64) {
+                document.getElementById('msgr-my-avatar-img').src = tempAvatarBase64;
+                updatePayload.avatar_url = tempAvatarBase64;
+            }
+
+            msgrMyCustomStatus = statusVal;
+            msgrMyPersonalChannelName = chanVal;
+            const stEl = document.getElementById('msgr-my-status-preview');
+            if (stEl) stEl.innerText = statusVal;
+
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                const { error } = await _supabase
+                    .from('user_profiles')
+                    .update(updatePayload)
+                    .eq('user_name', myName);
+
+                if (error) {
+                    console.error('Ошибка сохранения профиля:', error);
+                    alert('⚠️ Ошибка сохранения в БД (проверь SQL для user_profiles)');
+                    return;
+                }
+            }
+            closeMsgrSubview();
+            alert('✅ Профиль обновлён!');
+        }
+
+        // 👤 ПРОСМОТР ПРОФИЛЯ СОБЕСЕДНИКА (КЛИК ПО ШАПКЕ ЧАТА)
+        const _origOpenPrivateChat = openLeycorePrivateChat;
+        openLeycorePrivateChat = async function (chatId, chatName, isEncrypted) {
+            msgrActivePeerCoreID = null;
+            await _origOpenPrivateChat(chatId, chatName, isEncrypted);
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                const { data: chatInfo } = await _supabase.from('chat_rooms').select('type, participants').eq('id', chatId).single();
+                if (chatInfo && chatInfo.type !== 'group' && Array.isArray(chatInfo.participants)) {
+                    msgrActivePeerCoreID = chatInfo.participants.find(id => id !== msgrCurrentCoreID) || null;
+                }
+            }
+        };
+
+        async function openActiveChatProfile() {
+            if (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat') {
+                showMsgrSubview("Профиль Бобнита", `
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center;">
+                        <img src="bobnit_thanos.jpg" style="width:92px; height:92px; border-radius:50%; object-fit:cover; border:2px solid #ffd700;">
+                        <div style="font-size:1.05rem; font-weight:900; color:#ffd700;">Бобнит (Танос-edition)</div>
+                        <div style="font-size:0.78rem; color:#00ff66;">● В сети (AI-Надзиратель)</div>
+                        <div style="background:rgba(255,255,255,0.05); padding:10px 12px; border-radius:10px; font-size:0.78rem; color:#ddd; width:100%; box-sizing:border-box;">
+                            Статус: Доедаю картонный бургер в облаке 🍔
+                        </div>
+                    </div>
+                `);
+                return;
+            }
+
+            if (!msgrActivePeerCoreID || typeof _supabase === 'undefined') return;
+            const { data: peer } = await _supabase.from('user_profiles').select('*').eq('core_id', msgrActivePeerCoreID).single();
+            if (!peer) return;
+
+            const av = peer.avatar_url || 'https://via.placeholder.com/150/ff007f/ffffff?text=U';
+            const channelBlock = peer.personal_channel_name
+                ? `<div style="width:100%; background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.35); border-radius:10px; padding:12px; box-sizing:border-box; text-align:left;">
+                        <div style="font-size:0.68rem; color:#ffd700; font-weight:800; text-transform:uppercase;">📢 Личный канал</div>
+                        <div style="font-size:0.9rem; color:#fff; font-weight:800; margin:4px 0 8px;">${peer.personal_channel_name}</div>
+                        <button onclick="openPersonalChannelFromProfile('${peer.personal_channel_id || ''}', '${peer.personal_channel_name.replace(/'/g, "\\'")}')"
+                            style="width:100%; padding:8px; background:linear-gradient(135deg, #ff007f, #ffd700); border:none; border-radius:8px; color:#000; font-weight:900; cursor:pointer; font-size:0.78rem;">
+                            Перейти и подписаться →
+                        </button>
+                   </div>`
+                : `<div style="font-size:0.75rem; color:#777;">Личный канал не привязан</div>`;
+
+            showMsgrSubview("Профиль пользователя", `
+                <div style="display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center;">
+                    <img src="${av}" style="width:92px; height:92px; border-radius:50%; object-fit:cover; border:2px solid #ffd700;">
+                    <div style="font-size:1.05rem; font-weight:900; color:#fff;">${peer.user_name}</div>
+                    <div style="font-size:0.72rem; color:#ffd700; font-family:monospace;">CoreID: ${peer.core_id}</div>
+                    <div style="width:100%; background:rgba(255,255,255,0.05); padding:10px; border-radius:10px; font-size:0.8rem; color:#ddd; box-sizing:border-box;">
+                        ${peer.custom_status ? `💬 ${peer.custom_status}` : 'Статус не указан'}
+                    </div>
+                    ${channelBlock}
+                </div>
+            `);
+        }
+
+        function openPersonalChannelFromProfile(channelId, channelName) {
+            // В Шаге 3 здесь откроется реальный канал с постами и кнопкой подписки!
+            openMsgrChannelsFeed(channelName);
+        }
+
+        // ✏️ ХАБ "СОЗДАТЬ" (ЗАКРЫТАЯ ГРУППА-ДЕЛИКАТЕС ИЛИ ПУБЛИЧНЫЙ КАНАЛ)
+        function openMsgrCreateHub() {
+            showMsgrSubview("Создать", `
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <p style="font-size:0.75rem; color:#aaa; margin:0;">Выбери формат комнаты:</p>
+
+                    <button onclick="openMsgrCreateGroup()" style="display:flex; align-items:center; gap:12px; padding:14px; background:rgba(176,38,255,0.12); border:1px solid rgba(176,38,255,0.45); border-radius:12px; color:#fff; cursor:pointer; text-align:left;">
+                        <span style="font-size:1.4rem;">👥</span>
+                        <div>
+                            <div style="font-weight:800; font-size:0.86rem;">Создать группу</div>
+                            <div style="font-size:0.7rem; color:#bbb;">Закрытый чат только по CoreID</div>
+                        </div>
+                    </button>
+
+                    <button onclick="openMsgrCreateChannelPlaceholder()" style="display:flex; align-items:center; gap:12px; padding:14px; background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.4); border-radius:12px; color:#fff; cursor:pointer; text-align:left;">
+                        <span style="font-size:1.4rem;">📢</span>
+                        <div>
+                            <div style="font-weight:800; font-size:0.86rem; color:#ffd700;">Создать канал</div>
+                            <div style="font-size:0.7rem; color:#bbb;">Публичный блог для общей Ленты</div>
+                        </div>
+                    </button>
+                </div>
+            `);
+        }
+
+        function openMsgrChannelsFeed(highlightName = '') {
+            showMsgrSubview("Лента каналов", `
+                <div style="text-align:center; padding:25px 10px; color:#ccc; font-size:0.82rem; line-height:1.5;">
+                    <div style="font-size:2rem; margin-bottom:10px;">📡</div>
+                    ${highlightName ? `<div style="color:#ffd700; font-weight:800; margin-bottom:8px;">Канал: ${highlightName}</div>` : ''}
+                    Лента публичных каналов, создание каналов с аватарками и подписки подключаются в <b>Шаге 3</b> сразу после сообщений и медиа!
+                </div>
+            `);
+        }
+
+        function openMsgrCreateChannelPlaceholder() {
+            showMsgrSubview("Создать канал", `
+                <div style="text-align:center; padding:25px 10px; color:#ccc; font-size:0.82rem; line-height:1.5;">
+                    <div style="font-size:2rem; margin-bottom:10px;">📢</div>
+                    Конструктор каналов с аватаркой, публикацией постов и выводом в общую Ленту встанет сюда на <b>Шаге 3</b>!
+                </div>
+            `);
+        }
+
+        // 🗑️ ЖЕЛЕЗОБЕТОННЫЙ ФИКС КОНТЕКСТНОГО МЕНЮ ЧАТА ("УДАЛИТЬ ЧАТ У ОБОИХ")
+        function showChatContextMenu(e, chatId, element) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            if (!chatId || chatId === 'bobnit-chat') return;
+
+            contextMenuChatId = chatId;
+            const menu = document.getElementById('msgr-context-menu');
+            if (!menu) return;
+
+            // Переселяем меню в body ОДИН РАЗ, чтобы loadLeycoreChatsList больше никогда его не сжигал!
+            if (menu.parentElement !== document.body) {
+                document.body.appendChild(menu);
+            }
+
+            menu.style.display = 'block';
+            menu.style.opacity = '1';
+
+            const rect = element.getBoundingClientRect();
+            const clickX = (e && e.clientX) ? e.clientX : rect.left + 30;
+            const clickY = (e && e.clientY) ? e.clientY : rect.bottom - 5;
+
+            const menuW = menu.offsetWidth || 200;
+            const menuH = menu.offsetHeight || 52;
+
+            let leftPos = Math.min(clickX, window.innerWidth - menuW - 12);
+            let topPos = Math.min(clickY, window.innerHeight - menuH - 12);
+            leftPos = Math.max(10, leftPos);
+            topPos = Math.max(10, topPos);
+
+            menu.style.left = `${leftPos}px`;
+            menu.style.top = `${topPos}px`;
+        }
+
+        // Чиним порядок удаления (сначала сообщения, потом комната)
+        async function deleteLeycoreChat(event, chatId) {
+            if (event) event.preventDefault();
+            if (!chatId) return;
+            if (!confirm("🗑️ Удалить этот диалог безвозвратно для себя и собеседника?")) return;
+
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                try {
+                    const { error: msgErr } = await _supabase.from('private_messages').delete().eq('chat_id', chatId);
+                    if (msgErr) console.warn('Удаление сообщений:', msgErr);
+
+                    const { error: roomErr } = await _supabase.from('chat_rooms').delete().eq('id', chatId);
+                    if (roomErr) {
+                        alert('❌ Не удалось удалить чат: ' + roomErr.message);
+                        return;
+                    }
+
+                    if (msgrActiveChatId === chatId) {
+                        openBobnitChatInMessenger();
+                    }
+                    await loadLeycoreChatsList();
+                } catch (e) {
+                    console.error("Ошибка при удалении чата:", e);
+                }
+            }
+        }
+
+
+
+
+                // ==========================================================================
+        // ⚡️ LEYCORE MESSENGER UPGRADE — ШАГ 2 (МЕНЮ СООБЩЕНИЙ + EDIT + DELETE)
+        // ==========================================================================
+
+        let msgrActiveMenuTarget = null;
+        let msgrEditingMsgId = null;
+        let msgrEditingLocalEl = null;
+
+        function escapeMsgrHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showMsgrToast(text) {
+            let toast = document.getElementById('msgr-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'msgr-toast';
+                document.body.appendChild(toast);
+            }
+            toast.innerText = text;
+            toast.classList.add('show');
+            clearTimeout(window._msgrToastTimer);
+            window._msgrToastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        // Гарантируем существование контейнера меню и плашки редактирования
+        function ensureStep2Elements() {
+            if (!document.getElementById('msgr-msg-action-menu')) {
+                const menu = document.createElement('div');
+                menu.id = 'msgr-msg-action-menu';
+                document.body.appendChild(menu);
+            }
+            if (!document.getElementById('msgr-edit-preview')) {
+                const inputBar = document.querySelector('#msgr-chat-area .msgr-input-bar');
+                if (inputBar && inputBar.parentElement) {
+                    const editBox = document.createElement('div');
+                    editBox.id = 'msgr-edit-preview';
+                    editBox.innerHTML = `
+                        <div class="edit-label">✏️ Редактирование сообщения:</div>
+                        <div id="msgr-edit-text" class="edit-text"></div>
+                        <button type="button" class="edit-cancel" onclick="cancelMsgrEdit()" title="Отмена">✕</button>
+                    `;
+                    inputBar.parentElement.insertBefore(editBox, inputBar);
+                }
+            }
+        }
+
+        // Переписываем appendMsgUI: БЕЗ мусорки над текстом, с защитой от дублей и кликом по пузырю
+        function appendMsgUI(sender, text, isMy, msgId, msgTime = null, replyText = null, isEdited = false) {
+            const box = document.getElementById('msgr-messages-box');
+            if (!box) return;
+
+            if (msgId && box.querySelector(`.msgr-msg[data-msg-id="${msgId}"]`)) {
+                return;
+            }
+
+            const div = document.createElement('div');
+            div.className = `msgr-msg ${isMy ? 'my' : 'other'}`;
+            div.dataset.msgId = msgId ? String(msgId) : '';
+            div.dataset.isMy = isMy ? '1' : '0';
+            div.dataset.rawText = String(text ?? '');
+            div.dataset.rawTime = msgTime ? String(msgTime) : '';
+
+            const quoteBlock = replyText ? `
+                <div style="background: rgba(255, 215, 0, 0.12); border-left: 3px solid #ffd700; padding: 4px 8px; margin-bottom: 6px; border-radius: 4px; font-size: 0.75rem; color: #cfc9df; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    ${escapeMsgrHtml(replyText)}
+                </div>
+            ` : '';
+
+            let timeStr = '';
+            if (msgTime) {
+                const dateObj = new Date(msgTime);
+                timeStr = !isNaN(dateObj)
+                    ? dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : String(msgTime);
+            } else {
+                timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+
+            div.innerHTML = `
+                <div class="sender-name">${escapeMsgrHtml(sender)}</div>
+                ${quoteBlock}
+                <div class="msgr-msg-body">${escapeMsgrHtml(text)}</div>
+                <div class="msgr-msg-footer">
+                    <span class="msgr-edited-tag" style="display:${isEdited ? 'inline' : 'none'};">ред.</span>
+                    <span>${escapeMsgrHtml(timeStr)}</span>
+                </div>
+            `;
+
+            div.addEventListener('click', (e) => {
+                // Если человек выделил текст курсором — не мешаем копировать вручную
+                const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+                if (sel.length > 0) return;
+                e.stopPropagation();
+                openMsgActionMenu(e, div);
+            });
+
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            updateMsgCounter(box.querySelectorAll('.msgr-msg').length);
+        }
+
+        // Открытие меню с 4 цветными SVG-иконками
+        function openMsgActionMenu(e, msgEl) {
+            ensureStep2Elements();
+            const menu = document.getElementById('msgr-msg-action-menu');
+            if (!menu) return;
+
+            // Закрываем меню при повторном клике на то же сообщение
+            if (menu.style.display === 'flex' && msgrActiveMenuTarget === msgEl) {
+                closeMsgActionMenu();
+                return;
+            }
+
+            document.querySelectorAll('.msgr-msg.is-menu-target').forEach(el => el.classList.remove('is-menu-target'));
+            msgEl.classList.add('is-menu-target');
+            msgrActiveMenuTarget = msgEl;
+
+            const isMy = msgEl.dataset.isMy === '1';
+            const msgId = msgEl.dataset.msgId;
+            const isBobnit = (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat');
+
+            renderMsgActionMainButtons(menu, isMy, msgId, isBobnit);
+            positionFloatingMenu(menu, e, msgEl);
+        }
+
+        function renderMsgActionMainButtons(menu, isMy, msgId, isBobnit) {
+            const canEdit = isMy && (!isBobnit || msgId === ''); // свои сообщения можно править
+            menu.innerHTML = `
+                ${canEdit ? `
+                <button type="button" class="msgr-msg-menu-btn act-edit" onclick="handleMsgMenuEdit()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span>Редактировать</span>
+                </button>` : ''}
+
+                <button type="button" class="msgr-msg-menu-btn act-copy" onclick="handleMsgMenuCopy()">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Копировать</span>
+                </button>
+
+                <button type="button" class="msgr-msg-menu-btn act-reply" onclick="handleMsgMenuReply()">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="9 17 4 12 9 7"></polyline>
+                        <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+                    </svg>
+                    <span>Ответить</span>
+                </button>
+
+                <button type="button" class="msgr-msg-menu-btn act-del" onclick="showMsgDeleteOptions()">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                    </svg>
+                    <span>Удалить</span>
+                </button>
+            `;
+        }
+
+        function showMsgDeleteOptions() {
+            const menu = document.getElementById('msgr-msg-action-menu');
+            const el = msgrActiveMenuTarget;
+            if (!menu || !el) return;
+
+            const isMy = el.dataset.isMy === '1';
+            const isBobnit = (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat');
+            const canDeleteBoth = !isBobnit && (isMy || msgrActiveChatType === 'private');
+
+            menu.innerHTML = `
+                <div class="msgr-msg-menu-title">Как удалить?</div>
+
+                <button type="button" class="msgr-msg-menu-btn act-del-me" onclick="executeMsgDelete('me')">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                    <span>У себя</span>
+                </button>
+
+                ${canDeleteBoth ? `
+                <button type="button" class="msgr-msg-menu-btn act-del-both" onclick="executeMsgDelete('both')">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    <span>У обоих</span>
+                </button>` : ''}
+
+                <button type="button" class="msgr-msg-menu-btn act-back" onclick="closeMsgActionMenu()">
+                    <span>✕ Отмена</span>
+                </button>
+            `;
+        }
+
+        function positionFloatingMenu(menu, e, targetEl) {
+            menu.style.display = 'flex';
+            const rect = targetEl.getBoundingClientRect();
+            const clickX = (e && e.clientX) ? e.clientX : rect.left + rect.width / 2;
+            const clickY = (e && e.clientY) ? e.clientY : rect.bottom;
+
+            const w = menu.offsetWidth || 210;
+            const h = menu.offsetHeight || 175;
+
+            const left = Math.max(10, Math.min(clickX - w / 2, window.innerWidth - w - 12));
+            let top = clickY + 8;
+            if (top + h > window.innerHeight - 12) {
+                top = Math.max(10, clickY - h - 8);
+            }
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+        }
+
+        function closeMsgActionMenu() {
+            const menu = document.getElementById('msgr-msg-action-menu');
+            if (menu) menu.style.display = 'none';
+            document.querySelectorAll('.msgr-msg.is-menu-target').forEach(el => el.classList.remove('is-menu-target'));
+            msgrActiveMenuTarget = null;
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('msgr-msg-action-menu');
+            if (menu && menu.style.display === 'flex' && !menu.contains(e.target)) {
+                closeMsgActionMenu();
+            }
+        });
+
+        // 1) КОПИРОВАТЬ
+        async function handleMsgMenuCopy() {
+            const text = msgrActiveMenuTarget?.dataset?.rawText || '';
+            closeMsgActionMenu();
+            if (!text) return;
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                }
+                showMsgrToast('📋 Скопировано в буфер!');
+            } catch (err) {
+                showMsgrToast('⚠️ Не удалось скопировать');
+            }
+        }
+
+        // 2) ОТВЕТИТЬ
+        function handleMsgMenuReply() {
+            const el = msgrActiveMenuTarget;
+            if (!el) return;
+            const msgId = el.dataset.msgId || 'local-reply';
+            const text = el.dataset.rawText || '';
+            closeMsgActionMenu();
+            startReply(msgId, text);
+        }
+
+        function startReply(msgId, text) {
+            cancelMsgrEdit();
+            window.msgrReplyToId = msgId;
+            window.msgrReplyToText = text;
+            const box = document.getElementById('msgr-reply-preview');
+            const textEl = document.getElementById('msgr-reply-text');
+            if (textEl) textEl.innerText = text;
+            if (box) box.style.display = 'block';
+            document.getElementById('msgr-input-text')?.focus();
+        }
+
+        function cancelReply() {
+            window.msgrReplyToId = null;
+            window.msgrReplyToText = null;
+            const box = document.getElementById('msgr-reply-preview');
+            if (box) box.style.display = 'none';
+        }
+
+        // 3) РЕДАКТИРОВАТЬ
+        function handleMsgMenuEdit() {
+            const el = msgrActiveMenuTarget;
+            if (!el) return;
+            ensureStep2Elements();
+            cancelReply();
+
+            msgrEditingMsgId = el.dataset.msgId || null;
+            msgrEditingLocalEl = el;
+
+            const rawText = el.dataset.rawText || '';
+            closeMsgActionMenu();
+
+            const editBox = document.getElementById('msgr-edit-preview');
+            const editText = document.getElementById('msgr-edit-text');
+            const input = document.getElementById('msgr-input-text');
+
+            if (editText) editText.innerText = rawText;
+            if (editBox) editBox.style.display = 'block';
+            if (input) {
+                input.value = rawText;
+                input.focus();
+            }
+        }
+
+        function cancelMsgrEdit() {
+            msgrEditingMsgId = null;
+            msgrEditingLocalEl = null;
+            const editBox = document.getElementById('msgr-edit-preview');
+            if (editBox) editBox.style.display = 'none';
+        }
+
+        async function submitMsgrMessageEdit() {
+            const input = document.getElementById('msgr-input-text');
+            const newText = (input?.value || '').trim();
+            if (!newText) {
+                showMsgrToast('⚠️ Сообщение не может быть пустым');
+                return;
+            }
+
+            const targetEl = msgrEditingLocalEl;
+            const targetId = msgrEditingMsgId;
+            const oldText = targetEl?.dataset?.rawText || '';
+
+            if (input) input.value = '';
+            cancelMsgrEdit();
+
+            // Если это чат с Бобнитом (правим локально в истории)
+            if (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat' || !targetId) {
+                if (targetEl) {
+                    targetEl.dataset.rawText = newText;
+                    const body = targetEl.querySelector('.msgr-msg-body');
+                    const tag = targetEl.querySelector('.msgr-edited-tag');
+                    if (body) body.innerText = newText;
+                    if (tag) tag.style.display = 'inline';
+                }
+                const history = JSON.parse(localStorage.getItem('leycore_bobnit_history') || '[]');
+                const idx = history.findIndex(m => m.isMy && m.text === oldText);
+                if (idx !== -1) {
+                    history[idx].text = newText;
+                    localStorage.setItem('leycore_bobnit_history', JSON.stringify(history));
+                }
+                showMsgrToast('✏️ Изменено');
+                return;
+            }
+
+            // Реальный чат в Supabase
+            if (typeof _supabase !== 'undefined' && _supabase && targetId) {
+                const { error } = await _supabase
+                    .from('private_messages')
+                    .update({ message_text: newText, is_edited: true })
+                    .eq('id', targetId);
+
+                if (error) {
+                    console.error('Ошибка редактирования:', error);
+                    alert('❌ Ошибка редактирования (проверь SQL для private_messages)');
+                    return;
+                }
+
+                if (targetEl) {
+                    targetEl.dataset.rawText = newText;
+                    const body = targetEl.querySelector('.msgr-msg-body');
+                    const tag = targetEl.querySelector('.msgr-edited-tag');
+                    if (body) body.innerText = newText;
+                    if (tag) tag.style.display = 'inline';
+                }
+                if (typeof playSendMessageSound === 'function') playSendMessageSound();
+                showMsgrToast('✏️ Сообщение обновлено');
+                loadLeycoreChatsList();
+            }
+        }
+
+        // Перехватываем отправку под режим Редактирования и Ответ для Бобнита
+        const _origSendLeycoreMessage = sendLeycoreMessage;
+        sendLeycoreMessage = async function (quickReplyText = null) {
+            if (msgrEditingMsgId || msgrEditingLocalEl) {
+                if (!quickReplyText) {
+                    await submitMsgrMessageEdit();
+                    return;
+                }
+                cancelMsgrEdit();
+            }
+
+            // Если отвечаем на конкретное сообщение в чате Бобнита
+            if (!quickReplyText && window.msgrReplyToText && (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat')) {
+                const input = document.getElementById('msgr-input-text');
+                if (input && input.value.trim()) {
+                    const q = window.msgrReplyToText.slice(0, 120);
+                    input.value = `[Ответ на: "${q}"]\n${input.value.trim()}`;
+                    cancelReply();
+                }
+            }
+
+            return _origSendLeycoreMessage(quickReplyText);
+        };
+
+        // 4) УДАЛИТЬ ("У СЕБЯ" ИЛИ "У ОБОИХ")
+        async function executeMsgDelete(mode) {
+            const el = msgrActiveMenuTarget;
+            if (!el) return;
+
+            const msgId = el.dataset.msgId;
+            const rawText = el.dataset.rawText || '';
+            const isBobnit = (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat');
+            closeMsgActionMenu();
+
+            // Локальное удаление в чате Бобнита
+            if (isBobnit || !msgId) {
+                el.remove();
+                let history = JSON.parse(localStorage.getItem('leycore_bobnit_history') || '[]');
+                const idx = history.findIndex(m => m.text === rawText);
+                if (idx !== -1) {
+                    history.splice(idx, 1);
+                    localStorage.setItem('leycore_bobnit_history', JSON.stringify(history));
+                }
+                const box = document.getElementById('msgr-messages-box');
+                if (box) updateMsgCounter(box.querySelectorAll('.msgr-msg').length);
+                showMsgrToast('🗑️ Удалено');
+                return;
+            }
+
+            if (typeof _supabase === 'undefined' || !_supabase) return;
+
+            if (mode === 'me') {
+                const { data: row } = await _supabase
+                    .from('private_messages')
+                    .select('deleted_for')
+                    .eq('id', msgId)
+                    .single();
+
+                const list = Array.isArray(row?.deleted_for) ? [...row.deleted_for] : [];
+                if (!list.includes(msgrCurrentCoreID)) list.push(msgrCurrentCoreID);
+
+                const { error } = await _supabase
+                    .from('private_messages')
+                    .update({ deleted_for: list })
+                    .eq('id', msgId);
+
+                if (error) {
+                    console.error('Ошибка удаления у себя:', error);
+                    alert('❌ Ошибка (проверь SQL для deleted_for)');
+                    return;
+                }
+                el.remove();
+                showMsgrToast('👁️ Скрыто у тебя');
+            } else if (mode === 'both') {
+                const { error } = await _supabase
+                    .from('private_messages')
+                    .delete()
+                    .eq('id', msgId);
+
+                if (error) {
+                    console.error('Ошибка удаления у обоих:', error);
+                    alert('❌ Не удалось удалить у обоих');
+                    return;
+                }
+                el.remove();
+                showMsgrToast('🗑️ Удалено у обоих');
+            }
+
+            const box = document.getElementById('msgr-messages-box');
+            if (box) updateMsgCounter(box.querySelectorAll('.msgr-msg').length);
+            loadLeycoreChatsList();
+        }
+
+        // Обновляем загрузку чата, чтобы скрывать удалённые "у себя" и показывать "ред."
+        openLeycorePrivateChat = async function (chatId, chatName, isEncrypted) {
+            resetUnreadCount(chatId);
+            cancelMsgrEdit();
+            cancelReply();
+
+            document.querySelectorAll('.msgr-chat-item').forEach(el => {
+                if (!el.classList.contains('bobnit-pinned')) el.classList.remove('active');
+            });
+
+            const activeEl = Array.from(document.querySelectorAll('.msgr-chat-item')).find(el =>
+                el.getAttribute('onclick') && el.getAttribute('onclick').includes(chatId)
+            );
+            if (activeEl) activeEl.classList.add('active');
+
+            const qrBox = document.getElementById('msgr-quick-replies-box');
+            if (qrBox) qrBox.style.setProperty('display', 'none', 'important');
+            toggleBobnitTrashButton(false);
+            hideMsgrSidebarOnMobile();
+
+            msgrActiveChatId = chatId;
+            msgrActiveChatType = 'private';
+            msgrActiveChatName = chatName;
+            msgrActivePeerCoreID = null;
+
+            let chatInfo = null;
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                const { data } = await _supabase.from('chat_rooms').select('*').eq('id', chatId).single();
+                if (data) chatInfo = data;
+            }
+
+            let displayTitle = chatName;
+            let displayAvatar = 'https://via.placeholder.com/150/ff007f/ffffff?text=U';
+            const statusEl = document.getElementById('msgr-active-status');
+            if (statusEl) statusEl.className = '';
+
+            if (chatInfo && chatInfo.type === 'group') {
+                msgrActiveChatType = 'group';
+                displayTitle = chatInfo.name || 'Группа';
+                displayAvatar = chatInfo.avatar_url || 'https://via.placeholder.com/150/8000ff/ffffff?text=GROUP';
+                if (statusEl) {
+                    statusEl.innerText = '👥 Группа';
+                    statusEl.className = 'msgr-status-group';
+                }
+            } else {
+                const peerCoreID = chatInfo?.participants?.find(id => id !== msgrCurrentCoreID) || null;
+                msgrActivePeerCoreID = peerCoreID;
+                if (peerCoreID && typeof _supabase !== 'undefined' && _supabase) {
+                    const { data: peerProfile } = await _supabase.from('user_profiles').select('*').eq('core_id', peerCoreID).single();
+                    if (peerProfile) {
+                        displayTitle = peerProfile.user_name || 'Собеседник';
+                        displayAvatar = peerProfile.avatar_url || 'https://via.placeholder.com/150/ff007f/ffffff?text=U';
+                        if (statusEl) {
+                            if (peerProfile.is_online) {
+                                statusEl.innerText = '● В сети';
+                                statusEl.className = 'msgr-status-online';
+                            } else {
+                                statusEl.innerText = formatLastSeen(peerProfile.last_online_at);
+                                statusEl.className = 'msgr-status-offline';
+                            }
+                        }
+                    }
+                }
+            }
+
+            document.getElementById('msgr-active-title').innerText = displayTitle;
+            document.getElementById('msgr-active-avatar').src = displayAvatar;
+
+            const encryptedChats = JSON.parse(localStorage.getItem('leycore_fake_encrypted') || '{}');
+            updateEncryptionButtonUI(!!encryptedChats[chatId]);
+
+            const box = document.getElementById('msgr-messages-box');
+            box.innerHTML = '<div style="color:#aaa; text-align:center; padding:20px;">Загрузка переписки...</div>';
+
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                try {
+                    const { data: msgs, error } = await _supabase
+                        .from('private_messages')
+                        .select('*')
+                        .eq('chat_id', chatId)
+                        .order('created_at', { ascending: true });
+
+                    if (error) throw error;
+                    box.innerHTML = '';
+
+                    const visibleMsgs = (msgs || []).filter(m =>
+                        !Array.isArray(m.deleted_for) || !m.deleted_for.includes(msgrCurrentCoreID)
+                    );
+
+                    if (visibleMsgs.length > 0) {
+                        let lastDate = null;
+                        visibleMsgs.forEach(m => {
+                            const isMy = (m.sender_id === msgrCurrentCoreID);
+                            const msgDate = new Date(m.created_at);
+                            const currentDateString = msgDate.toDateString();
+
+                            if (lastDate !== currentDateString) {
+                                const dateSeparator = document.createElement('div');
+                                dateSeparator.innerHTML = getDateSeparatorHTML(msgDate);
+                                if (dateSeparator.firstChild) box.appendChild(dateSeparator.firstChild);
+                                lastDate = currentDateString;
+                            }
+
+                            appendMsgUI(
+                                isMy ? 'Вы' : displayTitle,
+                                m.message_text,
+                                isMy,
+                                m.id,
+                                m.created_at,
+                                m.reply_text || null,
+                                Boolean(m.is_edited)
+                            );
+                        });
+                    } else {
+                        box.innerHTML = '<div style="color:#666; text-align:center; margin-top:20px;">Напишите первое сообщение!</div>';
+                        updateMsgCounter(0);
+                    }
+
+                    await _supabase
+                        .from('private_messages')
+                        .update({ is_read: true })
+                        .eq('chat_id', chatId)
+                        .neq('sender_id', msgrCurrentCoreID);
+                } catch (e) {
+                    console.error("Ошибка загрузки сообщений:", e);
+                    box.innerHTML = '<div style="color:red; text-align:center; padding:20px;">Ошибка загрузки переписки.</div>';
+                }
+            }
+
+            if (typeof loadLeycoreChatsList === 'function') await loadLeycoreChatsList();
+            if (typeof subscribeToCurrentChatMessages === 'function') subscribeToCurrentChatMessages(chatId);
+        };
+
+        // Realtime на INSERT + UPDATE (ред. и у себя) + DELETE (у обоих в живую)
+        function subscribeToCurrentChatMessages(chatId) {
+            if (typeof _supabase === 'undefined') return;
+            if (window.currentSub) _supabase.removeChannel(window.currentSub);
+
+            window.currentSub = _supabase
+                .channel('chat_' + chatId)
+                .on('postgres_changes', {
+                    event: '*',
+                    schema: 'public',
+                    table: 'private_messages',
+                    filter: 'chat_id=eq.' + chatId
+                }, payload => {
+                    if (payload.eventType === 'INSERT') {
+                        const newMsg = payload.new;
+                        if (newMsg.sender_id !== msgrCurrentCoreID) {
+                            if (Array.isArray(newMsg.deleted_for) && newMsg.deleted_for.includes(msgrCurrentCoreID)) return;
+                            appendMsgUI(
+                                msgrActiveChatName || 'Собеседник',
+                                newMsg.message_text,
+                                false,
+                                newMsg.id,
+                                newMsg.created_at,
+                                newMsg.reply_text || null,
+                                Boolean(newMsg.is_edited)
+                            );
+                            if (typeof playReceiveMessageSound === 'function') playReceiveMessageSound();
+
+                            const modal = document.getElementById('leycore-messenger-modal');
+                            if (!modal || modal.style.display !== 'flex') {
+                                addUnreadMessage(newMsg.chat_id);
+                            } else if (msgrActiveChatId === newMsg.chat_id) {
+                                _supabase.from('private_messages').update({ is_read: true }).eq('id', newMsg.id);
+                            }
+                        }
+                    } else if (payload.eventType === 'UPDATE') {
+                        const upd = payload.new;
+                        const el = document.querySelector(`.msgr-msg[data-msg-id="${upd.id}"]`);
+                        if (!el) return;
+                        if (Array.isArray(upd.deleted_for) && upd.deleted_for.includes(msgrCurrentCoreID)) {
+                            el.remove();
+                            return;
+                        }
+                        el.dataset.rawText = upd.message_text || '';
+                        const body = el.querySelector('.msgr-msg-body');
+                        const tag = el.querySelector('.msgr-edited-tag');
+                        if (body) body.innerText = upd.message_text || '';
+                        if (tag && upd.is_edited) tag.style.display = 'inline';
+                    } else if (payload.eventType === 'DELETE') {
+                        const oldId = payload.old?.id;
+                        if (!oldId) return;
+                        const el = document.querySelector(`.msgr-msg[data-msg-id="${oldId}"]`);
+                        if (el) el.remove();
+                    }
+                })
+                .subscribe();
+        }
+
+
+
+
+
+
+                // ==========================================================================
+        // ⚡️ LEYCORE MESSENGER UPGRADE — ШАГ 3 (СКРЕПКА + ГОЛОС + КАНАЛЫ/ЛЕНТА)
+        // ==========================================================================
+
+        let msgrPendingPhotoBlob = null;
+        let msgrPendingPhotoPreviewUrl = null;
+        let msgrPendingPhotoInfo = '';
+
+        let msgrMediaRecorder = null;
+        let msgrVoiceChunks = [];
+        let msgrVoiceStream = null;
+        let msgrVoiceTimerInt = null;
+        let msgrVoiceSeconds = 0;
+        let msgrVoiceCancelled = false;
+        let msgrAudioCtxMeter = null;
+        let msgrMeterRaf = null;
+
+        let msgrCurrentAudioPlayer = null;
+        let msgrCurrentPlayBtn = null;
+        let msgrCurrentChannelObj = null;
+        let tempChannelAvatarBase64 = '';
+
+        // 1. ВНЕДРЯЕМ СКРЕПКУ, МИКРОФОН, ПАНЕЛЬ ЗАПИСИ, ЛАЙТБОКС И ПАНЕЛЬ КАНАЛА
+        function ensureStep3Elements() {
+            const inputBar = document.querySelector('#msgr-chat-area .msgr-input-bar');
+            const inputEl = document.getElementById('msgr-input-text');
+
+            if (inputBar && inputEl && !document.getElementById('msgr-attach-btn')) {
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.id = 'msgr-photo-file-input';
+                fileInput.accept = 'image/*';
+                fileInput.style.display = 'none';
+                fileInput.onchange = function () { handleChatPhotoSelected(this); };
+
+                const attachBtn = document.createElement('button');
+                attachBtn.type = 'button';
+                attachBtn.id = 'msgr-attach-btn';
+                attachBtn.className = 'msgr-tool-btn';
+                attachBtn.title = 'Прикрепить фото (с автосжатием)';
+                attachBtn.onclick = () => fileInput.click();
+                attachBtn.innerHTML = `
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                    </svg>`;
+
+                const micBtn = document.createElement('button');
+                micBtn.type = 'button';
+                micBtn.id = 'msgr-mic-btn';
+                micBtn.className = 'msgr-tool-btn mic-btn';
+                micBtn.title = 'Записать голосовое сообщение';
+                micBtn.onclick = () => startMsgrVoiceRecording();
+                micBtn.innerHTML = `
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>`;
+
+                inputBar.insertBefore(fileInput, inputEl);
+                inputBar.insertBefore(attachBtn, inputEl);
+                const sendBtn = inputBar.querySelector('.msgr-send-btn');
+                inputBar.insertBefore(micBtn, sendBtn || null);
+            }
+
+            if (inputBar && inputBar.parentElement && !document.getElementById('msgr-photo-preview-bar')) {
+                const photoPrev = document.createElement('div');
+                photoPrev.id = 'msgr-photo-preview-bar';
+                photoPrev.innerHTML = `
+                    <img id="msgr-photo-preview-thumb" src="" alt="">
+                    <div style="flex:1; min-width:0;">
+                        <div style="font-size:0.75rem; color:#ffd700; font-weight:800;">📷 Фото готово к отправке</div>
+                        <div id="msgr-photo-preview-meta" style="font-size:0.7rem; color:#bbb;"></div>
+                    </div>
+                    <button type="button" onclick="cancelPendingPhoto()" style="background:none; border:none; color:#ff2a5f; font-size:1.1rem; cursor:pointer;">✕</button>
+                `;
+                inputBar.parentElement.insertBefore(photoPrev, inputBar);
+            }
+
+            if (inputBar && inputBar.parentElement && !document.getElementById('msgr-voice-rec-bar')) {
+                const recBar = document.createElement('div');
+                recBar.id = 'msgr-voice-rec-bar';
+                recBar.innerHTML = `
+                    <div class="msgr-rec-dot"></div>
+                    <div id="msgr-rec-timer" class="msgr-rec-timer">0:00</div>
+                    <div class="msgr-rec-meter-wrap"><div id="msgr-rec-meter-fill"></div></div>
+                    <button type="button" class="msgr-rec-cancel" onclick="stopMsgrVoiceRecording(true)">✕ Отмена</button>
+                    <button type="button" class="msgr-rec-send" onclick="stopMsgrVoiceRecording(false)">➤ Отправить</button>
+                `;
+                inputBar.parentElement.insertBefore(recBar, inputBar);
+            }
+
+            if (inputBar && inputBar.parentElement && !document.getElementById('msgr-channel-sub-bar')) {
+                const subBar = document.createElement('div');
+                subBar.id = 'msgr-channel-sub-bar';
+                inputBar.parentElement.insertBefore(subBar, inputBar);
+            }
+
+            if (!document.getElementById('msgr-photo-lightbox')) {
+                const lb = document.createElement('div');
+                lb.id = 'msgr-photo-lightbox';
+                lb.onclick = (e) => { if (e.target === lb) closePhotoLightbox(); };
+                lb.innerHTML = `
+                    <button type="button" class="lb-close" onclick="closePhotoLightbox()">✕</button>
+                    <img id="msgr-lightbox-img" src="" alt="">
+                `;
+                document.body.appendChild(lb);
+            }
+        }
+
+        function openPhotoLightbox(url) {
+            ensureStep3Elements();
+            const lb = document.getElementById('msgr-photo-lightbox');
+            const img = document.getElementById('msgr-lightbox-img');
+            if (lb && img) {
+                img.src = url;
+                lb.style.display = 'flex';
+            }
+        }
+
+        function closePhotoLightbox() {
+            const lb = document.getElementById('msgr-photo-lightbox');
+            if (lb) lb.style.display = 'none';
+        }
+
+        // 2. УЛЬТРА-СЖАТИЕ ЛЮБОЙ ФОТКИ (СПАСАЕМ SUPABASE ОТ 276МБ)
+        function formatFileSizeShort(bytes) {
+            if (bytes < 1024) return bytes + ' Б';
+            if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' КБ';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
+        }
+
+        async function compressImageToBlob(file, maxSide = 1150, maxTargetBytes = 200 * 1024) {
+            const objUrl = URL.createObjectURL(file);
+            try {
+                const img = new Image();
+                await new Promise((res, rej) => {
+                    img.onload = res;
+                    img.onerror = () => rej(new Error('Не удалось декодировать картинку'));
+                    img.src = objUrl;
+                });
+
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > maxSide || h > maxSide) {
+                    if (w > h) {
+                        h = Math.round((h * maxSide) / w);
+                        w = maxSide;
+                    } else {
+                        w = Math.round((w * maxSide) / h);
+                        h = maxSide;
+                    }
+                }
+
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+
+                const renderBlob = (cw, ch, mime, q) => new Promise(resolve => {
+                    canvas.width = cw;
+                    canvas.height = ch;
+                    ctx.clearRect(0, 0, cw, ch);
+                    ctx.drawImage(img, 0, 0, cw, ch);
+                    canvas.toBlob(b => resolve(b), mime, q);
+                });
+
+                let mime = 'image/webp';
+                let quality = 0.8;
+                let blob = await renderBlob(w, h, mime, quality);
+                if (!blob || blob.type !== 'image/webp') {
+                    mime = 'image/jpeg';
+                    blob = await renderBlob(w, h, mime, quality);
+                }
+
+                // Если все еще тяжеловата — плавно ужимаем качество и разрешение
+                while (blob && blob.size > maxTargetBytes && quality > 0.42) {
+                    quality -= 0.12;
+                    blob = await renderBlob(w, h, mime, quality);
+                }
+                if (blob && blob.size > maxTargetBytes) {
+                    w = Math.round(w * 0.72);
+                    h = Math.round(h * 0.72);
+                    blob = await renderBlob(w, h, mime, 0.6);
+                }
+
+                return blob;
+            } finally {
+                URL.revokeObjectURL(objUrl);
+            }
+        }
+
+        function blobToDataURL(blob) {
+            return new Promise((res, rej) => {
+                const r = new FileReader();
+                r.onload = () => res(r.result);
+                r.onerror = rej;
+                r.readAsDataURL(blob);
+            });
+        }
+
+        // Загрузка медиа в Supabase Storage (+ автоматический безопасный fallback)
+        async function uploadMsgrMedia(blob, prefix = 'media') {
+            const ext = (blob.type.includes('webp') && 'webp')
+                || (blob.type.includes('jpeg') && 'jpg')
+                || (blob.type.includes('mp4') && 'm4a')
+                || 'webm';
+
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                try {
+                    const filePath = `${prefix}/${msgrCurrentCoreID || 'anon'}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+                    const { error } = await _supabase.storage
+                        .from('leycore-media')
+                        .upload(filePath, blob, { contentType: blob.type, upsert: false });
+
+                    if (!error) {
+                        const { data: pub } = _supabase.storage.from('leycore-media').getPublicUrl(filePath);
+                        if (pub?.publicUrl) return pub.publicUrl;
+                    } else {
+                        console.warn('Storage fallback (проверь политики bucket leycore-media):', error.message);
+                    }
+                } catch (e) {
+                    console.warn('Ошибка загрузки в Storage, используем сжатый DataURL:', e);
+                }
+            }
+
+            // Fallback: компактный сжатый DataURL (работает всегда)
+            return await blobToDataURL(blob);
+        }
+
+        async function handleChatPhotoSelected(input) {
+            const file = input.files?.[0];
+            input.value = '';
+            if (!file) return;
+
+            if (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat') {
+                showMsgrToast('🍔 Бобнит пока читает только текст');
+                return;
+            }
+
+            ensureStep3Elements();
+            showMsgrToast('🗜️ Сжимаем фото...');
+            try {
+                const compressed = await compressImageToBlob(file, 1150, 200 * 1024);
+                cancelPendingPhoto();
+
+                msgrPendingPhotoBlob = compressed;
+                msgrPendingPhotoPreviewUrl = URL.createObjectURL(compressed);
+                msgrPendingPhotoInfo = `${formatFileSizeShort(file.size)} → ${formatFileSizeShort(compressed.size)}`;
+
+                document.getElementById('msgr-photo-preview-thumb').src = msgrPendingPhotoPreviewUrl;
+                document.getElementById('msgr-photo-preview-meta').innerText = `Сжато: ${msgrPendingPhotoInfo}`;
+                document.getElementById('msgr-photo-preview-bar').style.display = 'flex';
+                showMsgrToast(`📸 Сжато: ${msgrPendingPhotoInfo}`);
+                document.getElementById('msgr-input-text')?.focus();
+            } catch (e) {
+                console.error(e);
+                alert('❌ Не удалось сжать картинку');
+            }
+        }
+
+        function cancelPendingPhoto() {
+            if (msgrPendingPhotoPreviewUrl) {
+                URL.revokeObjectURL(msgrPendingPhotoPreviewUrl);
+            }
+            msgrPendingPhotoBlob = null;
+            msgrPendingPhotoPreviewUrl = null;
+            msgrPendingPhotoInfo = '';
+            const bar = document.getElementById('msgr-photo-preview-bar');
+            if (bar) bar.style.display = 'none';
+        }
+
+        // 3. ЧИСТЫЕ ГОЛОСОВЫЕ СООБЩЕНИЯ (МИКРОФОН С ШУМОДАВОМ + АУДИОПЛЕЕР)
+        async function startMsgrVoiceRecording() {
+            if (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat') {
+                showMsgrToast('🍔 Бобниту лучше писать текстом');
+                return;
+            }
+            if (!navigator.mediaDevices?.getUserMedia) {
+                alert('❌ Браузер не поддерживает запись голоса (нужен HTTPS или localhost)');
+                return;
+            }
+
+            ensureStep3Elements();
+            try {
+                msgrVoiceStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                        channelCount: 1
+                    }
+                });
+
+                const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+                    ? 'audio/webm;codecs=opus'
+                    : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+
+                msgrVoiceChunks = [];
+                msgrVoiceCancelled = false;
+                msgrMediaRecorder = mime
+                    ? new MediaRecorder(msgrVoiceStream, { mimeType: mime, audioBitsPerSecond: 48000 })
+                    : new MediaRecorder(msgrVoiceStream);
+
+                msgrMediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) msgrVoiceChunks.push(e.data);
+                };
+
+                msgrMediaRecorder.onstop = async () => {
+                    cleanupVoiceHardware();
+                    if (msgrVoiceCancelled || msgrVoiceChunks.length === 0) return;
+
+                    const audioBlob = new Blob(msgrVoiceChunks, { type: msgrMediaRecorder.mimeType || 'audio/webm' });
+                    if (audioBlob.size < 800) {
+                        showMsgrToast('🎙️ Слишком короткая запись');
+                        return;
+                    }
+                    await sendVoiceMediaMessage(audioBlob);
+                };
+
+                // Визуальный индикатор громкости голоса
+                try {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    msgrAudioCtxMeter = new AC();
+                    const src = msgrAudioCtxMeter.createMediaStreamSource(msgrVoiceStream);
+                    const analyser = msgrAudioCtxMeter.createAnalyser();
+                    analyser.fftSize = 128;
+                    src.connect(analyser);
+                    const dataArr = new Uint8Array(analyser.frequencyBinCount);
+                    const meterFill = document.getElementById('msgr-rec-meter-fill');
+                    const tickMeter = () => {
+                        if (!msgrAudioCtxMeter) return;
+                        analyser.getByteFrequencyData(dataArr);
+                        let sum = 0;
+                        for (let i = 0; i < dataArr.length; i++) sum += dataArr[i];
+                        const avg = sum / dataArr.length;
+                        const pct = Math.min(100, Math.max(8, Math.round(avg * 1.9)));
+                        if (meterFill) meterFill.style.width = pct + '%';
+                        msgrMeterRaf = requestAnimationFrame(tickMeter);
+                    };
+                    tickMeter();
+                } catch (err) { /* Визуал необязателен */ }
+
+                msgrMediaRecorder.start(200);
+                msgrVoiceSeconds = 0;
+                const timerEl = document.getElementById('msgr-rec-timer');
+                if (timerEl) timerEl.innerText = '0:00';
+
+                document.querySelector('#msgr-chat-area .msgr-input-bar').style.display = 'none';
+                document.getElementById('msgr-voice-rec-bar').style.display = 'flex';
+
+                msgrVoiceTimerInt = setInterval(() => {
+                    msgrVoiceSeconds++;
+                    const m = Math.floor(msgrVoiceSeconds / 60);
+                    const s = String(msgrVoiceSeconds % 60).padStart(2, '0');
+                    if (timerEl) timerEl.innerText = `${m}:${s}`;
+                    if (msgrVoiceSeconds >= 120) stopMsgrVoiceRecording(false);
+                }, 1000);
+            } catch (e) {
+                console.error(e);
+                alert('❌ Дай доступ к микрофону в браузере, чтобы записывать голосовые!');
+            }
+        }
+
+        function stopMsgrVoiceRecording(cancel = false) {
+            msgrVoiceCancelled = cancel;
+            if (msgrMediaRecorder && msgrMediaRecorder.state !== 'inactive') {
+                msgrMediaRecorder.stop();
+            } else {
+                cleanupVoiceHardware();
+            }
+        }
+
+        function cleanupVoiceHardware() {
+            clearInterval(msgrVoiceTimerInt);
+            cancelAnimationFrame(msgrMeterRaf);
+            if (msgrAudioCtxMeter) {
+                msgrAudioCtxMeter.close().catch(() => {});
+                msgrAudioCtxMeter = null;
+            }
+            if (msgrVoiceStream) {
+                msgrVoiceStream.getTracks().forEach(t => t.stop());
+                msgrVoiceStream = null;
+            }
+            const recBar = document.getElementById('msgr-voice-rec-bar');
+            const inputBar = document.querySelector('#msgr-chat-area .msgr-input-bar');
+            if (recBar) recBar.style.display = 'none';
+            if (inputBar && msgrActiveChatType !== 'channel') inputBar.style.display = 'flex';
+            if (inputBar && msgrActiveChatType === 'channel' && msgrCurrentChannelObj?.owner_core_id === msgrCurrentCoreID) {
+                inputBar.style.display = 'flex';
+            }
+        }
+
+        async function sendVoiceMediaMessage(audioBlob) {
+            showMsgrToast('🎙️ Отправляем голосовое...');
+            const url = await uploadMsgrMedia(audioBlob, 'voice');
+            const durationLabel = `${Math.floor(msgrVoiceSeconds / 60)}:${String(msgrVoiceSeconds % 60).padStart(2, '0')}`;
+
+            if (msgrActiveChatType === 'channel') {
+                await publishChannelPost('', 'voice', url);
+                return;
+            }
+
+            if (typeof _supabase !== 'undefined' && _supabase && msgrActiveChatId) {
+                const { data, error } = await _supabase
+                    .from('private_messages')
+                    .insert([{
+                        chat_id: msgrActiveChatId,
+                        sender_id: msgrCurrentCoreID,
+                        message_text: `🎤 Голосовое (${durationLabel})`,
+                        msg_type: 'voice',
+                        media_url: url,
+                        reply_to: window.msgrReplyToId || null,
+                        reply_text: window.msgrReplyToText || null
+                    }])
+                    .select()
+                    .single();
+
+                if (!error && data) {
+                    appendMsgUI('Вы', data.message_text, true, data.id, data.created_at, data.reply_text, false, 'voice', url);
+                    if (typeof playSendMessageSound === 'function') playSendMessageSound();
+                    cancelReply();
+                    loadLeycoreChatsList();
+                }
+            }
+        }
+
+        // Кастомный аудиоплеер голосового внутри пузыря
+        function toggleVoiceBubblePlay(btnEl, url) {
+            const wrap = btnEl.closest('.msgr-voice-player');
+            const fill = wrap?.querySelector('.msgr-voice-bar-fill');
+            const timeEl = wrap?.querySelector('.msgr-voice-time');
+
+            if (msgrCurrentAudioPlayer && msgrCurrentPlayBtn === btnEl) {
+                if (msgrCurrentAudioPlayer.paused) {
+                    msgrCurrentAudioPlayer.play();
+                    btnEl.innerHTML = `<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+                } else {
+                    msgrCurrentAudioPlayer.pause();
+                    btnEl.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+                }
+                return;
+            }
+
+            if (msgrCurrentAudioPlayer) {
+                msgrCurrentAudioPlayer.pause();
+                if (msgrCurrentPlayBtn) {
+                    msgrCurrentPlayBtn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+                }
+            }
+
+            const audio = new Audio(url);
+            msgrCurrentAudioPlayer = audio;
+            msgrCurrentPlayBtn = btnEl;
+
+            btnEl.innerHTML = `<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+
+            audio.ontimeupdate = () => {
+                if (audio.duration && isFinite(audio.duration)) {
+                    const pct = (audio.currentTime / audio.duration) * 100;
+                    if (fill) fill.style.width = pct + '%';
+                    const cm = Math.floor(audio.currentTime / 60);
+                    const cs = String(Math.floor(audio.currentTime % 60)).padStart(2, '0');
+                    const dm = Math.floor(audio.duration / 60);
+                    const ds = String(Math.floor(audio.duration % 60)).padStart(2, '0');
+                    if (timeEl) timeEl.innerText = `${cm}:${cs} / ${dm}:${ds}`;
+                }
+            };
+
+            audio.onended = () => {
+                if (fill) fill.style.width = '0%';
+                btnEl.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+            };
+
+            audio.play().catch(err => console.error('Ошибка воспроизведения:', err));
+        }
+
+        // 4. РАСШИРЯЕМ ОТРИСОВКУ СООБЩЕНИЙ ПОД ФОТО И ГОЛОС
+        function appendMsgUI(sender, text, isMy, msgId, msgTime = null, replyText = null, isEdited = false, msgType = 'text', mediaUrl = null) {
+            const box = document.getElementById('msgr-messages-box');
+            if (!box) return;
+
+            if (msgId && box.querySelector(`.msgr-msg[data-msg-id="${msgId}"]`)) return;
+
+            const div = document.createElement('div');
+            div.className = `msgr-msg ${isMy ? 'my' : 'other'}`;
+            div.dataset.msgId = msgId ? String(msgId) : '';
+            div.dataset.isMy = isMy ? '1' : '0';
+            div.dataset.msgType = msgType || 'text';
+            div.dataset.rawText = String(text ?? '');
+            div.dataset.rawTime = msgTime ? String(msgTime) : '';
+
+            const quoteBlock = replyText ? `
+                <div style="background: rgba(255, 215, 0, 0.12); border-left: 3px solid #ffd700; padding: 4px 8px; margin-bottom: 6px; border-radius: 4px; font-size: 0.75rem; color: #cfc9df; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    ${escapeMsgrHtml(replyText)}
+                </div>` : '';
+
+            let mediaBlock = '';
+            if (msgType === 'image' && mediaUrl) {
+                mediaBlock = `<img src="${escapeMsgrHtml(mediaUrl)}" class="msgr-chat-photo" alt="Фото" onclick="event.stopPropagation(); openPhotoLightbox(this.src)">`;
+            } else if (msgType === 'voice' && mediaUrl) {
+                const durMatch = String(text || '').match(/\(([^)]+)\)/);
+                const durText = durMatch ? durMatch[1] : 'Голос';
+                mediaBlock = `
+                    <div class="msgr-voice-player" onclick="event.stopPropagation()">
+                        <button type="button" class="msgr-voice-play-btn" onclick="toggleVoiceBubblePlay(this, '${escapeMsgrHtml(mediaUrl)}')">
+                            <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                        </button>
+                        <div class="msgr-voice-track">
+                            <div class="msgr-voice-bar-bg"><div class="msgr-voice-bar-fill"></div></div>
+                            <div class="msgr-voice-time">🎤 ${escapeMsgrHtml(durText)}</div>
+                        </div>
+                    </div>`;
+            }
+
+            const hideDefaultVoiceText = (msgType === 'voice' && String(text || '').startsWith('🎤 Голосовое'));
+            const showBody = (text && !hideDefaultVoiceText && text !== '📷 Фото');
+
+            let timeStr = '';
+            if (msgTime) {
+                const dateObj = new Date(msgTime);
+                timeStr = !isNaN(dateObj)
+                    ? dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : String(msgTime);
+            } else {
+                timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+
+            div.innerHTML = `
+                <div class="sender-name">${escapeMsgrHtml(sender)}</div>
+                ${quoteBlock}
+                ${mediaBlock}
+                ${showBody ? `<div class="msgr-msg-body">${escapeMsgrHtml(text)}</div>` : `<div class="msgr-msg-body" style="display:none;"></div>`}
+                <div class="msgr-msg-footer">
+                    <span class="msgr-edited-tag" style="display:${isEdited ? 'inline' : 'none'};">ред.</span>
+                    <span>${escapeMsgrHtml(timeStr)}</span>
+                </div>
+            `;
+
+            div.addEventListener('click', (e) => {
+                const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+                if (sel.length > 0) return;
+                e.stopPropagation();
+                openMsgActionMenu(e, div);
+            });
+
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            updateMsgCounter(box.querySelectorAll('.msgr-msg').length);
+        }
+
+        // 5. ПЕРЕХВАТЫВАЕМ ОТПРАВКУ ПОД ФОТО + ПОСТЫ В КАНАЛЫ
+        const _step2Send = sendLeycoreMessage;
+        sendLeycoreMessage = async function (quickReplyText = null) {
+            if (msgrEditingMsgId || msgrEditingLocalEl) {
+                if (!quickReplyText) {
+                    await submitMsgrMessageEdit();
+                    return;
+                }
+                cancelMsgrEdit();
+            }
+
+            const input = document.getElementById('msgr-input-text');
+            const caption = (quickReplyText || input?.value || '').trim();
+
+            // Если прикреплено фото
+            if (msgrPendingPhotoBlob) {
+                if (window.isSending) return;
+                window.isSending = true;
+                try {
+                    const blobToSend = msgrPendingPhotoBlob;
+                    if (input) input.value = '';
+                    cancelPendingPhoto();
+
+                    showMsgrToast('📤 Загружаем фото...');
+                    const url = await uploadMsgrMedia(blobToSend, 'photos');
+
+                    if (msgrActiveChatType === 'channel') {
+                        await publishChannelPost(caption || '📷 Фото', 'image', url);
+                        return;
+                    }
+
+                    if (typeof _supabase !== 'undefined' && _supabase && msgrActiveChatId) {
+                        const { data, error } = await _supabase
+                            .from('private_messages')
+                            .insert([{
+                                chat_id: msgrActiveChatId,
+                                sender_id: msgrCurrentCoreID,
+                                message_text: caption || '📷 Фото',
+                                msg_type: 'image',
+                                media_url: url,
+                                reply_to: window.msgrReplyToId || null,
+                                reply_text: window.msgrReplyToText || null
+                            }])
+                            .select()
+                            .single();
+
+                        if (!error && data) {
+                            appendMsgUI('Вы', data.message_text, true, data.id, data.created_at, data.reply_text, false, 'image', url);
+                            if (typeof playSendMessageSound === 'function') playSendMessageSound();
+                            cancelReply();
+                            loadLeycoreChatsList();
+                        }
+                    }
+                } finally {
+                    setTimeout(() => { window.isSending = false; }, 600);
+                }
+                return;
+            }
+
+            // Если активен свой Канал — публикуем пост!
+            if (msgrActiveChatType === 'channel') {
+                if (!caption) return;
+                if (input) input.value = '';
+                await publishChannelPost(caption, 'text', null);
+                return;
+            }
+
+            return _step2Send(quickReplyText);
+        };
+
+        // Поддерживаем медиа при открытии чата и в Realtime
+        const _step2OpenChat = openLeycorePrivateChat;
+        openLeycorePrivateChat = async function (chatId, chatName, isEncrypted) {
+            ensureStep3Elements();
+            msgrCurrentChannelObj = null;
+            cancelPendingPhoto();
+            const subBar = document.getElementById('msgr-channel-sub-bar');
+            const inputBar = document.querySelector('#msgr-chat-area .msgr-input-bar');
+            if (subBar) subBar.style.display = 'none';
+            if (inputBar) inputBar.style.display = 'flex';
+
+            await _step2OpenChat(chatId, chatName, isEncrypted);
+
+            // Перерисовываем с учетом msg_type и media_url
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                const { data: msgs } = await _supabase
+                    .from('private_messages')
+                    .select('*')
+                    .eq('chat_id', chatId)
+                    .order('created_at', { ascending: true });
+
+                const box = document.getElementById('msgr-messages-box');
+                const title = document.getElementById('msgr-active-title')?.innerText || chatName;
+                if (box && msgs) {
+                    const visible = msgs.filter(m => !Array.isArray(m.deleted_for) || !m.deleted_for.includes(msgrCurrentCoreID));
+                    box.innerHTML = '';
+                    if (visible.length === 0) {
+                        box.innerHTML = '<div style="color:#666; text-align:center; margin-top:20px;">Напишите первое сообщение!</div>';
+                        updateMsgCounter(0);
+                    } else {
+                        let lastDate = null;
+                        visible.forEach(m => {
+                            const isMy = (m.sender_id === msgrCurrentCoreID);
+                            const d = new Date(m.created_at);
+                            if (lastDate !== d.toDateString()) {
+                                const sep = document.createElement('div');
+                                sep.innerHTML = getDateSeparatorHTML(d);
+                                if (sep.firstChild) box.appendChild(sep.firstChild);
+                                lastDate = d.toDateString();
+                            }
+                            appendMsgUI(
+                                isMy ? 'Вы' : title,
+                                m.message_text,
+                                isMy,
+                                m.id,
+                                m.created_at,
+                                m.reply_text || null,
+                                Boolean(m.is_edited),
+                                m.msg_type || 'text',
+                                m.media_url || null
+                            );
+                        });
+                    }
+                }
+            }
+        };
+
+        const _origOpenBobnit = openBobnitChatInMessenger;
+        openBobnitChatInMessenger = function () {
+            ensureStep3Elements();
+            msgrCurrentChannelObj = null;
+            cancelPendingPhoto();
+            const subBar = document.getElementById('msgr-channel-sub-bar');
+            const inputBar = document.querySelector('#msgr-chat-area .msgr-input-bar');
+            if (subBar) subBar.style.display = 'none';
+            if (inputBar) inputBar.style.display = 'flex';
+            _origOpenBobnit();
+        };
+
+        // 6. ДВИЖОК КАНАЛОВ, ЛЕНТЫ И ПОДПИСОК
+        function openMsgrCreateChannelPlaceholder() {
+            tempChannelAvatarBase64 = '';
+            showMsgrSubview("Создать канал", `
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                        <img id="msgr-channel-preview-avatar" src="https://via.placeholder.com/150/ffd700/000000?text=CH"
+                            style="width:84px; height:84px; border-radius:50%; object-fit:cover; border:2px solid #ffd700;">
+                        <label style="background:linear-gradient(135deg, #ff007f, #ffd700); color:#000; padding:7px 14px; border-radius:8px; font-weight:800; cursor:pointer; font-size:0.78rem;">
+                            📷 Аватарка канала
+                            <input type="file" accept="image/*" onchange="handleChannelAvatarSelect(this)" style="display:none;">
+                        </label>
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#ffd700; display:block; margin-bottom:4px; font-weight:700;">Название канала:</label>
+                        <input type="text" id="msgr-channel-name-input" maxlength="45" placeholder="Блог Архитектора"
+                            style="width:100%; padding:10px; background:#111; border:1px solid #ffd700; color:#fff; border-radius:8px; font-size:0.84rem; box-sizing:border-box;">
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#aaa; display:block; margin-bottom:4px;">Описание:</label>
+                        <textarea id="msgr-channel-desc-input" rows="2" maxlength="160" placeholder="Мысли, код, прогресс..."
+                            style="width:100%; padding:10px; background:#111; border:1px solid #444; color:#fff; border-radius:8px; font-size:0.82rem; box-sizing:border-box; resize:none;"></textarea>
+                    </div>
+
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.76rem; color:#ddd; cursor:pointer;">
+                        <input type="checkbox" id="msgr-channel-set-personal" checked style="accent-color:#ffd700;">
+                        Привязать как мой личный канал в профиле
+                    </label>
+
+                    <button onclick="saveMsgrNewChannel()" style="width:100%; padding:11px; background:linear-gradient(135deg, #ffd700, #ff007f); color:#000; font-weight:900; border:none; border-radius:9px; cursor:pointer; margin-top:4px;">
+                        📢 Запустить канал
+                    </button>
+                </div>
+            `);
+        }
+
+        async function handleChannelAvatarSelect(input) {
+            const file = input.files?.[0];
+            if (!file) return;
+            try {
+                tempChannelAvatarBase64 = await compressImageToDataURL(file, 360, 0.78);
+                const prev = document.getElementById('msgr-channel-preview-avatar');
+                if (prev) prev.src = tempChannelAvatarBase64;
+            } catch (e) {
+                alert('❌ Не удалось обработать аватарку');
+            }
+        }
+
+        async function saveMsgrNewChannel() {
+            const name = (document.getElementById('msgr-channel-name-input')?.value || '').trim();
+            const desc = (document.getElementById('msgr-channel-desc-input')?.value || '').trim();
+            const setPersonal = document.getElementById('msgr-channel-set-personal')?.checked;
+
+            if (!name) { alert('⚠️ Введите название канала!'); return; }
+            if (typeof _supabase === 'undefined' || !_supabase || !msgrCurrentCoreID) return;
+
+            const { data: ch, error } = await _supabase
+                .from('leycore_channels')
+                .insert([{
+                    owner_core_id: msgrCurrentCoreID,
+                    name,
+                    description: desc,
+                    avatar_url: tempChannelAvatarBase64 || ''
+                }])
+                .select()
+                .single();
+
+            if (error || !ch) {
+                console.error(error);
+                alert('❌ Ошибка создания канала (проверь SQL Шага 3)');
+                return;
+            }
+
+            // Автоподписка автора
+            await _supabase.from('leycore_channel_subs').insert([{
+                channel_id: ch.id,
+                user_core_id: msgrCurrentCoreID
+            }]);
+
+            // Привязка к профилю как личный канал
+            if (setPersonal) {
+                msgrMyPersonalChannelId = ch.id;
+                msgrMyPersonalChannelName = ch.name;
+                await _supabase
+                    .from('user_profiles')
+                    .update({ personal_channel_id: ch.id, personal_channel_name: ch.name })
+                    .eq('core_id', msgrCurrentCoreID);
+            }
+
+            closeMsgrSubview();
+            showMsgrToast('📢 Канал запущен!');
+            openLeycoreChannel(ch.id);
+        }
+
+        // ЛЕНТА КАНАЛОВ (Вкладка: Все каналы + Свежие посты)
+        async function openMsgrChannelsFeed(highlightName = '') {
+            showMsgrSubview("Лента каналов", `
+                <div style="display:flex; flex-direction:column; height:100%;">
+                    <div class="msgr-feed-tabs">
+                        <button type="button" id="tab-feed-channels" class="msgr-feed-tab active" onclick="renderChannelsFeedTab('channels')">📢 Каналы</button>
+                        <button type="button" id="tab-feed-posts" class="msgr-feed-tab" onclick="renderChannelsFeedTab('posts')">🔥 Свежие посты</button>
+                    </div>
+                    <input type="text" id="msgr-feed-search" placeholder="Поиск канала..." oninput="filterChannelsFeed(this.value)"
+                        style="width:100%; padding:9px; background:#111; border:1px solid rgba(255,215,0,0.35); color:#fff; border-radius:8px; font-size:0.82rem; box-sizing:border-box; margin-bottom:10px;">
+                    <div id="msgr-feed-list" style="flex:1; overflow-y:auto; padding-right:2px;">
+                        <div style="text-align:center; color:#aaa; padding:20px;">Загрузка ленты...</div>
+                    </div>
+                </div>
+            `);
+            if (highlightName) {
+                const s = document.getElementById('msgr-feed-search');
+                if (s) s.value = highlightName;
+            }
+            await renderChannelsFeedTab('channels');
+        }
+
+        let _cachedFeedChannels = [];
+        let _cachedMySubIds = new Set();
+
+        async function renderChannelsFeedTab(tab) {
+            document.getElementById('tab-feed-channels')?.classList.toggle('active', tab === 'channels');
+            document.getElementById('tab-feed-posts')?.classList.toggle('active', tab === 'posts');
+            const listEl = document.getElementById('msgr-feed-list');
+            if (!listEl || typeof _supabase === 'undefined') return;
+
+            if (tab === 'channels') {
+                const [{ data: channels }, { data: subs }] = await Promise.all([
+                    _supabase.from('leycore_channels').select('*').order('created_at', { ascending: false }),
+                    _supabase.from('leycore_channel_subs').select('*')
+                ]);
+
+                _cachedFeedChannels = channels || [];
+                const subCounts = {};
+                _cachedMySubIds = new Set();
+                (subs || []).forEach(s => {
+                    subCounts[s.channel_id] = (subCounts[s.channel_id] || 0) + 1;
+                    if (s.user_core_id === msgrCurrentCoreID) _cachedMySubIds.add(s.channel_id);
+                });
+                _cachedFeedChannels.forEach(c => c._subs = subCounts[c.id] || 0);
+
+                const q = (document.getElementById('msgr-feed-search')?.value || '').trim().toLowerCase();
+                drawChannelsCards(q);
+            } else {
+                const { data: posts } = await _supabase
+                    .from('leycore_channel_posts')
+                    .select('*, leycore_channels(id, name, avatar_url)')
+                    .order('created_at', { ascending: false })
+                    .limit(30);
+
+                if (!posts || posts.length === 0) {
+                    listEl.innerHTML = '<div style="text-align:center; color:#888; padding:25px 10px;">В ленте пока нет постов. Будь первым!</div>';
+                    return;
+                }
+
+                listEl.innerHTML = posts.map(p => {
+                    const ch = p.leycore_channels || {};
+                    const av = ch.avatar_url || 'https://via.placeholder.com/100/ffd700/000000?text=CH';
+                    const preview = p.msg_type === 'image' ? '📷 Фото' : (p.msg_type === 'voice' ? '🎤 Голосовое' : (p.post_text || ''));
+                    return `
+                        <div class="msgr-channel-card" style="cursor:pointer;" onclick="closeMsgrSubview(); openLeycoreChannel('${p.channel_id}')">
+                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                                <img src="${escapeMsgrHtml(av)}" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1px solid #ffd700;">
+                                <div style="font-weight:800; font-size:0.8rem; color:#ffd700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeMsgrHtml(ch.name || 'Канал')}</div>
+                                <div style="font-size:0.65rem; color:#888;">${new Date(p.created_at).toLocaleDateString()}</div>
+                            </div>
+                            ${p.msg_type === 'image' && p.media_url ? `<img src="${escapeMsgrHtml(p.media_url)}" style="width:100%; max-height:140px; object-fit:cover; border-radius:8px; margin-bottom:5px;">` : ''}
+                            <div style="font-size:0.77rem; color:#e6e1f2; line-height:1.35;">${escapeMsgrHtml(preview.slice(0, 140))}${preview.length > 140 ? '...' : ''}</div>
+                        </div>`;
+                }).join('');
+            }
+        }
+
+        function filterChannelsFeed(q) {
+            if (document.getElementById('tab-feed-channels')?.classList.contains('active')) {
+                drawChannelsCards(q.trim().toLowerCase());
+            }
+        }
+
+        function drawChannelsCards(query = '') {
+            const listEl = document.getElementById('msgr-feed-list');
+            if (!listEl) return;
+            const items = _cachedFeedChannels.filter(c =>
+                !query || c.name.toLowerCase().includes(query) || (c.description || '').toLowerCase().includes(query)
+            );
+
+            if (items.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; color:#888; padding:25px 10px;">Каналы не найдены. Создай свой через «Создать»!</div>';
+                return;
+            }
+
+            listEl.innerHTML = items.map(c => {
+                const av = c.avatar_url || 'https://via.placeholder.com/100/ffd700/000000?text=CH';
+                const isSub = _cachedMySubIds.has(c.id);
+                return `
+                    <div class="msgr-channel-card">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${escapeMsgrHtml(av)}" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:1.5px solid #ffd700; flex-shrink:0;">
+                            <div style="flex:1; min-width:0;">
+                                <div style="font-weight:800; font-size:0.84rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📢 ${escapeMsgrHtml(c.name)}</div>
+                                <div style="font-size:0.7rem; color:#aaa;">Подписчиков: ${c._subs}</div>
+                            </div>
+                        </div>
+                        ${c.description ? `<div style="font-size:0.73rem; color:#ccc; margin:7px 0;">${escapeMsgrHtml(c.description)}</div>` : '<div style="height:7px;"></div>'}
+                        <div style="display:flex; gap:6px;">
+                            <button onclick="closeMsgrSubview(); openLeycoreChannel('${c.id}')" style="flex:1; padding:7px; border-radius:8px; border:1px solid rgba(255,215,0,0.4); background:rgba(255,215,0,0.1); color:#ffd700; font-weight:800; font-size:0.74rem; cursor:pointer;">Открыть</button>
+                            <button onclick="toggleChannelSubscription('${c.id}', true)" style="flex:1; padding:7px; border-radius:8px; border:none; background:${isSub ? 'rgba(255,255,255,0.1)' : 'linear-gradient(135deg,#00ff66,#00bb55)'}; color:${isSub ? '#ccc' : '#000'}; font-weight:800; font-size:0.74rem; cursor:pointer;">${isSub ? '✓ Подписан' : 'Подписаться'}</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        // Открываем личный канал прямо из профиля собеседника!
+        async function openPersonalChannelFromProfile(channelId, channelName) {
+            if (typeof _supabase === 'undefined') return;
+            if (channelId) {
+                closeMsgrSubview();
+                await openLeycoreChannel(channelId);
+                return;
+            }
+            if (channelName) {
+                const { data: found } = await _supabase
+                    .from('leycore_channels')
+                    .select('id')
+                    .ilike('name', channelName)
+                    .limit(1)
+                    .single();
+                if (found?.id) {
+                    closeMsgrSubview();
+                    await openLeycoreChannel(found.id);
+                    return;
+                }
+            }
+            openMsgrChannelsFeed(channelName || '');
+        }
+
+        // Открытие канала в основном правом окне
+        async function openLeycoreChannel(channelId) {
+            if (typeof _supabase === 'undefined' || !_supabase) return;
+            ensureStep3Elements();
+            hideMsgrSidebarOnMobile();
+            cancelPendingPhoto();
+            cancelMsgrEdit();
+            cancelReply();
+
+            if (window.currentSub) {
+                _supabase.removeChannel(window.currentSub);
+                window.currentSub = null;
+            }
+
+            const { data: ch } = await _supabase.from('leycore_channels').select('*').eq('id', channelId).single();
+            if (!ch) {
+                showMsgrToast('❌ Канал не найден');
+                return;
+            }
+
+            msgrActiveChatId = ch.id;
+            msgrActiveChatType = 'channel';
+            msgrActiveChatName = ch.name;
+            msgrCurrentChannelObj = ch;
+
+            const qrBox = document.getElementById('msgr-quick-replies-box');
+            if (qrBox) qrBox.style.setProperty('display', 'none', 'important');
+            toggleBobnitTrashButton(false);
+
+            const [{ count: subsCount }, { data: mySub }] = await Promise.all([
+                _supabase.from('leycore_channel_subs').select('*', { count: 'exact', head: true }).eq('channel_id', ch.id),
+                _supabase.from('leycore_channel_subs').select('id').eq('channel_id', ch.id).eq('user_core_id', msgrCurrentCoreID).maybeSingle()
+            ]);
+
+            document.getElementById('msgr-active-title').innerText = `📢 ${ch.name}`;
+            document.getElementById('msgr-active-avatar').src = ch.avatar_url || 'https://via.placeholder.com/150/ffd700/000000?text=CH';
+            const statusEl = document.getElementById('msgr-active-status');
+            if (statusEl) {
+                statusEl.innerText = `Канал • ${subsCount || 0} подписч.`;
+                statusEl.className = 'msgr-status-offline';
+            }
+
+            const isOwner = (ch.owner_core_id === msgrCurrentCoreID);
+            const inputBar = document.querySelector('#msgr-chat-area .msgr-input-bar');
+            const subBar = document.getElementById('msgr-channel-sub-bar');
+
+            if (isOwner) {
+                if (inputBar) inputBar.style.display = 'flex';
+                if (subBar) subBar.style.display = 'none';
+            } else {
+                if (inputBar) inputBar.style.display = 'none';
+                if (subBar) {
+                    subBar.style.display = 'flex';
+                    const subscribed = Boolean(mySub);
+                    subBar.innerHTML = `
+                        <div style="font-size:0.76rem; color:#bbb; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                            ${escapeMsgrHtml(ch.description || 'Публичный канал в Ленте LEYCORE')}
+                        </div>
+                        <button type="button" onclick="toggleChannelSubscription('${ch.id}', false)"
+                            style="padding:9px 18px; border:none; border-radius:10px; font-weight:900; font-size:0.8rem; cursor:pointer; flex-shrink:0; background:${subscribed ? 'rgba(255,255,255,0.12)' : 'linear-gradient(135deg,#00ff66,#ffd700)'}; color:${subscribed ? '#ddd' : '#000'};">
+                            ${subscribed ? '✓ Вы подписаны (Отписаться)' : '➕ Подписаться'}
+                        </button>`;
+                }
+            }
+
+            // Загружаем посты канала
+            const box = document.getElementById('msgr-messages-box');
+            box.innerHTML = '<div style="color:#aaa; text-align:center; padding:20px;">Загрузка постов...</div>';
+            const { data: posts } = await _supabase
+                .from('leycore_channel_posts')
+                .select('*')
+                .eq('channel_id', ch.id)
+                .order('created_at', { ascending: true });
+
+            box.innerHTML = '';
+            if (!posts || posts.length === 0) {
+                box.innerHTML = `<div style="color:#777; text-align:center; margin-top:24px;">${isOwner ? 'Напиши первый пост в свой канал!' : 'В канале пока пусто'}</div>`;
+                updateMsgCounter(0);
+            } else {
+                let lastDate = null;
+                posts.forEach(p => {
+                    const d = new Date(p.created_at);
+                    if (lastDate !== d.toDateString()) {
+                        const sep = document.createElement('div');
+                        sep.innerHTML = getDateSeparatorHTML(d);
+                        if (sep.firstChild) box.appendChild(sep.firstChild);
+                        lastDate = d.toDateString();
+                    }
+                    appendMsgUI(
+                        ch.name,
+                        p.post_text,
+                        false,
+                        p.id,
+                        p.created_at,
+                        null,
+                        false,
+                        p.msg_type || 'text',
+                        p.media_url || null
+                    );
+                });
+            }
+
+            // Realtime новых постов
+            window.currentSub = _supabase
+                .channel('channel_' + ch.id)
+                .on('postgres_changes', {
+                    event: 'INSERT',
+                    schema: 'public',
+                    table: 'leycore_channel_posts',
+                    filter: 'channel_id=eq.' + ch.id
+                }, payload => {
+                    const p = payload.new;
+                    appendMsgUI(ch.name, p.post_text, false, p.id, p.created_at, null, false, p.msg_type || 'text', p.media_url || null);
+                })
+                .subscribe();
+        }
+
+        async function publishChannelPost(text, msgType = 'text', mediaUrl = null) {
+            if (!msgrCurrentChannelObj || typeof _supabase === 'undefined') return;
+            const { data, error } = await _supabase
+                .from('leycore_channel_posts')
+                .insert([{
+                    channel_id: msgrCurrentChannelObj.id,
+                    author_core_id: msgrCurrentCoreID,
+                    post_text: text,
+                    msg_type: msgType,
+                    media_url: mediaUrl
+                }])
+                .select()
+                .single();
+
+            if (!error && data) {
+                appendMsgUI(msgrCurrentChannelObj.name, data.post_text, false, data.id, data.created_at, null, false, msgType, mediaUrl);
+                if (typeof playSendMessageSound === 'function') playSendMessageSound();
+            }
+        }
+
+        async function toggleChannelSubscription(channelId, fromFeed = false) {
+            if (typeof _supabase === 'undefined' || !msgrCurrentCoreID) return;
+            const { data: existing } = await _supabase
+                .from('leycore_channel_subs')
+                .select('id')
+                .eq('channel_id', channelId)
+                .eq('user_core_id', msgrCurrentCoreID)
+                .maybeSingle();
+
+            if (existing) {
+                await _supabase.from('leycore_channel_subs').delete().eq('id', existing.id);
+                showMsgrToast('Отписался от канала');
+            } else {
+                await _supabase.from('leycore_channel_subs').insert([{ channel_id: channelId, user_core_id: msgrCurrentCoreID }]);
+                showMsgrToast('📢 Подписка оформлена!');
+            }
+
+            if (fromFeed) await renderChannelsFeedTab('channels');
+            if (msgrActiveChatType === 'channel' && msgrActiveChatId === channelId) {
+                await openLeycoreChannel(channelId);
+            }
+        }
+
+        // Обновляем Realtime для личных чатов под фото и голосовые
+        function subscribeToCurrentChatMessages(chatId) {
+            if (typeof _supabase === 'undefined') return;
+            if (window.currentSub) _supabase.removeChannel(window.currentSub);
+
+            window.currentSub = _supabase
+                .channel('chat_' + chatId)
+                .on('postgres_changes', {
+                    event: '*',
+                    schema: 'public',
+                    table: 'private_messages',
+                    filter: 'chat_id=eq.' + chatId
+                }, payload => {
+                    if (payload.eventType === 'INSERT') {
+                        const m = payload.new;
+                        if (m.sender_id !== msgrCurrentCoreID) {
+                            if (Array.isArray(m.deleted_for) && m.deleted_for.includes(msgrCurrentCoreID)) return;
+                            appendMsgUI(
+                                msgrActiveChatName || 'Собеседник',
+                                m.message_text,
+                                false,
+                                m.id,
+                                m.created_at,
+                                m.reply_text || null,
+                                Boolean(m.is_edited),
+                                m.msg_type || 'text',
+                                m.media_url || null
+                            );
+                            if (typeof playReceiveMessageSound === 'function') playReceiveMessageSound();
+
+                            const modal = document.getElementById('leycore-messenger-modal');
+                            if (!modal || modal.style.display !== 'flex') {
+                                addUnreadMessage(m.chat_id);
+                            } else if (msgrActiveChatId === m.chat_id) {
+                                _supabase.from('private_messages').update({ is_read: true }).eq('id', m.id);
+                            }
+                        }
+                    } else if (payload.eventType === 'UPDATE') {
+                        const upd = payload.new;
+                        const el = document.querySelector(`.msgr-msg[data-msg-id="${upd.id}"]`);
+                        if (!el) return;
+                        if (Array.isArray(upd.deleted_for) && upd.deleted_for.includes(msgrCurrentCoreID)) {
+                            el.remove();
+                            return;
+                        }
+                        el.dataset.rawText = upd.message_text || '';
+                        const body = el.querySelector('.msgr-msg-body');
+                        const tag = el.querySelector('.msgr-edited-tag');
+                        if (body) {
+                            body.style.display = 'block';
+                            body.innerText = upd.message_text || '';
+                        }
+                        if (tag && upd.is_edited) tag.style.display = 'inline';
+                    } else if (payload.eventType === 'DELETE') {
+                        const oldId = payload.old?.id;
+                        if (!oldId) return;
+                        document.querySelector(`.msgr-msg[data-msg-id="${oldId}"]`)?.remove();
+                    }
+                })
+                .subscribe();
+        }
+
+        // Гарантируем появление скрепки и микрофона сразу при старте
+        document.addEventListener('DOMContentLoaded', ensureStep3Elements);
+        if (document.readyState !== 'loading') ensureStep3Elements();
+        
+
+
+
+
+
+
+                // ==========================================================================
+        // ⚡️ LEYCORE MESSENGER UPGRADE — ШАГ 4 (ФИКС ГОЛОСА + 3D + ПОИСКОВИКИ + CTRL+F)
+        // ==========================================================================
+
+        // --------------------------------------------------------------------------
+        // 1. ХЕЛПЕР КОСМИЧЕСКОГО ПОИСКОВИКА (СЕРДЦЕ / ГЛОБУС / ГРОМКОГОВОРИТЕЛЬ)
+        // --------------------------------------------------------------------------
+        function buildCosmosSearchHTML({ id, placeholder, oninput = '', onkeydown = '', iconType = 'globe', badgeOnclick = '' }) {
+            let rightIconSvg = '';
+            let badgeExtraClass = '';
+
+            if (iconType === 'heart') {
+                badgeExtraClass = 'is-heart';
+                rightIconSvg = `
+                    <svg viewBox="0 0 24 24" fill="#ff2a5f" stroke="#ff5c8a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>`;
+            } else if (iconType === 'feed') {
+                badgeExtraClass = 'is-feed';
+                rightIconSvg = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 11l18-5v12L3 14v-3z"></path>
+                        <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                    </svg>`;
+            } else {
+                // Глобус ("Пользователи")
+                rightIconSvg = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#a9c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        <path d="M2 12h20"></path>
+                    </svg>`;
+            }
+
+            return `
+                <div class="msgr-cosmos-wrap">
+                    <div class="msgr-cosmos-main">
+                        <div class="msgr-cosmos-search-ico">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#85a2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                        <input id="${id}" class="msgr-cosmos-input" type="text" placeholder="${placeholder}"
+                            ${oninput ? `oninput="${oninput}"` : ''}
+                            ${onkeydown ? `onkeydown="${onkeydown}"` : ''}>
+                        <div class="msgr-cosmos-mask"></div>
+                        <div class="msgr-cosmos-badge-border ${badgeExtraClass}">
+                            <div class="msgr-cosmos-badge-inner" ${badgeOnclick ? `onclick="${badgeOnclick}"` : ''}>
+                                ${rightIconSvg}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --------------------------------------------------------------------------
+        // 2. ОБНОВЛЯЕМ ВСЕ ОКНА ПОД 3D БЕЗ МЫЛЬНЫХ ТЕНЕЙ + КОСМО-ПОИСКОВИКИ
+        // --------------------------------------------------------------------------
+
+        // А) Найти по CoreID (Красное сердце справа)
+        function openMsgrSearchUser() {
+            showMsgrSubview("Найти пользователя", `
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="font-size:0.78rem; color:#c8c1de;">Введите 10-значный CoreID друга:</div>
+                    ${buildCosmosSearchHTML({
+                        id: 'msgr-search-coreid-input',
+                        placeholder: 'Например: 4829104821',
+                        iconType: 'heart',
+                        onkeydown: "if(event.key==='Enter') startPrivateChatByCoreID()",
+                        badgeOnclick: 'startPrivateChatByCoreID()'
+                    })}
+                    <button type="button" class="msgr-3d-btn msgr-3d-gold" onclick="startPrivateChatByCoreID()">
+                        🔍 Найти и написать
+                    </button>
+                </div>
+            `);
+            setTimeout(() => document.getElementById('msgr-search-coreid-input')?.focus(), 120);
+        }
+
+        // Б) Пользователи (Глобус справа)
+        async function openMsgrAllUsersList() {
+            showMsgrSubview("Все пользователи", `
+                <div style="display:flex; flex-direction:column; height:100%;">
+                    ${buildCosmosSearchHTML({
+                        id: 'msgr-all-users-search',
+                        placeholder: 'Поиск по нику или CoreID...',
+                        iconType: 'globe',
+                        oninput: 'searchAllUsers(this.value)'
+                    })}
+                    <div id="msgr-all-users-list" style="flex:1; overflow-y:auto; padding-right:3px;">
+                        <div style="text-align:center; padding:20px; color:#aaa;">Загрузка пользователей...</div>
+                    </div>
+                </div>
+            `);
+
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                const { data, error } = await _supabase
+                    .from('user_profiles')
+                    .select('*')
+                    .neq('core_id', msgrCurrentCoreID)
+                    .order('user_name', { ascending: true });
+
+                if (!error && data) {
+                    allUsersData = data;
+                    renderAllUsers(data);
+                } else {
+                    const list = document.getElementById('msgr-all-users-list');
+                    if (list) list.innerHTML = '<div style="text-align:center; color:red;">Ошибка загрузки.</div>';
+                }
+            }
+        }
+
+        // В) Настройки профиля (Тактильные 3D-кнопки + стильные рамки)
+        function openMsgrProfileEdit() {
+            tempAvatarBase64 = '';
+            const curAv = document.getElementById('msgr-my-avatar-img').src;
+            showMsgrSubview("Настройки профиля", `
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div class="msgr-stylish-card" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                        <img id="msgr-preview-avatar" src="${curAv}" style="width:84px; height:84px; border-radius:50%; object-fit:cover; border:2px solid #ffd700;">
+                        <label class="msgr-3d-btn msgr-3d-cyber" style="width:auto; padding:8px 16px; font-size:0.78rem;">
+                            📷 Сменить аватарку
+                            <input type="file" accept="image/*" onchange="handleAvatarFileSelect(this)" style="display:none;">
+                        </label>
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#ffd700; display:block; margin-bottom:5px; font-weight:800;">Статус:</label>
+                        <input type="text" id="msgr-edit-status-input" maxlength="60" class="msgr-stylish-field"
+                            value="${msgrMyCustomStatus.replace(/"/g, '&quot;')}"
+                            placeholder="Например: На массе / В коде...">
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#ffd700; display:block; margin-bottom:5px; font-weight:800;">Личный канал (если есть):</label>
+                        <input type="text" id="msgr-edit-channel-name" maxlength="50" class="msgr-stylish-field"
+                            value="${msgrMyPersonalChannelName.replace(/"/g, '&quot;')}"
+                            placeholder="Название или @тег канала">
+                        <div style="font-size:0.68rem; color:#8f88a8; margin-top:4px;">Отображается у тебя в профиле для других людей.</div>
+                    </div>
+
+                    <button type="button" class="msgr-3d-btn msgr-3d-gold" onclick="saveMsgrProfileSettings()">
+                        💾 Сохранить профиль
+                    </button>
+                </div>
+            `);
+        }
+
+        // Г) Создать группу (3D кнопки + стильная карточка)
+        function openMsgrCreateGroup() {
+            tempGroupAvatarBase64 = '';
+            showMsgrSubview("Создать группу", `
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div class="msgr-stylish-card" style="display:flex; flex-direction:column; align-items:center; gap:9px;">
+                        <img id="msgr-group-preview-avatar" src="https://via.placeholder.com/150/8000ff/ffffff?text=GROUP"
+                            style="width:82px; height:82px; border-radius:50%; object-fit:cover; border:2px solid #b026ff;">
+                        <label class="msgr-3d-btn msgr-3d-cyber" style="width:auto; padding:8px 15px; font-size:0.77rem;">
+                            📁 Иконка группы
+                            <input type="file" accept="image/*" onchange="handleGroupAvatarFileSelect(this)" style="display:none;">
+                        </label>
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#ffd700; display:block; margin-bottom:4px; font-weight:700;">Название группы:</label>
+                        <input type="text" id="msgr-group-name-input" placeholder="Пацанский Чат" class="msgr-stylish-field">
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#c8c1de; display:block; margin-bottom:4px;">CoreID участников (через запятую):</label>
+                        <input type="text" id="msgr-group-participants-input" placeholder="4829104821, 9821038102" class="msgr-stylish-field">
+                    </div>
+
+                    <button type="button" class="msgr-3d-btn msgr-3d-gold" onclick="saveMsgrNewGroup()">
+                        🚀 Создать группу
+                    </button>
+                </div>
+            `);
+        }
+
+        // Д) Создать канал (3D)
+        function openMsgrCreateChannelPlaceholder() {
+            tempChannelAvatarBase64 = '';
+            showMsgrSubview("Создать канал", `
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div class="msgr-stylish-card" style="display:flex; flex-direction:column; align-items:center; gap:9px;">
+                        <img id="msgr-channel-preview-avatar" src="https://via.placeholder.com/150/ffd700/000000?text=CH"
+                            style="width:82px; height:82px; border-radius:50%; object-fit:cover; border:2px solid #ffd700;">
+                        <label class="msgr-3d-btn msgr-3d-cyber" style="width:auto; padding:8px 15px; font-size:0.77rem;">
+                            📷 Аватарка канала
+                            <input type="file" accept="image/*" onchange="handleChannelAvatarSelect(this)" style="display:none;">
+                        </label>
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#ffd700; display:block; margin-bottom:4px; font-weight:700;">Название канала:</label>
+                        <input type="text" id="msgr-channel-name-input" maxlength="45" placeholder="Блог Архитектора" class="msgr-stylish-field">
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.73rem; color:#c8c1de; display:block; margin-bottom:4px;">Описание:</label>
+                        <textarea id="msgr-channel-desc-input" rows="2" maxlength="160" placeholder="Мысли, код, прогресс..." class="msgr-stylish-field" style="resize:none;"></textarea>
+                    </div>
+
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.76rem; color:#ddd; cursor:pointer;">
+                        <input type="checkbox" id="msgr-channel-set-personal" checked style="accent-color:#ffd700;">
+                        Привязать как мой личный канал в профиле
+                    </label>
+
+                    <button type="button" class="msgr-3d-btn msgr-3d-gold" onclick="saveMsgrNewChannel()">
+                        📢 Запустить канал
+                    </button>
+                </div>
+            `);
+        }
+
+        // Е) Лента каналов (Космо-поиск с ГРОМКОГОВОРИТЕЛЕМ + 3D-табы)
+        async function openMsgrChannelsFeed(highlightName = '') {
+            showMsgrSubview("Лента каналов", `
+                <div style="display:flex; flex-direction:column; height:100%;">
+                    <div class="msgr-feed-tabs">
+                        <button type="button" id="tab-feed-channels" class="msgr-feed-tab active" onclick="renderChannelsFeedTab('channels')">📢 Каналы</button>
+                        <button type="button" id="tab-feed-posts" class="msgr-feed-tab" onclick="renderChannelsFeedTab('posts')">🔥 Свежие посты</button>
+                    </div>
+                    ${buildCosmosSearchHTML({
+                        id: 'msgr-feed-search',
+                        placeholder: 'Поиск канала...',
+                        iconType: 'feed',
+                        oninput: 'filterChannelsFeed(this.value)'
+                    })}
+                    <div id="msgr-feed-list" style="flex:1; overflow-y:auto; padding-right:2px;">
+                        <div style="text-align:center; color:#aaa; padding:20px;">Загрузка ленты...</div>
+                    </div>
+                </div>
+            `);
+            if (highlightName) {
+                const s = document.getElementById('msgr-feed-search');
+                if (s) s.value = highlightName;
+            }
+            await renderChannelsFeedTab('channels');
+        }
+
+        // Карточки каналов тоже с 3D кнопками
+        function drawChannelsCards(query = '') {
+            const listEl = document.getElementById('msgr-feed-list');
+            if (!listEl) return;
+            const items = _cachedFeedChannels.filter(c =>
+                !query || c.name.toLowerCase().includes(query) || (c.description || '').toLowerCase().includes(query)
+            );
+
+            if (items.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; color:#888; padding:25px 10px;">Каналы не найдены. Создай свой через «Создать»!</div>';
+                return;
+            }
+
+            listEl.innerHTML = items.map(c => {
+                const av = c.avatar_url || 'https://via.placeholder.com/100/ffd700/000000?text=CH';
+                const isSub = _cachedMySubIds.has(c.id);
+                return `
+                    <div class="msgr-stylish-card" style="margin-bottom:10px;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${escapeMsgrHtml(av)}" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #ffd700; flex-shrink:0;">
+                            <div style="flex:1; min-width:0;">
+                                <div style="font-weight:800; font-size:0.84rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📢 ${escapeMsgrHtml(c.name)}</div>
+                                <div style="font-size:0.7rem; color:#aaa;">Подписчиков: ${c._subs}</div>
+                            </div>
+                        </div>
+                        ${c.description ? `<div style="font-size:0.73rem; color:#ccc; margin:7px 0;">${escapeMsgrHtml(c.description)}</div>` : '<div style="height:8px;"></div>'}
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="msgr-3d-btn msgr-3d-dark" style="padding:7px 10px; font-size:0.74rem;" onclick="closeMsgrSubview(); openLeycoreChannel('${c.id}')">Открыть</button>
+                            <button type="button" class="msgr-3d-btn ${isSub ? 'msgr-3d-dark' : 'msgr-3d-emerald'}" style="padding:7px 10px; font-size:0.74rem;" onclick="toggleChannelSubscription('${c.id}', true)">${isSub ? '✓ Подписан' : 'Подписаться'}</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        // --------------------------------------------------------------------------
+        // 3. ПОЛНАЯ ПОЧИНКА ГОЛОСОВЫХ СООБЩЕНИЙ (CLEAN MIME + ДИАГНОСТИКА + НАДЕЖНОСТЬ)
+        // --------------------------------------------------------------------------
+        async function uploadMsgrMedia(blob, prefix = 'media') {
+            const cleanMime = (blob.type || 'application/octet-stream').split(';')[0].trim();
+            const ext = (cleanMime.includes('webp') && 'webp')
+                || (cleanMime.includes('jpeg') && 'jpg')
+                || (cleanMime.includes('png') && 'png')
+                || (cleanMime.includes('mp4') && 'm4a')
+                || (cleanMime.includes('ogg') && 'ogg')
+                || 'webm';
+
+            // Пересоздаем blob без ";codecs=opus", чтобы Supabase Storage его не резал
+            const cleanBlob = new Blob([blob], { type: cleanMime });
+
+            if (typeof _supabase !== 'undefined' && _supabase) {
+                try {
+                    const filePath = `${prefix}/${msgrCurrentCoreID || 'anon'}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+                    const { error } = await _supabase.storage
+                        .from('leycore-media')
+                        .upload(filePath, cleanBlob, { contentType: cleanMime, upsert: false });
+
+                    if (!error) {
+                        const { data: pub } = _supabase.storage.from('leycore-media').getPublicUrl(filePath);
+                        if (pub?.publicUrl) return pub.publicUrl;
+                    } else {
+                        console.warn('Storage отклонил файл, включаем Base64-резерв:', error.message);
+                    }
+                } catch (e) {
+                    console.warn('Storage exception, включаем Base64-резерв:', e);
+                }
+            }
+
+            return await blobToDataURL(cleanBlob);
+        }
+
+        async function startMsgrVoiceRecording() {
+            if (msgrActiveChatType === 'bobnit' || msgrActiveChatId === 'bobnit-chat') {
+                showMsgrToast('🍔 Бобниту лучше писать текстом');
+                return;
+            }
+            if (!msgrActiveChatId) {
+                showMsgrToast('⚠️ Сначала выбери чат');
+                return;
+            }
+            if (!navigator.mediaDevices?.getUserMedia) {
+                alert('❌ Браузер не поддерживает запись голоса (нужен HTTPS или localhost)');
+                return;
+            }
+
+            ensureStep3Elements();
+            try {
+                msgrVoiceStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    }
+                });
+
+                let mime = '';
+                if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported) {
+                    if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) mime = 'audio/webm;codecs=opus';
+                    else if (MediaRecorder.isTypeSupported('audio/webm')) mime = 'audio/webm';
+                    else if (MediaRecorder.isTypeSupported('audio/mp4')) mime = 'audio/mp4';
+                }
+
+                msgrVoiceChunks = [];
+                msgrVoiceCancelled = false;
+                msgrMediaRecorder = mime
+                    ? new MediaRecorder(msgrVoiceStream, { mimeType: mime, audioBitsPerSecond: 48000 })
+                    : new MediaRecorder(msgrVoiceStream);
+
+                const recordedMime = (msgrMediaRecorder.mimeType || mime || 'audio/webm').split(';')[0];
+
+                msgrMediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) msgrVoiceChunks.push(e.data);
+                };
+
+                msgrMediaRecorder.onstop = async () => {
+                    const finalSeconds = msgrVoiceSeconds;
+                    const chunksCopy = [...msgrVoiceChunks];
+                    const wasCancelled = msgrVoiceCancelled;
+                    cleanupVoiceHardware();
+
+                    if (wasCancelled || chunksCopy.length === 0) return;
+
+                    const audioBlob = new Blob(chunksCopy, { type: recordedMime });
+                    if (audioBlob.size < 100) {
+                        showMsgrToast('🎙️ Запись слишком короткая');
+                        return;
+                    }
+                    await sendVoiceMediaMessage(audioBlob, finalSeconds);
+                };
+
+                // Индикатор громкости
+                try {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    msgrAudioCtxMeter = new AC();
+                    const src = msgrAudioCtxMeter.createMediaStreamSource(msgrVoiceStream);
+                    const analyser = msgrAudioCtxMeter.createAnalyser();
+                    analyser.fftSize = 128;
+                    src.connect(analyser);
+                    const dataArr = new Uint8Array(analyser.frequencyBinCount);
+                    const meterFill = document.getElementById('msgr-rec-meter-fill');
+                    const tickMeter = () => {
+                        if (!msgrAudioCtxMeter) return;
+                        analyser.getByteFrequencyData(dataArr);
+                        let sum = 0;
+                        for (let i = 0; i < dataArr.length; i++) sum += dataArr[i];
+                        const pct = Math.min(100, Math.max(8, Math.round((sum / dataArr.length) * 1.9)));
+                        if (meterFill) meterFill.style.width = pct + '%';
+                        msgrMeterRaf = requestAnimationFrame(tickMeter);
+                    };
+                    tickMeter();
+                } catch (err) { }
+
+                msgrMediaRecorder.start(250);
+                msgrVoiceSeconds = 0;
+                const timerEl = document.getElementById('msgr-rec-timer');
+                if (timerEl) timerEl.innerText = '0:00';
+
+                document.querySelector('#msgr-chat-area .msgr-input-bar').style.display = 'none';
+                document.getElementById('msgr-voice-rec-bar').style.display = 'flex';
+
+                msgrVoiceTimerInt = setInterval(() => {
+                    msgrVoiceSeconds++;
+                    const m = Math.floor(msgrVoiceSeconds / 60);
+                    const s = String(msgrVoiceSeconds % 60).padStart(2, '0');
+                    if (timerEl) timerEl.innerText = `${m}:${s}`;
+                    if (msgrVoiceSeconds >= 120) stopMsgrVoiceRecording(false);
+                }, 1000);
+            } catch (e) {
+                console.error('Ошибка старта микрофона:', e);
+                alert('❌ Дай доступ к микрофону в браузере!');
+            }
+        }
+
+        async function sendVoiceMediaMessage(audioBlob, finalSeconds = 0) {
+            showMsgrToast('🎙️ Отправляем голосовое...');
+            try {
+                const url = await uploadMsgrMedia(audioBlob, 'voice');
+                const sec = Math.max(1, finalSeconds);
+                const durationLabel = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+                if (msgrActiveChatType === 'channel') {
+                    await publishChannelPost(`🎤 Голосовое (${durationLabel})`, 'voice', url);
+                    showMsgrToast('🎙️ Голосовое опубликовано!');
+                    return;
+                }
+
+                if (typeof _supabase !== 'undefined' && _supabase && msgrActiveChatId) {
+                    const { data, error } = await _supabase
+                        .from('private_messages')
+                        .insert([{
+                            chat_id: msgrActiveChatId,
+                            sender_id: msgrCurrentCoreID,
+                            message_text: `🎤 Голосовое (${durationLabel})`,
+                            msg_type: 'voice',
+                            media_url: url,
+                            reply_to: window.msgrReplyToId || null,
+                            reply_text: window.msgrReplyToText || null
+                        }])
+                        .select()
+                        .single();
+
+                    if (error) {
+                        console.error('Ошибка Supabase при отправке голосового:', error);
+                        alert('❌ База отклонила голосовое: ' + error.message + '\n\n(Убедись, что выполнил SQL Шага 3 в Supabase!)');
+                        return;
+                    }
+
+                    if (data) {
+                        appendMsgUI('Вы', data.message_text, true, data.id, data.created_at, data.reply_text, false, 'voice', url);
+                        if (typeof playSendMessageSound === 'function') playSendMessageSound();
+                        cancelReply();
+                        loadLeycoreChatsList();
+                        showMsgrToast('🎙️ Отправлено!');
+                    }
+                }
+            } catch (err) {
+                console.error('Критическая ошибка отправки голосового:', err);
+                alert('❌ Не удалось отправить голосовое: ' + err.message);
+            }
+        }
+
+        // --------------------------------------------------------------------------
+        // 4. АНИМИРОВАННЫЙ CTRL+F ПОИСК ВНУТРИ ШАПКИ ЧАТА
+        // --------------------------------------------------------------------------
+        let msgrChatFindHits = [];
+        let msgrChatFindIndex = -1;
+
+        function mountChatHeaderSearch() {
+            const controls = document.querySelector('#msgr-chat-area .msgr-header-controls');
+            if (!controls || document.getElementById('msgr-chat-find-wrap')) return;
+
+            const wrap = document.createElement('div');
+            wrap.id = 'msgr-chat-find-wrap';
+            wrap.className = 'msgr-chat-find-wrap';
+            wrap.innerHTML = `
+                <div class="msgr-chat-find-nav">
+                    <span id="msgr-find-counter" class="msgr-find-counter">0/0</span>
+                    <button type="button" class="msgr-find-nav-btn" onclick="stepChatFind(-1)" title="Выше">↑</button>
+                    <button type="button" class="msgr-find-nav-btn" onclick="stepChatFind(1)" title="Ниже">↓</button>
+                    <button type="button" class="msgr-find-nav-btn" onclick="closeChatFind()" title="Закрыть">✕</button>
+                </div>
+                <div style="position:relative; display:flex; align-items:center;">
+                    <input id="msgr-chat-find-input" class="msgr-chat-find-input" type="text" placeholder="Поиск по чату..."
+                        oninput="runChatFind(this.value)"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault(); stepChatFind(1);} if(event.key==='Escape'){closeChatFind();}">
+                    <button type="button" class="msgr-chat-find-btn" onclick="toggleChatFind()" title="Поиск в чате">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#fff" d="M11.5 21C16.7467 21 21 16.7467 21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21Z"></path>
+                            <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#fff" d="M22 22L20 20"></path>
+                        </svg>
+                    </button>
+                </div>
+            `;
+
+            controls.insertBefore(wrap, controls.firstChild);
+        }
+
+        function toggleChatFind() {
+            const wrap = document.getElementById('msgr-chat-find-wrap');
+            const input = document.getElementById('msgr-chat-find-input');
+            if (!wrap || !input) return;
+
+            if (!wrap.classList.contains('open')) {
+                wrap.classList.add('open');
+                setTimeout(() => input.focus(), 80);
+            } else if (!input.value.trim()) {
+                closeChatFind();
+            } else {
+                stepChatFind(1);
+            }
+        }
+
+        function closeChatFind() {
+            const wrap = document.getElementById('msgr-chat-find-wrap');
+            const input = document.getElementById('msgr-chat-find-input');
+            if (input) input.value = '';
+            if (wrap) wrap.classList.remove('open', 'has-query');
+            clearChatFindHighlights();
+        }
+
+        function clearChatFindHighlights() {
+            msgrChatFindHits = [];
+            msgrChatFindIndex = -1;
+            document.querySelectorAll('#msgr-messages-box .msgr-msg').forEach(msgEl => {
+                msgEl.classList.remove('msgr-find-active-bubble');
+                const body = msgEl.querySelector('.msgr-msg-body');
+                if (body && body.style.display !== 'none') {
+                    body.innerText = msgEl.dataset.rawText || body.innerText;
+                }
+            });
+            const cnt = document.getElementById('msgr-find-counter');
+            if (cnt) cnt.innerText = '0/0';
+        }
+
+        function runChatFind(query) {
+            const wrap = document.getElementById('msgr-chat-find-wrap');
+            const q = String(query || '').trim();
+            clearChatFindHighlights();
+
+            if (!q) {
+                wrap?.classList.remove('has-query');
+                return;
+            }
+            wrap?.classList.add('has-query');
+
+            const escapedRegex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            const msgs = document.querySelectorAll('#msgr-messages-box .msgr-msg');
+
+            msgs.forEach(msgEl => {
+                const raw = msgEl.dataset.rawText || '';
+                const body = msgEl.querySelector('.msgr-msg-body');
+                if (!raw || !body || body.style.display === 'none') return;
+
+                if (raw.toLowerCase().includes(q.toLowerCase())) {
+                    // Подсвечиваем каждое совпадение в тексте
+                    const parts = raw.split(escapedRegex);
+                    body.innerHTML = parts.map(part =>
+                        part.toLowerCase() === q.toLowerCase()
+                            ? `<mark class="msgr-find-mark">${escapeMsgrHtml(part)}</mark>`
+                            : escapeMsgrHtml(part)
+                    ).join('');
+                    msgrChatFindHits.push(msgEl);
+                }
+            });
+
+            if (msgrChatFindHits.length > 0) {
+                msgrChatFindIndex = msgrChatFindHits.length - 1; // прыгаем сначала к самому свежему совпадению
+                focusChatFindHit();
+            } else {
+                const cnt = document.getElementById('msgr-find-counter');
+                if (cnt) cnt.innerText = '0/0';
+            }
+        }
+
+        function stepChatFind(dir) {
+            if (msgrChatFindHits.length === 0) return;
+            msgrChatFindIndex = (msgrChatFindIndex + dir + msgrChatFindHits.length) % msgrChatFindHits.length;
+            focusChatFindHit();
+        }
+
+        function focusChatFindHit() {
+            document.querySelectorAll('#msgr-messages-box .msgr-msg.msgr-find-active-bubble')
+                .forEach(el => el.classList.remove('msgr-find-active-bubble'));
+            document.querySelectorAll('mark.msgr-find-mark.active')
+                .forEach(m => m.classList.remove('active'));
+
+            const target = msgrChatFindHits[msgrChatFindIndex];
+            if (!target) return;
+
+            target.classList.add('msgr-find-active-bubble');
+            target.querySelectorAll('mark.msgr-find-mark').forEach(m => m.classList.add('active'));
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            const cnt = document.getElementById('msgr-find-counter');
+            if (cnt) cnt.innerText = `${msgrChatFindIndex + 1}/${msgrChatFindHits.length}`;
+        }
+
+        // Сбрасываем активный поиск при смене чата
+        const _step3OpenChatForFind = openLeycorePrivateChat;
+        openLeycorePrivateChat = async function (...args) {
+            closeChatFind();
+            mountChatHeaderSearch();
+            return _step3OpenChatForFind(...args);
+        };
+
+        const _step3OpenBobnitForFind = openBobnitChatInMessenger;
+        openBobnitChatInMessenger = function (...args) {
+            closeChatFind();
+            mountChatHeaderSearch();
+            return _step3OpenBobnitForFind(...args);
+        };
+
+        const _step3OpenChanForFind = openLeycoreChannel;
+        openLeycoreChannel = async function (...args) {
+            closeChatFind();
+            mountChatHeaderSearch();
+            return _step3OpenChanForFind(...args);
+        };
+
+        document.addEventListener('DOMContentLoaded', mountChatHeaderSearch);
+        if (document.readyState !== 'loading') mountChatHeaderSearch();
+
+
+
+                // ==========================================================================
+        // 🖤 UIVERSE КНОПКИ ДЛЯ ПОИСКА ПО COREID И ТАБОВ ЛЕНТЫ
+        // ==========================================================================
+
+        function openMsgrSearchUser() {
+            showMsgrSubview("Найти пользователя", `
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="font-size:0.78rem; color:#c8c1de;">Введите 10-значный CoreID друга:</div>
+                    ${buildCosmosSearchHTML({
+                        id: 'msgr-search-coreid-input',
+                        placeholder: 'Например: 4829104821',
+                        iconType: 'heart',
+                        onkeydown: "if(event.key==='Enter') startPrivateChatByCoreID()",
+                        badgeOnclick: 'startPrivateChatByCoreID()'
+                    })}
+                    <button type="button" class="msgr-uiverse-btn" onclick="startPrivateChatByCoreID()">
+                        <div class="msgr-uiverse-svg-wrap">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                        <span class="msgr-uiverse-text">Найти и написать</span>
+                    </button>
+                </div>
+            `);
+            setTimeout(() => document.getElementById('msgr-search-coreid-input')?.focus(), 120);
+        }
+
+        async function openMsgrChannelsFeed(highlightName = '') {
+            showMsgrSubview("Лента каналов", `
+                <div style="display:flex; flex-direction:column; height:100%;">
+                    <div class="msgr-feed-tabs">
+                        <button type="button" id="tab-feed-channels" class="msgr-uiverse-btn msgr-uiverse-tab active" onclick="renderChannelsFeedTab('channels')">
+                            <div class="msgr-uiverse-svg-wrap">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 11l18-5v12L3 14v-3z"></path>
+                                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                                </svg>
+                            </div>
+                            <span class="msgr-uiverse-text">Каналы</span>
+                        </button>
+
+                        <button type="button" id="tab-feed-posts" class="msgr-uiverse-btn msgr-uiverse-tab" onclick="renderChannelsFeedTab('posts')">
+                            <div class="msgr-uiverse-svg-wrap">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2c1.5 4 5 6.2 5 10.5a5 5 0 1 1-10 0c0-2.1 1-4.1 2.2-5.5 0 2 1.3 3 2.3 3C12 10 11 6.5 12 2z"></path>
+                                </svg>
+                            </div>
+                            <span class="msgr-uiverse-text">Свежие посты</span>
+                        </button>
+                    </div>
+                    ${buildCosmosSearchHTML({
+                        id: 'msgr-feed-search',
+                        placeholder: 'Поиск канала...',
+                        iconType: 'feed',
+                        oninput: 'filterChannelsFeed(this.value)'
+                    })}
+                    <div id="msgr-feed-list" style="flex:1; overflow-y:auto; padding-right:2px;">
+                        <div style="text-align:center; color:#aaa; padding:20px;">Загрузка ленты...</div>
+                    </div>
+                </div>
+            `);
+            if (highlightName) {
+                const s = document.getElementById('msgr-feed-search');
+                if (s) s.value = highlightName;
+            }
+            await renderChannelsFeedTab('channels');
+        }
+
+
+
     </script>
 
 
@@ -31180,45 +35456,79 @@
         <div class="msgr-sidebar">
             <!-- Кнопка Назад (сразу внутри сайдбара) -->
 
-            <!-- Карточка профиля -->
+                       <!-- Карточка профиля -->
             <div class="msgr-my-profile-card">
                 <img id="msgr-my-avatar-img" src="https://via.placeholder.com/150/ff007f/ffffff?text=L"
                     class="msgr-avatar" alt="Avatar">
                 <div class="msgr-my-info">
                     <div id="msgr-my-name-text" class="name">Загрузка...</div>
                     <div id="msgr-my-coreid-text" class="core-id">CoreID: --------</div>
+                    <div id="msgr-my-status-preview" class="my-custom-status"></div>
                 </div>
-                <button onclick="openMsgrProfileEdit()"
-                    style="background:none; border:none; color:#ffd700; cursor:pointer;" title="Настройки">⚙️</button>
-            </div>
-
-            <!-- Кнопки действия -->
-            <div class="msgr-actions-bar">
-                <div class="msgr-action-btn" onclick="openMsgrSearchUser()">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <span>Поиск по CoreID</span>
-                </div>
-                <div class="msgr-action-btn" onclick="openMsgrCreateGroup()">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
-                    <span>Группа</span>
-                </div>
-                <div class="msgr-action-btn" onclick="openMsgrAllUsersList()">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                <button class="msgr-settings-gear-btn" onclick="openMsgrProfileEdit()" title="Настройки">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
                         <path
-                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
                         </path>
                     </svg>
-                    <span>Все пользователи</span>
+                </button>
+            </div>
+
+            <!-- 🎩 ВОРОТНИЧОК НАВИГАЦИИ (Свёрток -> 4 кнопки вертикально) -->
+            <div class="msgr-collar-wrap">
+                <button type="button" id="msgr-collar-toggle" class="msgr-collar-toggle" onclick="toggleMsgrCollar()">
+                    <span class="msgr-collar-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                        Навигация
+                    </span>
+                    <svg class="msgr-collar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+
+                <div id="msgr-collar-menu" class="msgr-collar-menu">
+                    <button type="button" class="msgr-collar-item" onclick="openMsgrSearchUser(); toggleMsgrCollar(false);">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span>CoreID</span>
+                    </button>
+
+                    <button type="button" class="msgr-collar-item" onclick="openMsgrAllUsersList(); toggleMsgrCollar(false);">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span>Пользователи</span>
+                    </button>
+
+                    <button type="button" class="msgr-collar-item" onclick="openMsgrChannelsFeed(); toggleMsgrCollar(false);">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 11a9 9 0 0 1 9 9"></path>
+                            <path d="M4 4a16 16 0 0 1 16 16"></path>
+                            <circle cx="5" cy="19" r="1"></circle>
+                        </svg>
+                        <span>Лента</span>
+                    </button>
+
+                    <button type="button" class="msgr-collar-item" onclick="openMsgrCreateHub(); toggleMsgrCollar(false);">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        <span>Создать</span>
+                    </button>
                 </div>
             </div>
 
@@ -31232,9 +35542,9 @@
         <div id="msgr-chat-area" class="msgr-chat-area">
             <!-- Шапка открытого чата -->
             <div class="msgr-header">
-                <div class="msgr-header-user">
+                               <div class="msgr-header-user" onclick="openActiveChatProfile()" title="Открыть профиль" style="cursor:pointer;">
                     <!-- Кнопка-гамбургер для мобилок -->
-                    <button id="msgr-toggle-sidebar-btn" onclick="toggleMsgrSidebar()"
+                    <button id="msgr-toggle-sidebar-btn" onclick="event.stopPropagation(); toggleMsgrSidebar()"
                         style="display:none; background:none; border:none; color:#ffd700; font-size:1.5rem; cursor:pointer; margin-right:10px;">☰</button>
 
                     <img id="msgr-active-avatar" src="bobnit_thanos.jpg" class="msgr-avatar"
@@ -31246,6 +35556,7 @@
                         </div>
                     </div>
                 </div>
+
 
                 <!-- 🔥 НОВЫЙ БЛОК УПРАВЛЕНИЯ (СВЕРТЫШ) -->
                 <div class="msgr-header-controls">
