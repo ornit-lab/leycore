@@ -21898,6 +21898,102 @@ button:active:not(:disabled) {
     }
 }
 
+
+/* ==========================================================================
+   🖼️ АДАПТАЦИЯ ФОТО В "СВЕЖИХ ПОСТАХ" + ВИДИМАЯ РУЧКА ПЕРЕНОСА ПЛАШКИ
+   ========================================================================== */
+
+/* 1. Живая ручка переноса сверху + захват за пустую зону заголовка */
+#leycore-messenger-modal #msgr-subview-panel .msgr-window-drag-handle {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 22px !important;
+    width: 100% !important;
+    height: 22px !important;
+    margin: 0 0 6px 0 !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.025) !important;
+    cursor: grab !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    z-index: 5 !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel .msgr-window-drag-handle::before {
+    content: "" !important;
+    width: 48px !important;
+    height: 4px !important;
+    border-radius: 999px !important;
+    background: rgba(234, 185, 56, 0.45) !important;
+    transition: background-color 0.15s ease, width 0.15s ease !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel .msgr-window-drag-handle:hover::before {
+    width: 64px !important;
+    background: rgba(234, 185, 56, 0.92) !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel .msgr-header-drag-zone {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#leycore-messenger-modal #msgr-subview-panel.msgr-window-dragging .msgr-window-drag-handle,
+#leycore-messenger-modal #msgr-subview-panel.msgr-window-dragging .msgr-header-drag-zone {
+    cursor: grabbing !important;
+}
+
+#leycore-messenger-modal #msgr-subview-panel.msgr-window-moved {
+    position: fixed !important;
+    left: var(--msgr-window-x) !important;
+    top: var(--msgr-window-y) !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+/* 2. Лента свежих постов: карточки не сжимаются, фото не режутся в полоску */
+#leycore-messenger-modal #msgr-feed-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding-right: 4px !important;
+}
+
+#leycore-messenger-modal #msgr-feed-list .msgr-stylish-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+#leycore-messenger-modal #msgr-feed-list img.msgr-feed-post-photo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 360px !important;
+    object-fit: contain !important;
+    background: #0a0612 !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin: 8px 0 !important;
+    cursor: zoom-in !important;
+}
+
+@media (max-width: 768px) {
+    #leycore-messenger-modal #msgr-feed-list img.msgr-feed-post-photo {
+        max-height: 240px !important;
+    }
+}
+
     </style>
 
 
@@ -42883,6 +42979,164 @@ button:active:not(:disabled) {
     });
 })();
         
+
+
+        // ==========================================================================
+        // ✋ ГАРАНТИРОВАННАЯ РУЧКА ПЕРЕНОСА ПЛАШКИ + АДАПТИВ ФОТО В ЛЕНТЕ ПОСТОВ
+        // ==========================================================================
+
+        (function initReliableSubviewDragAndFeedPhotos() {
+            if (window._msgrReliableDragPhotosBound) return;
+            window._msgrReliableDragPhotosBound = true;
+
+            let drag = null;
+
+            function clamp(val, min, max) {
+                return Math.max(min, Math.min(val, max));
+            }
+
+            function getPanelBounds(panel) {
+                const rect = panel.getBoundingClientRect();
+                const vp = window.visualViewport;
+                const left = vp ? vp.offsetLeft : 0;
+                const top = vp ? vp.offsetTop : 0;
+                const width = vp ? vp.width : window.innerWidth;
+                const height = vp ? vp.height : window.innerHeight;
+                return {
+                    minX: left,
+                    minY: top,
+                    maxX: Math.max(left, left + width - rect.width),
+                    maxY: Math.max(top, top + height - Math.min(rect.height, 56))
+                };
+            }
+
+            function setPanelPos(panel, x, y) {
+                const b = getPanelBounds(panel);
+                panel.style.setProperty('--msgr-window-x', `${Math.round(clamp(x, b.minX, b.maxX))}px`);
+                panel.style.setProperty('--msgr-window-y', `${Math.round(clamp(y, b.minY, b.maxY))}px`);
+            }
+
+            function ensureSubviewHandle() {
+                const panel = document.getElementById('msgr-subview-panel');
+                if (!panel) return;
+
+                let handle = panel.querySelector(':scope > .msgr-window-drag-handle');
+                if (!handle) {
+                    handle = document.createElement('div');
+                    handle.className = 'msgr-window-drag-handle';
+                    handle.title = 'Потяни, чтобы переместить окно (двойной клик — в центр)';
+                    panel.insertBefore(handle, panel.firstChild);
+                }
+
+                // Делаем и пустую часть шапки вокруг заголовка тоже удобной зоной хвата
+                const titleEl = document.getElementById('msgr-subview-title');
+                const headerRow = titleEl ? titleEl.parentElement : null;
+                if (headerRow && headerRow !== panel) {
+                    headerRow.classList.add('msgr-header-drag-zone');
+                }
+            }
+
+            function adaptFeedPostPhotos() {
+                const feedList = document.getElementById('msgr-feed-list');
+                if (!feedList) return;
+
+                feedList.querySelectorAll('img').forEach(img => {
+                    if (img.classList.contains('msgr-avatar')) return;
+
+                    const rect = img.getBoundingClientRect();
+                    const w = rect.width || img.width || 0;
+                    const h = rect.height || img.height || 0;
+                    const br = window.getComputedStyle(img).borderRadius || '';
+
+                    // Маленькие круглые аватарки каналов не трогаем
+                    const looksLikeAvatar = (br === '50%' || br === '9999px') && w > 0 && w <= 64 && Math.abs(w - h) <= 6;
+                    if (looksLikeAvatar) return;
+
+                    // Если это картинка в шапке рядом с датой (маленькая иконка/аватарка) — тоже не трогаем
+                    const inCardHeader = img.parentElement && img.parentElement.innerText && /\d{2}\.\d{2}\.\d{4}/.test(img.parentElement.innerText) && w <= 64;
+                    if (inCardHeader) return;
+
+                    img.classList.add('msgr-feed-post-photo');
+                    img.style.removeProperty('height');
+                    img.style.removeProperty('max-height');
+                    img.style.removeProperty('object-fit');
+                    img.style.removeProperty('aspect-ratio');
+                });
+            }
+
+            // Делегируем перетаскивание на document — сработает всегда, даже если DOM перерисован
+            document.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                if (e.target.closest('button, a, input, textarea, select')) return;
+
+                const panel = document.getElementById('msgr-subview-panel');
+                if (!panel) return;
+
+                const inHandle = e.target.closest('.msgr-window-drag-handle');
+                const inHeader = e.target.closest('#msgr-subview-panel .msgr-header-drag-zone');
+                if (!inHandle && !inHeader) return;
+
+                const rect = panel.getBoundingClientRect();
+                drag = {
+                    panel,
+                    pointerId: e.pointerId,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    left: rect.left,
+                    top: rect.top
+                };
+
+                panel.style.setProperty('--msgr-window-x', `${rect.left}px`);
+                panel.style.setProperty('--msgr-window-y', `${rect.top}px`);
+                panel.classList.add('msgr-window-moved', 'msgr-window-dragging');
+                e.preventDefault();
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!drag || e.pointerId !== drag.pointerId) return;
+                setPanelPos(drag.panel, drag.left + (e.clientX - drag.startX), drag.top + (e.clientY - drag.startY));
+            });
+
+            const endDrag = (e) => {
+                if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.pointerId)) return;
+                drag.panel.classList.remove('msgr-window-dragging');
+                drag = null;
+            };
+            window.addEventListener('pointerup', endDrag);
+            window.addEventListener('pointercancel', endDrag);
+
+            document.addEventListener('dblclick', (e) => {
+                if (!e.target.closest('.msgr-window-drag-handle, #msgr-subview-panel .msgr-header-drag-zone')) return;
+                const panel = document.getElementById('msgr-subview-panel');
+                if (!panel) return;
+                panel.classList.remove('msgr-window-moved');
+                panel.style.removeProperty('--msgr-window-x');
+                panel.style.removeProperty('--msgr-window-y');
+            });
+
+            window.addEventListener('resize', () => {
+                const panel = document.getElementById('msgr-subview-panel');
+                if (!panel || !panel.classList.contains('msgr-window-moved')) return;
+                const r = panel.getBoundingClientRect();
+                setPanelPos(panel, r.left, r.top);
+            });
+
+            let _raf = null;
+            const runSync = () => {
+                if (_raf) return;
+                _raf = requestAnimationFrame(() => {
+                    _raf = null;
+                    ensureSubviewHandle();
+                    adaptFeedPostPhotos();
+                });
+            };
+
+            const modalRoot = document.getElementById('leycore-messenger-modal') || document.body;
+            new MutationObserver(runSync).observe(modalRoot, { childList: true, subtree: true });
+
+            ensureSubviewHandle();
+            adaptFeedPostPhotos();
+        })();
 
     </script>
 
