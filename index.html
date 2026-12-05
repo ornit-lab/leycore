@@ -41210,17 +41210,28 @@
         window._msgrOwnedChannelsList = [];
         window._msgrProfSetChInputId = '';
 
-        function triggerProfileFilePicker(btnId, fileInputId, fallbackOnclick) {
-            if (fileInputId) {
-                const f = document.getElementById(fileInputId);
-                if (f) { f.click(); return; }
-            }
-            if (fallbackOnclick) {
-                try { new Function(fallbackOnclick)(); return; } catch (e) { }
-            }
-            const hiddenInp = document.querySelector('#msgr-subview-panel input[type="file"]');
-            if (hiddenInp) hiddenInp.click();
+        function triggerProfileFilePicker(btnId, fileInputId) {
+    const panel = document.getElementById('msgr-subview-panel');
+    if (!panel) return;
+
+    let fileInput = fileInputId
+        ? document.getElementById(fileInputId)
+        : null;
+
+    if (!fileInput) {
+        fileInput = panel.querySelector('input[type="file"]');
+    }
+
+    if (fileInput) {
+        fileInput.click();
+    } else {
+        console.warn('Поле выбора аватарки не найдено');
+        if (typeof showMsgrToast === 'function') {
+            showMsgrToast('Не удалось открыть выбор фотографии');
         }
+    }
+}
+
 
         function closeProfileSettingsPanel() {
             const closeBtn = document.querySelector('#msgr-subview-panel button[onclick*="close"], #msgr-subview-panel .msgr-subview-close, #msgr-subview-panel > div:first-child button');
@@ -41425,10 +41436,13 @@
                                         <div class="msgr-profset-hero-info">
                                             <div class="msgr-profset-username">${escapeMsgrHtml(myName)}</div>
                                             ${myCoreId ? `<div class="msgr-profset-coreid" title="Нажми, чтобы скопировать CoreID" onclick="navigator.clipboard?.writeText('${escapeMsgrHtml(myCoreId)}').then(()=>showMsgrToast('CoreID скопирован'))">ID: ${escapeMsgrHtml(myCoreId)}</div>` : ''}
-                                            <button type="button" ${avBtnId ? `id="${escapeMsgrHtml(avBtnId)}"` : ''} class="msgr-profset-photo-btn"
-                                                onclick="triggerProfileFilePicker('${escapeMsgrHtml(avBtnId)}', '${escapeMsgrHtml(fileId)}', '${escapeMsgrHtml(avBtnOnclick).replace(/'/g, "\\'")}')">
-                                                Изменить фото
-                                            </button>
+                                           <button
+    type="button"
+    class="msgr-profset-photo-btn"
+    onclick="triggerProfileFilePicker('', '${escapeMsgrHtml(fileId)}')">
+    Изменить фото
+</button>
+
                                         </div>
                                     </div>
 
@@ -41720,7 +41734,7 @@
                             const fileId = origFileInp?.id || '';
                             const fileOnchange = origFileInp?.getAttribute('onchange') || '';
                             const fileAccept = origFileInp?.getAttribute('accept') || 'image/*';
-                            const avBtnId = avBtn?.id || '';
+                            const avBtnId = '';
                             const avBtnOnclick = avBtn?.getAttribute('onclick') || '';
 
                             const nameId = nameInp?.id || 'msgr-new-ch-name';
@@ -41836,7 +41850,7 @@
                             const fileId = origFileInp?.id || '';
                             const fileOnchange = origFileInp?.getAttribute('onchange') || '';
                             const fileAccept = origFileInp?.getAttribute('accept') || 'image/*';
-                            const avBtnId = avBtn?.id || '';
+                            const avBtnId = '';
                             const avBtnOnclick = avBtn?.getAttribute('onclick') || '';
 
                             const nameId = nameInp?.id || 'msgr-new-grp-name';
@@ -41868,10 +41882,13 @@
                                             <div class="msgr-profset-hero-info">
                                                 <div class="msgr-profset-username">Иконка группы</div>
                                                 <div style="font-size:0.72rem; color:#8f86a8;">Приватный чат (не виден в Ленте)</div>
-                                                <button type="button" ${avBtnId ? `id="${escapeMsgrHtml(avBtnId)}"` : ''} class="msgr-profset-photo-btn"
-                                                    onclick="triggerProfileFilePicker('${escapeMsgrHtml(avBtnId)}', '${escapeMsgrHtml(fileId)}', '${escapeMsgrHtml(avBtnOnclick).replace(/'/g, "\\'")}')">
-                                                    Выбрать фото
-                                                </button>
+                                                <button
+    type="button"
+    class="msgr-profset-photo-btn"
+    onclick="triggerProfileFilePicker('', '${escapeMsgrHtml(fileId)}')">
+    Выбрать фото
+</button>
+
                                             </div>
                                         </div>
 
